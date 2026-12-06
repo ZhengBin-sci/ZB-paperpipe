@@ -104,6 +104,16 @@ without touching your data.
 All batch commands accept `--batches name1,name2` (default `all` = batches with
 `in_all = true`), `--work-root DIR`, and `--dry-run`.
 
+### Keeping notes on the to-manual sheet
+
+`build` regenerates `待人工获取.xlsx` every run, so any column you add by hand would
+normally vanish. It is carried across instead:
+
+* add a `Note` column to the first sheet and type into it — the next `build` reads it
+  into `notes.csv` before the sheet is rewritten and writes it back afterwards;
+* or edit `notes.csv` directly (`id,note`). That file is the source of truth; the sheet
+  is only a projection of it. Deleting a row there deletes the note.
+
 ## Configuration
 
 Everything that varies lives in environment variables — no code edits, no paths in the

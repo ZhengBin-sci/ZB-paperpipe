@@ -6,6 +6,7 @@
     pdf.py      三批抓全文 + 认领手工 PDF
     build.py    ris -> verify -> report
     aggregate.py 三批汇总 + 合并待人工清单
+    notes.py    待人工获取.xlsx 的 Note 列搬运（build 不会冲掉备注）
     check_pdfs.py PDF 体检
     audit.py    元数据完整性抽查
     patch_meta.py  一次性数据手术（逻辑）

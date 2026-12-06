@@ -37,6 +37,10 @@ zb-paperpipe aggregate                    # 合并待人工清单
 顺序永远是 **pdf/adopt → build → aggregate**：报告读的是 `metadata_master.csv`，
 而它是 `build` 写的；抓完 PDF 不重跑 `build`，报告就会停在上一轮的数字。
 
+`待人工获取.xlsx` 每轮都会被重写，所以自己在表里加的 `Note` 列会被搬进
+`work\<批次>\notes.csv` 再写回去：要么直接在 Excel 里写备注，要么改 `notes.csv`
+（`id,note` 两列，它是权威）。
+
 ## 检索（第 ⓪ 步）
 
 ```powershell
