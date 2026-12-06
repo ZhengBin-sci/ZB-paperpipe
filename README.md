@@ -20,6 +20,7 @@ uv run python-paper doctor       # 先自检：skill 在不在、三批成果有
 | 命令 | 作用 | 联网 |
 |---|---|---|
 | `doctor` | 自检：venv / openpyxl / 技能脚本 / 三批条数与 PDF 数 | 否 |
+| `search --file q.txt` | 第 ⓪ 步：布尔检索式 → OpenAlex 候选表（`--strict` 再本地复核） | 是 |
 | `inspect <表.xlsx> --work <目录>` | 读表、猜列（建库第一步） | 是 |
 | `meta` | 三批补元数据（OpenAlex + Crossref + Unpaywall），可续跑 | 是 |
 | `pdf` | 三批级联抓全文（慢，建议后台跑） | 是 |
@@ -59,6 +60,51 @@ uv run python-paper check-pdfs
 
 顺序铁律：**pdf/adopt → build → aggregate**。
 `report` 读的是 `ris` 写出的 `metadata_master.csv`，跳过 `ris` 会看到上一轮的旧数字。
+
+## 出错时看到什么
+
+任何异常都收成一行中文提示，不甩 Python 堆栈：
+
+```
+[x] 请求失败：https://api.openalex.org/works?filter=...&api_key=***
+    api_key 被拒：确认 key 有效（环境变量 OPENALEX_API_KEY 或 openalex.key 文件），或先删掉它走匿名额度
+    HTTP Error 401: Unauthorized
+```
+
+- 退出码 1、消息在 **stdout**（走 stderr 会被 PowerShell 包成满屏红字 `NativeCommandError`）；
+- URL 里的 `api_key` 一律打成 `***`；
+- 想看完整堆栈：`$env:PAPER_DEBUG="1"` 再跑一次。
+
+## 第 ⓪ 步：布尔检索（search）
+
+把 Web of Science 风格的 `TS = (...)` 翻成 OpenAlex 过滤器，先出候选表再进库。
+
+```powershell
+# 检索式写进 txt（PowerShell 直接传字符串会被空格拆开，见下面的坑）
+uv run python-paper search --file .\query.txt --types review --strict
+```
+
+| 参数 | 作用 |
+|---|---|
+| `--types` | OpenAlex 类型，默认 `article\|review`（等于排除 preprint）；`--types review` 只要综述 |
+| `--since` / `--until` | 日期窗口 `YYYY-MM-DD` |
+| `--limit` | 最多抓多少条（默认 5000） |
+| `--out` | 输出目录，默认 `work/search-<检索式 slug>` |
+| `--keep-repository` | 保留挂在 arXiv/机构库的记录（默认剔掉） |
+| `--strict` | **本地复核**：只留标题或摘要里真能看到检索词的，另存 `search_results_strict.csv` |
+| `--dry-run` | 只打印翻译后的过滤器，不取数 |
+
+产出：`search_results.csv`（全字段，含摘要）、`search_results_strict.csv`（`--strict` 时）、
+`records.json`（和流水线同构，可直接当 `records.json` 用）、`search_spec.json`（漏斗记账）、
+`search_summary.md`（年份/期刊/被引 Top + 复核明细）。
+
+**为什么要 `--strict`**：OpenAlex 的 `search` 除了标题和摘要，还吃**全文索引**，会出现
+「词不在摘要里却命中」（本项目 15 条 review 里 11 条如此，其中 2 条摘要为空）。
+`--strict` 按「每个词的词形都在标题/摘要里出现（不要求相邻）」复核，理由会逐条写进报告，
+所以剔掉的东西你随时能翻回来。
+
+**PowerShell 的坑**：`python-paper search 'TS = ("a") AND ("b")'` 会被拆成多个参数
+（`unrecognized arguments`）；要么整串用双引号再转义，要么老老实实 `--file`。
 
 ## 三批的固定参数
 
@@ -133,8 +179,45 @@ work/
 | `PAPER_WORK` | `<PAPER_ROOT>\work` |
 | `INTAKE_SCRIPT` | `C:\Users\Administrator\.dsh\skills\zotero-pdf-intake\scripts\intake.py` |
 | `PAPER_EMAIL` | `jinbinz.zafu@vip.163.com`（OpenAlex / Unpaywall 的 polite-pool） |
+| `OPENALEX_API_KEY` | 空 = 用按 IP 共享的匿名额度；填了 = 用你自己的日额度 |
 
 技能脚本不在上面那个路径时，`doctor` 会直接报「缺失」，其它命令会在起手时退出并提示。
+
+### OpenAlex API key（可选，但建议）
+
+匿名请求的额度是**按出口 IP 共享**的，校园网/办公室这种环境很容易被别人跑满，之后连续 429
+（本项目 75 条那轮就撞过）。key 有三处来源，优先级从高到低：
+
+| 来源 | 写法 |
+|---|---|
+| 环境变量 | `$env:OPENALEX_API_KEY = "..."` |
+| 文件（推荐） | `D:\PaperSpace\openalex.key` |
+| 文件（备用位置） | `%USERPROFILE%\.openalex_api_key`，或 `OPENALEX_KEY_FILE` 指向的任意文件 |
+
+**密钥文件格式**：UTF-8 纯文本，一行就够，只放 key 本身：
+
+```
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+```
+
+也接受 `OPENALEX_API_KEY=xxxx` 这种赋值写法。空行、`#` 注释行、首尾空白、引号、BOM 都会被忽略
+（所以从网页复制粘贴通常不用手改）。多行时取第一行非空内容。
+
+放 `D:\PaperSpace\openalex.key` 的原因：它**在 git 仓库外**（仓库是 `python_paper\`），
+就算误提交也不会被带上；`.gitignore` 另外还挡了 `*.key` / `.env` 兜底。
+
+```powershell
+# 建文件（PowerShell 5.1 的 -Encoding UTF8 会带 BOM，代码已兼容）
+Set-Content -Path "D:\PaperSpace\openalex.key" -Value "你的key" -Encoding UTF8 -NoNewline
+# 顺手收紧权限：只有你自己能读
+icacls "D:\PaperSpace\openalex.key" /inheritance:r /grant:r "$env:USERNAME:(R)"
+
+uv run python-paper doctor      # 会显示「已配置（文件 D:\PaperSpace\openalex.key，独立日额度）」
+```
+
+`doctor` / `search` / `meta` 都会报告**来源**（环境变量还是哪个文件），但**从不打印 key 本身**；
+网络请求报错时 URL 里的 `api_key` 也会被打成 `***`。`meta` 会把这个 key 转发给技能子进程，
+所以 `intake.py` 只需要认环境变量，不必知道文件在哪。`build` / `aggregate` 不走网络，不用管。
 
 ## 导入 Zotero（照做即可）
 

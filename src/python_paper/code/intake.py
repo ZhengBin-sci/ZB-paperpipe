@@ -15,13 +15,13 @@ import sys
 import time
 from pathlib import Path
 
-from ..config import SKILL
+from ..config import SKILL, UserError, api_key
 
 
 def _check(script: Path) -> None:
     if not script.exists():
-        sys.exit(
-            f"[x] 找不到技能脚本：{script}\n"
+        raise UserError(
+            f"找不到技能脚本：{script}\n"
             "    装好 zotero-pdf-intake 技能，或设环境变量 INTAKE_SCRIPT 指向 intake.py。"
         )
 
@@ -36,6 +36,9 @@ def run(argv, log: str | Path | None = None, script: str | Path | None = None) -
     _check(script)
     cmd = [sys.executable, str(script), *[str(a) for a in argv]]
     env = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"}
+    key, _src = api_key()          # 密钥可能来自文件；技能脚本只认环境变量，这里转发
+    if key:
+        env["OPENALEX_API_KEY"] = key
     if log is None:
         return subprocess.call(cmd, env=env)
 

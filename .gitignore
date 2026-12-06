@@ -11,3 +11,9 @@ wheels/
 
 # 自测临时副本（把技能脚本拷进来跑，跑完自动删）
 .selftest/
+
+# 密钥：绝不进仓库
+openalex.key
+*.key
+.env
+.env.*

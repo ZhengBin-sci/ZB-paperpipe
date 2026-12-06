@@ -41,6 +41,7 @@ def run(args) -> int:
     print(f"技能脚本    : {config.SKILL}  {'OK' if Path(config.SKILL).exists() else '缺失!'}")
     print(f"产出根目录  : {root}  {'OK' if root.is_dir() else '缺失!'}")
     print(f"邮箱        : {config.EMAIL}")
+    print(f"OpenAlex密钥: {config.key_status()}")
     print()
 
     head = f"{'批次':<14}{'records':>8}{'RIS 条':>8}{'PDF':>6}{'待人工':>7}  说明"

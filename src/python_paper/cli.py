@@ -13,11 +13,12 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 
 from . import config
 from .code import (aggregate, audit, build, check_pdfs, doctor, intake, meta,
-                   patch_meta, pdf, selftest)
+                   patch_meta, pdf, search, selftest)
 
 
 def _utf8() -> None:
@@ -95,6 +96,24 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("selftest", help="技能脚本自测（52 项离线断言）")
     p.set_defaults(func=selftest.run)
 
+    p = sub.add_parser("search", help="第 ⓪ 步：布尔检索式 → OpenAlex 候选表")
+    p.add_argument("query", nargs="?", default=None,
+                   help='WoS 风格，例：TS = ("a") AND ("b" OR "c")')
+    p.add_argument("--file", default=None,
+                   help="从 txt 读检索式（PowerShell 里空格引号容易被拆，推荐这条）")
+    p.add_argument("--out", default=None, help="输出目录（默认为 work/search-<检索式 slug>）")
+    p.add_argument("--types", default="article|review",
+                   help="OpenAlex 类型，默认 article|review（即排除 preprint）")
+    p.add_argument("--since", default=None, help="起始日期 YYYY-MM-DD")
+    p.add_argument("--until", default=None, help="截止日期 YYYY-MM-DD")
+    p.add_argument("--limit", type=int, default=5000, help="最多抓多少条（默认 5000）")
+    p.add_argument("--keep-repository", action="store_true",
+                   help="保留挂在仓储（arXiv/机构库）上的记录")
+    p.add_argument("--strict", action="store_true",
+                   help="严格复核：只留标题或摘要里真能看到检索词的记录（另存一张表）")
+    p.add_argument("--dry-run", action="store_true", help="只打印翻译后的过滤器，不取数")
+    p.set_defaults(func=search.run)
+
     p = sub.add_parser("intake", help="原样转发给技能脚本（逃生舱，参数照旧）")
     p.add_argument("rest", nargs=argparse.REMAINDER)
     p.set_defaults(func=lambda a: intake.run(a.rest))
@@ -105,7 +124,25 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     _utf8()
     args = build_parser().parse_args(argv)
-    return int(args.func(args) or 0)
+    # 不给用户看裸堆栈：任何异常都收成一行中文提示。
+    # 想看完整堆栈就设 PAPER_DEBUG=1。
+    try:
+        return int(args.func(args) or 0)
+    except config.UserError as exc:
+        print(f"[x] {exc}")          # 打 stdout：走 stderr 会被 PowerShell 包成 NativeCommandError
+        return 1
+    except KeyboardInterrupt:
+        print("\n[!] 已中断（没有写入半截文件）")
+        return 130
+    except SystemExit:
+        raise
+    except Exception as exc:                              # noqa: BLE001
+        print(f"\n[x] 出错：{type(exc).__name__}: {exc}")
+        if os.environ.get("PAPER_DEBUG") == "1":
+            raise
+        print("    想看完整堆栈：设 $env:PAPER_DEBUG=\"1\" 再跑一次。")
+        print("    常见原因：Excel 正开着同名文件（PermissionError）、网络断了、检索式写错。")
+        return 1
 
 
 if __name__ == "__main__":

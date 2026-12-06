@@ -14,6 +14,7 @@ from .. import config
 
 def run(args) -> int:
     rc = 0
+    print(f"OpenAlex 密钥: {config.key_status()}（intake.py 读同名环境变量 OPENALEX_API_KEY）")
     for name in config.selected(args.batches):
         wd = config.work_dir(args.work_root, name)
         argv = ["meta", "--work", wd, "--email", args.email,
