@@ -1,19 +1,24 @@
-# Python-generated files
+# Python artefacts
 __pycache__/
-*.py[oc]
+*.py[cod]
 build/
 dist/
 wheels/
-*.egg-info
+*.egg-info/
+.venv/
 
-# Virtual environments
-.venv
-
-# 自测临时副本（把技能脚本拷进来跑，跑完自动删）
+# local scratch (self-test copies, probe scripts)
 .selftest/
+probe_*.py
 
-# 密钥：绝不进仓库
+# secrets: never commit a key
 openalex.key
 *.key
 .env
 .env.*
+
+# pipeline output (data lives outside the repo, but be safe)
+work/
+results/
+*.ris
+*.sqlite

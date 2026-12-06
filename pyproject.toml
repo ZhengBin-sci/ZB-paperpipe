@@ -1,18 +1,36 @@
 [project]
-name = "python-paper"
+name = "zb-paperpipe"
 version = "0.1.0"
-description = "PaperSpace 文献入库流水线：筛选表 -> 元数据 / 全文 PDF / RIS / 汇总清单"
+description = "From a screening spreadsheet to a Zotero-ready library: metadata, full-text PDFs and RIS, reproducibly."
 readme = "README.md"
-authors = [
-    { name = "zhengbin-sci", email = "jinbinz.zafu@vip.163.com" }
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "zhengbin-sci" }]
+keywords = [
+    "zotero",
+    "ris",
+    "systematic-review",
+    "literature-review",
+    "openalex",
+    "crossref",
+    "unpaywall",
+    "bibtex",
 ]
-requires-python = ">=3.12"
-dependencies = [
-    "openpyxl>=3.1.5",
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Text Processing :: Markup",
 ]
+dependencies = ["openpyxl>=3.1.5"]
 
 [project.scripts]
-python-paper = "python_paper:main"
+zb-paperpipe = "zb_paperpipe:main"
 
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]

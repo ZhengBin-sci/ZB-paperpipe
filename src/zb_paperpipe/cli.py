@@ -1,10 +1,10 @@
 """命令行入口：一条命令一个动作，参数尽量少。
 
-    uv run python-paper doctor        # 先看环境对不对
-    uv run python-paper meta          # 三批补元数据（可续跑）
-    uv run python-paper pdf           # 三批抓全文（慢，放后台）
-    uv run python-paper build         # ris -> verify -> report（离线，秒级）
-    uv run python-paper aggregate     # 统计 md + 合并待人工清单
+    uv run zb-paperpipe doctor        # 先看环境对不对
+    uv run zb-paperpipe meta          # 三批补元数据（可续跑）
+    uv run zb-paperpipe pdf           # 三批抓全文（慢，放后台）
+    uv run zb-paperpipe build         # ris -> verify -> report（离线，秒级）
+    uv run zb-paperpipe aggregate     # 统计 md + 合并待人工清单
 
 所有命令都可以加 `--batches accept_part2` 只跑一批；加 `--dry-run` 只打印命令不执行。
 `intake ...` 是逃生舱：参数原样转给技能脚本 intake.py。
@@ -45,10 +45,10 @@ def _common(*extra) -> argparse.ArgumentParser:
 
 def build_parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(
-        prog="python-paper",
+        prog="zb-paperpipe",
         description="PaperSpace 文献入库流水线",
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog="数据在 work/ 下，代码在 src/python_paper/，一个命令一个文件。",
+        epilog="数据在 work/ 下，代码在 src/zb_paperpipe/，一个命令一个文件。",
     )
     sub = ap.add_subparsers(dest="cmd", required=True)
 

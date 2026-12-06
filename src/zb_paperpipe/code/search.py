@@ -33,7 +33,7 @@ from ..config import UserError
 
 BASE = "https://api.openalex.org/works"
 PAGE = 200
-UA = "python-paper/0.1 (mailto:%s)" % config.EMAIL
+UA = "zb-paperpipe/0.1 (mailto:%s)" % config.EMAIL
 
 
 def page_url(filters: str, page: int, size: int = PAGE) -> str:
@@ -205,7 +205,7 @@ def run(args) -> int:
     if not raw or not raw.strip():
         raise UserError(
             "没给检索式。两种写法：\n"
-            '    1) 引号包住整串：python-paper search \'TS = ("a") AND ("b")\'\n'
+            '    1) 引号包住整串：zb-paperpipe search \'TS = ("a") AND ("b")\'\n'
             "    2) 写进 txt 再用 --file（PowerShell 下更稳）"
         )
     groups = parse_ts(raw)

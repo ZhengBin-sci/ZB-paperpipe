@@ -4,7 +4,7 @@
 （`_adopt_probe.pdf`）。技能装在只读目录、或命令跑在沙箱里时，那一步会
 PermissionError —— 拷到工作区的临时目录里跑就绕开了。
 
-    uv run python-paper selftest
+    uv run zb-paperpipe selftest
 """
 
 from __future__ import annotations

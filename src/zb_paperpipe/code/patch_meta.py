@@ -6,8 +6,8 @@
 改之前先备份 records.json.bak / raw_metadata.json.bak（存在就不覆盖），
 最后写两份审计 CSV：title_backfill_audit.csv、crossref_fallback_audit.csv。
 
-    uv run python-paper patch-meta --dry-run   # 先看会改几条
-    uv run python-paper patch-meta             # 真改
+    uv run zb-paperpipe patch-meta --dry-run   # 先看会改几条
+    uv run zb-paperpipe patch-meta             # 真改
 """
 
 from __future__ import annotations

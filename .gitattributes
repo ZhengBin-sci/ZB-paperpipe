@@ -1,0 +1,10 @@
+* text=auto eol=lf
+
+*.py    text diff=python
+*.md    text
+*.toml  text
+*.cff   text
+*.csv   text
+*.ris   text
+*.pdf   binary
+*.xlsx  binary

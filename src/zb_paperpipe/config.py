@@ -1,14 +1,16 @@
 """会变的东西都集中在这里：路径、三批的配置、默认参数。
 
-改完不用动 logic —— code/ 里每个文件都约 50~80 行，读一遍就能改。
+改完不用动 logic —— code/ 里每个文件都约 40~80 行，读一遍就能改。
 路径都可以用环境变量覆盖，换台机器不用改源码：
 
-    PAPER_ROOT     筛选表所在目录      默认 D:\\PaperSpace
-    PAPER_WORK     三批产出目录        默认 <PAPER_ROOT>\\work
-    INTAKE_SCRIPT  技能脚本 intake.py  默认 ~/.dsh/skills/zotero-pdf-intake/scripts/intake.py
-    PAPER_EMAIL    OpenAlex/Unpaywall 的 polite-pool 邮箱
+    PAPER_ROOT     数据根：筛选表所在目录   默认 当前目录（在项目目录里跑时自动取上一级）
+    PAPER_WORK     产出根                   默认 <PAPER_ROOT>\\work
+    INTAKE_SCRIPT  intake.py 的位置         默认 包里自带的 _vendor/intake.py
+    PAPER_EMAIL    OpenAlex/Unpaywall 的 polite-pool 邮箱（必填）
     OPENALEX_API_KEY  OpenAlex 密钥（可选）：设了用独立日额度，没设就用按 IP 共享的匿名额度。
                       只从环境变量读，不写进仓库，也不打日志。
+
+源码与数据分离：仓库只管代码；筛选表、work/ 产出、key 都在仓库外。
 """
 
 from __future__ import annotations
@@ -19,15 +21,27 @@ from pathlib import Path
 
 # ---------------------------------------------------------------- 路径
 
-PAPER_ROOT = Path(os.environ.get("PAPER_ROOT", r"D:\PaperSpace"))
-WORK_ROOT = Path(os.environ.get("PAPER_WORK", PAPER_ROOT / "work"))
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
+def _paper_root() -> Path:
+    """数据根。没设 PAPER_ROOT 就用当前目录；在仓库里直接跑时用仓库的上一级。"""
+    env = os.environ.get("PAPER_ROOT", "").strip()
+    if env:
+        return Path(env).expanduser()
+    cwd = Path.cwd().resolve()
+    if cwd == REPO_ROOT or REPO_ROOT in cwd.parents:
+        return REPO_ROOT.parent          # 在仓库里跑：数据在仓库上一级
+    return cwd
+
+
+PAPER_ROOT = _paper_root()
+WORK_ROOT = Path(os.environ.get("PAPER_WORK") or (PAPER_ROOT / "work"))
 SKILL = Path(
-    os.environ.get(
-        "INTAKE_SCRIPT",
-        r"C:\Users\Administrator\.dsh\skills\zotero-pdf-intake\scripts\intake.py",
-    )
+    os.environ.get("INTAKE_SCRIPT")
+    or (Path(__file__).resolve().parent / "_vendor" / "intake.py")
 )
-EMAIL = os.environ.get("PAPER_EMAIL", "jinbinz.zafu@vip.163.com")
+EMAIL = os.environ.get("PAPER_EMAIL", "").strip()
 
 
 class UserError(RuntimeError):
@@ -101,39 +115,62 @@ def key_status() -> str:
     key, src = api_key()
     return f"已配置（{src}，独立日额度）" if key else "未配置（按 IP 共享的匿名额度）"
 
-# ---------------------------------------------------------------- 三批
+# ---------------------------------------------------------------- 批次（从 TOML 读）
+#
+# 一批 = 一张筛选表。批次配置放在数据根，不在仓库里：
+#     <PAPER_ROOT>/paperpipe.toml          （可用 PAPER_CONFIG 指到别处）
+#
+#     # 一个 [[batch]] 就是一批；name 同时是 work/<name>/ 的目录名和 --batches 的取值
+#     [[batch]]
+#     name      = "accept_part1"
+#     label     = "Accept part1（86 条）"     # 打印与报告里用
+#     title     = "ACCEPT 第一批入库报告"      # report 的标题
+#     sheet     = "Accept part1.xlsx"        # 相对 PAPER_ROOT，也可写绝对路径
+#     tag_cols  = "eligibility code"         # 可选：写进 RIS 的 KW
+#     tag_prefix = "screening"               # 可选，默认 screening
+#     in_all    = true                       # 可选：--batches all 是否包含它，默认 true
 
-# 目录名必须等于 work/ 下的子目录名，也等于 --batches 里写的名字。
-# ORDER 只决定 `--batches all` 覆盖哪几批（生产三批）；临时批次用 --batches 点名。
-ORDER = ("accept_part1", "accept_part2", "no_stats")
+CONFIG_ENV = "PAPER_CONFIG"
+CONFIG_FILE = Path(os.environ.get(CONFIG_ENV) or (PAPER_ROOT / "paperpipe.toml"))
 
-BATCHES: dict[str, dict] = {
-    "accept_part1": {
-        "label": "Accept part1（86 条）",
-        "title": "ACCEPT 第一批入库报告",
-        "sheet": PAPER_ROOT / "Accept part1.xlsx",
-        # 该表没有 eligibility 列，所以不加 --tag-cols
-        "ris_extra": [],
-    },
-    "accept_part2": {
-        "label": "Accept part2（46 条）",
-        "title": "ACCEPT 第二批入库报告",
-        "sheet": PAPER_ROOT / "Accept part2.xlsx",
-        "ris_extra": ["--tag-cols", "eligibility code", "--tag-prefix", "screening"],
-    },
-    "no_stats": {
-        "label": "no-stats（75 条）",
-        "title": "no-stats 入库报告",
-        "sheet": PAPER_ROOT / "no-stats part.xlsx",
-        "ris_extra": ["--tag-cols", "eligibility code", "--tag-prefix", "screening"],
-    },
-    "no-b_attempt": {
-        "label": "no-b attempt（53 条）",
-        "title": "no-b attempt 入库报告",
-        "sheet": r"D:\PaperSpace\no-b attempt.xlsx",
-        "ris_extra": ["--tag-cols", "eligibility code", "--tag-prefix", "screening"],
-    },
-}
+
+def _load_batches() -> dict[str, dict]:
+    """读 paperpipe.toml。没有配置文件就返回空表（用到批次的命令会提示怎么建）。"""
+    if not CONFIG_FILE.is_file():
+        return {}
+    import tomllib
+
+    try:
+        data = tomllib.loads(CONFIG_FILE.read_text(encoding="utf-8-sig"))
+    except (OSError, tomllib.TOMLDecodeError) as exc:
+        raise UserError(f"读不了批次配置 {CONFIG_FILE}：{exc}") from exc
+
+    out: dict[str, dict] = {}
+    for item in data.get("batch", []):
+        name = str(item.get("name", "")).strip()
+        if not name:
+            raise UserError(f"{CONFIG_FILE} 里有一个 [[batch]] 没写 name")
+        sheet = Path(str(item.get("sheet", f"{name}.xlsx"))).expanduser()
+        if not sheet.is_absolute():
+            sheet = PAPER_ROOT / sheet
+        extra: list[str] = []
+        if item.get("tag_cols"):
+            extra += ["--tag-cols", str(item["tag_cols"]),
+                      "--tag-prefix", str(item.get("tag_prefix", "screening"))]
+        out[name] = {
+            "label": str(item.get("label", name)),
+            "title": str(item.get("title", f"{name} 入库报告")),
+            "sheet": sheet,
+            "ris_extra": extra,
+            "in_all": bool(item.get("in_all", True)),
+        }
+    return out
+
+
+BATCHES: dict[str, dict] = _load_batches()
+
+# --batches all 覆盖哪几批（按 TOML 里的顺序）
+ORDER: tuple[str, ...] = tuple(n for n, b in BATCHES.items() if b["in_all"])
 
 # RIS 的「房规」：
 #   --id-extra      Pages 放真实页码，编号 Wxxx 进 Call Number（CN），Extra 里也留一份
@@ -157,6 +194,15 @@ def selected(names: str | None) -> list[str]:
 
     点名时必须原样保留（含不在 ORDER 里的临时批次），否则会被悄悄过滤成空表。
     """
+    if not BATCHES:
+        raise UserError(
+            f"没有批次配置：{CONFIG_FILE} 不存在或没有 [[batch]]\n"
+            '    建一个，例如：\n'
+            '      [[batch]]\n'
+            '      name = "s1"\n'
+            '      label = "第一张表"\n'
+            '      sheet = "screening.xlsx"        # 相对数据根（PAPER_ROOT）'
+        )
     if not names or names.strip() in ("", "all", "*"):
         return list(ORDER)
     got = [n.strip() for n in names.split(",") if n.strip()]

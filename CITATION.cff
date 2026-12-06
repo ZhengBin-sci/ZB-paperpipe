@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If ZB-paperpipe saved you a day of RIS surgery, please cite it."
+title: "ZB-paperpipe: from a screening spreadsheet to a Zotero-ready library"
+abstract: >-
+  A reproducible pipeline that turns a literature-screening spreadsheet into a
+  Zotero import package: three-source metadata completion (Crossref, OpenAlex,
+  Unpaywall), an eight-step open-access PDF cascade with failure classification,
+  and an RIS file whose attachments bind by relative path. Includes a boolean
+  query front end for OpenAlex with a local strict re-check.
+authors:
+  - name: "zhengbin-sci"
+repository-code: "https://github.com/zhengbin-sci/ZB-paperpipe"
+license: MIT
+type: software
+keywords:
+  - zotero
+  - ris
+  - systematic-review
+  - literature-screening
+  - openalex
+date-released: "2026-12-06"
+version: "0.1.0"

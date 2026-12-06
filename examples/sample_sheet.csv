@@ -1,0 +1,7 @@
+id,title,doi,eligibility code,final status,source read
+W1000000001,Using large language models to generate formative feedback,10.5555/demo.2024.001,no-stats,no-stats,abstract
+W1000000002,Exploring vocabulary learning with conversational agents,10.5555/demo.2024.002,include,coding,fulltext
+W1000000003,Can generative AI support creativity in design studios,10.5555/demo.2024.003,no-stats,no-stats,abstract
+W1000000004,A scoping review of LLM feedback in higher education,10.5555/demo.2024.004,exclude,off-topic,abstract
+W1000000005,Guiding students to use LLMs in supported learning environments,10.5555/demo.2024.005,include,coding,fulltext
+W1000000006,ChatGPT as a study aid: a randomised trial,10.5555/demo.2024.006,no-stats,no-stats,abstract

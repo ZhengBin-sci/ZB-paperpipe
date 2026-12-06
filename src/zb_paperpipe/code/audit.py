@@ -1,7 +1,7 @@
 """元数据完整性抽查（只读）：每批缺哪些字段、PDF 覆盖、出版商家族、失败分类。
 
-    uv run python-paper audit
-    uv run python-paper audit --batches no_stats
+    uv run zb-paperpipe audit
+    uv run zb-paperpipe audit --batches no_stats
 
 第一次跑完 build 后用它确认：title / year / journal / authors 有没有被补上。
 """

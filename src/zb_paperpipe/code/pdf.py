@@ -1,10 +1,10 @@
 """三批级联抓全文 + 认领手工下载的 PDF。
 
 抓全文慢（SAGE 一条超时 21 秒），所以：
-    后台跑：  uv run python-paper pdf
+    后台跑：  uv run zb-paperpipe pdf
     手工补：  把下回来的 PDF 扔进 work/<批次>/pdf-add/，再
-              uv run python-paper adopt --check   先看会认成谁
-              uv run python-paper adopt           真改名成 pdf/<W号>.pdf
+              uv run zb-paperpipe adopt --check   先看会认成谁
+              uv run zb-paperpipe adopt           真改名成 pdf/<W号>.pdf
 
 adopt 只信文件内容（XMP/水印里的 DOI、标题），文件名只是弱线索。
 """
