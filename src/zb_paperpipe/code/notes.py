@@ -102,10 +102,19 @@ def save(work: str, notes: dict[str, str]) -> None:
 
 
 def capture(work: str) -> int:
-    """把 Excel 里现有的 Note 列收进 notes.csv。返回新增/更新的条数。"""
+    """把 Excel 里现有的 Note 列收进 notes.csv。返回新增/更新的条数。
+
+    两个文件谁的修改时间更新，就听谁的：
+      * 你刚编辑过 Excel（xlsx 更新）-> 读进来
+      * 你刚编辑过 notes.csv（csv 更新）-> 跳过，让 apply 按 csv 重写表格
+    否则删掉 csv 里的一行会被旧表格又读回来。
+    """
     xp = _xlsx_path(work)
     if not xp.exists():
         return 0
+    cp = _csv_path(work)
+    if cp.exists() and cp.stat().st_mtime > xp.stat().st_mtime:
+        return -1  # csv 更新，本轮跳过采集
     try:
         wb = load_workbook(xp, read_only=True, data_only=True)
     except Exception:
@@ -136,10 +145,10 @@ def capture(work: str) -> int:
 
 def apply(work: str) -> int:
     """把 notes.csv 写回刚生成的 xlsx。返回写入的备注条数。"""
-    notes = load(work)
     xp = _xlsx_path(work)
-    if not notes or not xp.exists():
+    if not xp.exists():
         return 0
+    notes = load(work)
     try:
         wb = load_workbook(xp)
     except PermissionError:
@@ -170,8 +179,8 @@ def apply(work: str) -> int:
             cell = ws.cell(row=r, column=i_note)
             _mimic(ws.cell(row=r, column=i_title), cell, wrap=True)
             note = notes.get(rid, "")
+            cell.value = note or None  # 表格就是 csv 的投影：csv 里没有的格子要被清掉
             if note:
-                cell.value = note
                 written += 1
 
         _widen_filter(ws, i_note)

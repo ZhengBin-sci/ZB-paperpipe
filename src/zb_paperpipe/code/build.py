@@ -34,8 +34,10 @@ def run(args) -> int:
         print(f"\n########## {spec['label']} ##########")
         if not args.dry_run:
             got = notes.capture(wd)
-            if got:
+            if got > 0:
                 print(f"备注    从 Excel 读回 {got} 条 -> notes.csv")
+            elif got < 0:
+                print("备注    notes.csv 比 Excel 新，本轮按 csv 重写")
         for argv in steps:
             print(f"\n$ intake {' '.join(str(a) for a in argv)}")
             if args.dry_run:

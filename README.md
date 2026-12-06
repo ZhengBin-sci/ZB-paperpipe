@@ -112,7 +112,12 @@ normally vanish. It is carried across instead:
 * add a `Note` column to the first sheet and type into it — the next `build` reads it
   into `notes.csv` before the sheet is rewritten and writes it back afterwards;
 * or edit `notes.csv` directly (`id,note`). That file is the source of truth; the sheet
-  is only a projection of it. Deleting a row there deletes the note.
+  is only a projection of it. Deleting a row there clears that cell on the next `build`.
+
+Whichever file you touched last wins: if `notes.csv` is newer than the sheet, `build`
+skips reading the sheet and rewrites the `Note` column from the CSV. The column itself is
+styled like the rest of the table (same header fill, top-aligned and wrapped body, width
+32) and is included in the sheet's autofilter.
 
 ## Configuration
 
