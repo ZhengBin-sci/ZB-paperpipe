@@ -27,7 +27,11 @@ classifiers = [
     "Topic :: Scientific/Engineering",
     "Topic :: Text Processing :: Markup",
 ]
-dependencies = ["openpyxl>=3.1.5"]
+dependencies = [
+    "openpyxl>=3.1.5",
+    "pybliometrics>=4.5",
+    "scopusflow>=0.4.0",
+]
 
 [project.scripts]
 zb-paperpipe = "zb_paperpipe:main"
