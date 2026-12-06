@@ -37,9 +37,12 @@ UA = "zb-paperpipe/0.1 (mailto:%s)" % config.EMAIL
 
 
 def page_url(filters: str, page: int, size: int = PAGE) -> str:
-    """一页的请求 URL（offset 翻页；api_key 有则带上）。"""
+    """一页的请求 URL（offset 翻页；api_key 有则带上）。
+
+    整个项目里唯一一处 reveal=True：别的调用点（打印、探针、报错）拿到的都是打码版。
+    """
     return (f"{BASE}?filter={filters}&per-page={size}&page={page}"
-            f"&mailto={config.EMAIL}{config.openalex_auth()}")
+            f"&mailto={config.EMAIL}{config.openalex_auth(reveal=True)}")
 
 
 def mask_url(url: str) -> str:

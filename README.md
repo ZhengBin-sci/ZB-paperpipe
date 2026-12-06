@@ -144,7 +144,10 @@ Anonymous OpenAlex quota is shared per IP; a free key gets you a separate budget
 key is read from, in order: `OPENALEX_API_KEY`, the file named by `OPENALEX_KEY_FILE`,
 `$PAPER_ROOT/openalex.key`, `~/.openalex_api_key`. Plain text, one line; `KEY=value`,
 `#` comments, quotes and BOM are tolerated. It is never printed or logged (`doctor`
-shows only the source), and error URLs are masked.
+shows only the source), and error URLs are masked. One more guard: `config.openalex_auth()`
+returns the masked form (`&api_key=***`) unless the caller passes `reveal=True`, and only
+the request builder in `code/search.py` does — so a stray probe or debug print cannot
+leak the key.
 
 ```powershell
 Set-Content -Path "$env:PAPER_ROOT\openalex.key" -Value $key -Encoding UTF8 -NoNewline

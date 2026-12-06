@@ -103,10 +103,18 @@ def api_key() -> tuple[str, str]:
     return "", ""
 
 
-def openalex_auth() -> str:
-    """OpenAlex 请求 URL 的 api_key 尾巴；没配 key 时是空串（保持匿名）。"""
+def openalex_auth(*, reveal: bool = False) -> str:
+    """OpenAlex 请求 URL 的 api_key 尾巴；没配 key 时是空串（保持匿名）。
+
+    默认返回**打码**版本（``&api_key=***``），打印、日志、探针、报错都只会看到这个。
+    只有真正发请求的一行才写 ``reveal=True``——忘了写的结果是 401，而不是泄露。
+    """
     key, _ = api_key()
-    return f"&api_key={urllib.parse.quote(key)}" if key else ""
+    if not key:
+        return ""
+    if not reveal:
+        return "&api_key=***"
+    return f"&api_key={urllib.parse.quote(key)}"
 
 
 def key_status() -> str:
