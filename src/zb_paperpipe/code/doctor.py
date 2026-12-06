@@ -40,7 +40,7 @@ def run(args) -> int:
 
     print(f"技能脚本    : {config.SKILL}  {'OK' if Path(config.SKILL).exists() else '缺失!'}")
     print(f"产出根目录  : {root}  {'OK' if root.is_dir() else '缺失!'}")
-    print(f"邮箱        : {config.EMAIL or '未设置 -> 设 PAPER_EMAIL，否则 Unpaywall 会失败'}")
+    print(f"邮箱        : {config.EMAIL or '未设置 -> 在 paperpipe.toml 写 email = \"...\"，否则 Unpaywall 会失败'}")
     print(f"OpenAlex密钥: {config.key_status()}")
     print()
 

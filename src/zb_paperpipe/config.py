@@ -6,7 +6,7 @@
     PAPER_ROOT     数据根：筛选表所在目录   默认 当前目录（在项目目录里跑时自动取上一级）
     PAPER_WORK     产出根                   默认 <PAPER_ROOT>\\work
     INTAKE_SCRIPT  intake.py 的位置         默认 包里自带的 _vendor/intake.py
-    PAPER_EMAIL    OpenAlex/Unpaywall 的 polite-pool 邮箱（必填）
+    PAPER_EMAIL    OpenAlex/Unpaywall 的 polite-pool 邮箱（必填；也可写在 paperpipe.toml 的 email = "..."）
     OPENALEX_API_KEY  OpenAlex 密钥（可选）：设了用独立日额度，没设就用按 IP 共享的匿名额度。
                       只从环境变量读，不写进仓库，也不打日志。
 
@@ -41,7 +41,6 @@ SKILL = Path(
     os.environ.get("INTAKE_SCRIPT")
     or (Path(__file__).resolve().parent / "_vendor" / "intake.py")
 )
-EMAIL = os.environ.get("PAPER_EMAIL", "").strip()
 
 
 class UserError(RuntimeError):
@@ -134,19 +133,29 @@ CONFIG_ENV = "PAPER_CONFIG"
 CONFIG_FILE = Path(os.environ.get(CONFIG_ENV) or (PAPER_ROOT / "paperpipe.toml"))
 
 
-def _load_batches() -> dict[str, dict]:
-    """读 paperpipe.toml。没有配置文件就返回空表（用到批次的命令会提示怎么建）。"""
+def _load_config() -> dict:
+    """读 paperpipe.toml 的顶层键（email 等）。没有配置文件就返回空表。"""
     if not CONFIG_FILE.is_file():
         return {}
     import tomllib
 
     try:
-        data = tomllib.loads(CONFIG_FILE.read_text(encoding="utf-8-sig"))
+        return tomllib.loads(CONFIG_FILE.read_text(encoding="utf-8-sig"))
     except (OSError, tomllib.TOMLDecodeError) as exc:
-        raise UserError(f"读不了批次配置 {CONFIG_FILE}：{exc}") from exc
+        raise UserError(f"读不了配置 {CONFIG_FILE}：{exc}") from exc
 
+
+_CONFIG: dict = _load_config()
+
+# polite-pool 邮箱：环境变量优先，其次 paperpipe.toml 里的 email = "..."。
+# 两条路都在仓库外面 —— 这个文件和 key 一样，不进 git。
+EMAIL = os.environ.get("PAPER_EMAIL", "").strip() or str(_CONFIG.get("email", "")).strip()
+
+
+def _load_batches() -> dict[str, dict]:
+    """从配置的 [[batch]] 段读批次。没有配置文件就返回空表。"""
     out: dict[str, dict] = {}
-    for item in data.get("batch", []):
+    for item in _CONFIG.get("batch", []):
         name = str(item.get("name", "")).strip()
         if not name:
             raise UserError(f"{CONFIG_FILE} 里有一个 [[batch]] 没写 name")

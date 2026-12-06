@@ -113,7 +113,7 @@ package.
 |---|---|---|
 | `PAPER_ROOT` | current dir (parent if you run inside the repo) | data root: sheets, `work/`, `paperpipe.toml` |
 | `PAPER_WORK` | `<PAPER_ROOT>/work` | output root |
-| `PAPER_EMAIL` | – | **required**; used for the polite pool |
+| `PAPER_EMAIL` | `email` in `paperpipe.toml` | **required**; polite pool for Crossref/OpenAlex/Unpaywall |
 | `PAPER_CONFIG` | `<PAPER_ROOT>/paperpipe.toml` | batch definitions |
 | `OPENALEX_API_KEY` | – | optional; free key at <https://openalex.org/settings/api> |
 | `OPENALEX_KEY_FILE` | – | file holding the key (see below) |
@@ -123,6 +123,8 @@ package.
 
 ```toml
 # paperpipe.toml, next to your sheets
+email = "you@example.org"             # contact for the polite pool; keeps it out of git
+
 [[batch]]
 name       = "accept_part1"
 label      = "Accept part1（86 条）"
@@ -134,6 +136,9 @@ in_all     = true                    # optional, whether --batches all includes 
 ```
 
 ### API key (optional but recommended)
+
+Same idea for the contact address: `PAPER_EMAIL` wins, otherwise `email = "..."` in
+`paperpipe.toml` — both live outside the repository, so nothing personal is committed.
 
 Anonymous OpenAlex quota is shared per IP; a free key gets you a separate budget. The
 key is read from, in order: `OPENALEX_API_KEY`, the file named by `OPENALEX_KEY_FILE`,

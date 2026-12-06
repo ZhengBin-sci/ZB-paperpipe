@@ -9,7 +9,7 @@ abstract: >-
   query front end for OpenAlex with a local strict re-check.
 authors:
   - name: "zhengbin-sci"
-repository-code: "https://github.com/zhengbin-sci/ZB-paperpipe"
+repository-code: "https://github.com/ZhengBin-sci/ZB-paperpipe"
 license: MIT
 type: software
 keywords:
