@@ -1,0 +1,19 @@
+[project]
+name = "python-paper"
+version = "0.1.0"
+description = "PaperSpace 文献入库流水线：筛选表 -> 元数据 / 全文 PDF / RIS / 汇总清单"
+readme = "README.md"
+authors = [
+    { name = "zhengbin-sci", email = "jinbinz.zafu@vip.163.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "openpyxl>=3.1.5",
+]
+
+[project.scripts]
+python-paper = "python_paper:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
