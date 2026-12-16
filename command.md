@@ -1,0 +1,91 @@
+# Zotero 批注图导出命令
+
+在 `DSHPlot` 目录下执行。全部是本地命令，不需要 AI。
+
+```powershell
+cd D:\PaperSpace\DSHPlot
+```
+
+## 查看分类名称和 key
+
+```powershell
+uv run python tools\zotero-export.py --list-collections
+```
+
+输出形如：
+
+```text
+00_Inbox          ->  9UWX2SWG
+01_间作meta       ->  V5CI9LUR
+```
+
+## 按分类批量导出
+
+```powershell
+uv run python tools\zotero-export.py `
+  --collection-key 00_Inbox `
+  --out zotero-figures\00_Inbox `
+  --scale 4
+```
+
+也可以用 key：
+
+```powershell
+uv run python tools\zotero-export.py `
+  --collection-key 9UWX2SWG `
+  --out zotero-figures\00_Inbox `
+  --scale 4
+```
+
+说明：
+
+- `--collection-key` 接受 collection key，或者精确且唯一的集合名；
+- 只导出该分类的直属条目，不递归子分类；
+- 每个条目输出到 `zotero-figures\00_Inbox\<itemKey>\`；
+- 输出根目录有 `collection.json` 汇总。
+
+## 只导一篇文献
+
+```powershell
+uv run python tools\zotero-export.py `
+  --item-key 62ATYJ7R `
+  --out zotero-figures\62ATYJ7R `
+  --scale 4
+```
+
+`--item-key` 要的是**文献的父条目 key**，不是 collection key。
+
+## 只导带标签的批注
+
+在任意导出命令末尾加：
+
+```powershell
+--only-tagged
+```
+
+## 修改渲染倍率
+
+默认 `--scale 4`。想更快或文件更小可用 `2` 或 `3`；想更精细可用 `5` 或 `6`。同一 `--out` 下改 scale 会重新渲染并替换旧图。
+
+## 重复运行
+
+同一个 `--out` 和 `--scale` 再运行，已有批注会跳过，不会重复生成。要查看整体状态看：
+
+```text
+zotero-figures\00_Inbox\collection.json
+```
+
+每个条目自己的图片清单看：
+
+```text
+zotero-figures\00_Inbox\<itemKey>\manifest.json
+```
+
+## 环境变量（可选）
+
+```powershell
+$env:ZOTERO_DATA_DIR = "C:\Users\james\Documents\Zotero"  # 自动找数据目录失败时
+$env:NODE = "C:\path\to\node.exe"                        # 找不到 Node 时
+```
+
+详细原理和限制见 [tools/zotero-export.md](tools/zotero-export.md)。

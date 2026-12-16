@@ -4,6 +4,10 @@
 Reads the Zotero local API (read-only), renders the PDF pages with the
 WebPlotDigitizer digitize prepare command (PDF.js + headless Chrome, already in
 this workspace), and crops each annotation rectangle at the requested scale.
+Use --item-key for one parent item, or --collection-key with a collection key
+or exact unique collection name for its top-level items (each item gets its
+own output subdirectory).
+Use --list-collections to print collection names and keys and exit.
 Files are named after the annotation's tag(s); duplicates get a numeric suffix.
 No Zotero data is modified.
 """
@@ -166,32 +170,86 @@ def collect_annotations(item_key):
     return item_info, out
 
 
+def collect_collection_item_keys(collection_key):
+    """Top-level parent item keys in a Zotero collection (direct items only)."""
+    keys = []
+    seen = set()
+    start = 0
+    while True:
+        page = get_json(
+            f"/api/users/0/collections/{collection_key}/items/top?format=json&limit=100&start={start}"
+        )
+        if not page:
+            break
+        for item in page:
+            data = item.get("data", {})
+            if data.get("itemType") in ("attachment", "note", "annotation"):
+                continue
+            key = item.get("key")
+            if key and key not in seen:
+                seen.add(key)
+                keys.append(key)
+        start += len(page)
+        if len(page) < 100:
+            break
+    return keys
+
+
+def collect_collections():
+    collections = []
+    start = 0
+    while True:
+        page = get_json(
+            f"/api/users/0/collections?format=json&limit=100&start={start}"
+        )
+        if not page:
+            break
+        for item in page:
+            data = item.get("data", {})
+            collections.append(
+                {"key": item.get("key", ""), "name": data.get("name", "")}
+            )
+        start += len(page)
+        if len(page) < 100:
+            break
+    return collections
+
+
+def resolve_collection(identifier):
+    identifier = identifier.strip()
+    collections = collect_collections()
+    by_key = next((c for c in collections if c["key"] == identifier), None)
+    if by_key is not None:
+        return by_key
+    matches = [c for c in collections if c["name"] == identifier]
+    if len(matches) == 1:
+        return matches[0]
+    if not matches:
+        raise SystemExit(f"No collection with key or name: {identifier}")
+    choices = ", ".join(f"{c['name']} ({c['key']})" for c in matches)
+    raise SystemExit(f"Ambiguous collection name {identifier!r}; use a key: {choices}")
+
+
 def safe_name(text):
     text = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", text)
     text = text.strip().rstrip(". ")
     return text or "figure"
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--item-key", required=True, help="Zotero parent item key, e.g. GPA226EM")
-    ap.add_argument("--out", required=True, help="Output directory")
-    ap.add_argument("--scale", type=float, default=4.0, help="PDF render scale (default 4x, 288 dpi)")
-    ap.add_argument("--only-tagged", action="store_true", help="Skip image annotations without tags")
-    args = ap.parse_args()
-
-    if not node_available():
-        raise SystemExit(
-            "Node.js not found. Install Node >=20 or set NODE (legacy: DSH_NODE) to its executable."
-        )
-
-    item_info, annotations = collect_annotations(args.item_key)
-    if args.only_tagged:
+def export_item(item_key, out_dir, scale, only_tagged):
+    item_info, annotations = collect_annotations(item_key)
+    if only_tagged:
         annotations = [a for a in annotations if a["tags"]]
     if not annotations:
-        raise SystemExit("No image annotations found")
+        print(f"SKIP {item_key}: no image annotations")
+        return {
+            "item": item_info,
+            "status": "no-image-annotations",
+            "new_files": 0,
+            "total_files": 0,
+        }
 
-    out_dir = Path(args.out)
+    out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     manifest_path = out_dir / "manifest.json"
     previous = {}
@@ -202,7 +260,7 @@ def main():
             previous = {}
     previous_entries = previous.get("files", []) if isinstance(previous, dict) else []
     previous_scale = previous.get("scale") if isinstance(previous, dict) else None
-    scale_matches = previous_scale is None or abs(float(previous_scale) - args.scale) < 1e-9
+    scale_matches = previous_scale is None or abs(float(previous_scale) - scale) < 1e-9
     existing_by_key = {
         e.get("annotation_key"): e
         for e in previous_entries
@@ -226,7 +284,7 @@ def main():
             to_export.append(a)
     reexport_keys = {a["annotation_key"] for a in to_export}
     manifest_files = [e for e in previous_entries if e.get("annotation_key") not in reexport_keys]
-    manifest = {"item": item_info, "scale": args.scale, "files": manifest_files}
+    manifest = {"item": item_info, "scale": scale, "files": manifest_files}
     kept_files = {
         e.get("file")
         for e in manifest_files
@@ -241,6 +299,7 @@ def main():
             old_path.unlink()
             print(f"removed old export: {old['file']} (annotation {key})")
 
+    added_files = 0
     with tempfile.TemporaryDirectory(prefix="zotero-export-") as tmp:
         # One PDF is typical; render each attachment separately below.
         groups = {}
@@ -264,7 +323,7 @@ def main():
                 "--pages",
                 ",".join(str(p) for p in group_pages),
                 "--scale",
-                f"{args.scale:g}",
+                f"{scale:g}",
             ]
             node_tmp = sub / "node-temp"
             node_tmp.mkdir(parents=True, exist_ok=True)
@@ -283,12 +342,12 @@ def main():
                 # Zotero stores PDF rects with a bottom-left origin; the rendered
                 # page has y increasing downward, so flip y within the page.
                 x0, y0, x1, y1 = a["rect"]
-                page_h = img.height / args.scale
+                page_h = img.height / scale
                 box = (
-                    max(0, min(img.width, int(round(x0 * args.scale)))),
-                    max(0, min(img.height, int(round((page_h - y1) * args.scale)))),
-                    max(0, min(img.width, int(round(x1 * args.scale)))),
-                    max(0, min(img.height, int(round((page_h - y0) * args.scale)))),
+                    max(0, min(img.width, int(round(x0 * scale)))),
+                    max(0, min(img.height, int(round((page_h - y1) * scale)))),
+                    max(0, min(img.width, int(round(x1 * scale)))),
+                    max(0, min(img.height, int(round((page_h - y0) * scale)))),
                 )
                 crop = img.crop(box)
                 tags = a["tags"]
@@ -307,6 +366,7 @@ def main():
                     target = out_dir / f"{base}_{n}.png"
                     n += 1
                 crop.save(target, format="PNG")
+                added_files += 1
                 manifest_files.append(
                     {
                         "file": target.name,
@@ -324,9 +384,147 @@ def main():
                 )
                 print(f"{target.name}: tags={tags} page={a['page_index'] + 1} box={box} size={crop.width}x{crop.height}")
 
-    (out_dir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    total_files = len(manifest_files)
     print(f"item: {item_info['title']}")
-    print(f"new {len(to_export)} file(s), total {len(manifest_files)} in {out_dir}")
+    print(f"new {added_files} file(s), total {total_files} in {out_dir}")
+    if added_files:
+        status = "exported"
+    elif total_files:
+        status = "up-to-date"
+    else:
+        status = "no-exported-images"
+    return {
+        "item": item_info,
+        "status": status,
+        "new_files": added_files,
+        "total_files": total_files,
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    group = ap.add_mutually_exclusive_group(required=True)
+    group.add_argument("--item-key", help="Zotero parent item key, e.g. GPA226EM")
+    group.add_argument(
+        "--collection-key",
+        help="Zotero collection key or exact unique name; export its direct top-level items",
+    )
+    group.add_argument(
+        "--list-collections",
+        action="store_true",
+        help="Print Zotero collection names and keys, then exit",
+    )
+    ap.add_argument("--out", help="Output directory (required unless --list-collections is used)")
+    ap.add_argument("--scale", type=float, default=4.0, help="PDF render scale (default 4x, 288 dpi)")
+    ap.add_argument("--only-tagged", action="store_true", help="Skip image annotations without tags")
+    args = ap.parse_args()
+
+    if args.list_collections:
+        try:
+            collections = collect_collections()
+        except Exception as exc:
+            raise SystemExit(f"Cannot read collections: {exc}")
+        if not collections:
+            print("No collections found")
+            return
+        width = max(len(c["name"]) for c in collections)
+        for collection in sorted(
+            collections, key=lambda c: (c["name"].lower(), c["key"])
+        ):
+            print(f"{collection['name'].ljust(width)}  ->  {collection['key']}")
+        return
+
+    if not args.out:
+        ap.error("--out is required unless --list-collections is used")
+
+    if not node_available():
+        raise SystemExit(
+            "Node.js not found. Install Node >=20 or set NODE (legacy: DSH_NODE) to its executable."
+        )
+
+    if args.item_key:
+        result = export_item(args.item_key, Path(args.out), args.scale, args.only_tagged)
+        if result["status"] == "no-image-annotations":
+            raise SystemExit("No image annotations found")
+        return
+
+    try:
+        collection = resolve_collection(args.collection_key)
+        item_keys = collect_collection_item_keys(collection["key"])
+    except Exception as exc:
+        raise SystemExit(f"Cannot read collection {args.collection_key}: {exc}")
+
+    base = Path(args.out)
+    base.mkdir(parents=True, exist_ok=True)
+    print(f"collection: {collection['name']} ({collection['key']})")
+    print(f"items: {len(item_keys)}")
+
+    rows = []
+    errors = 0
+    for index, item_key in enumerate(item_keys, start=1):
+        print(f"[{index}/{len(item_keys)}] {item_key}")
+        try:
+            result = export_item(item_key, base / item_key, args.scale, args.only_tagged)
+            rows.append(
+                {
+                    "item_key": item_key,
+                    "title": result["item"].get("title", ""),
+                    "status": result["status"],
+                    "out_dir": item_key,
+                    "new_files": result["new_files"],
+                    "total_files": result["total_files"],
+                }
+            )
+        except SystemExit as exc:
+            errors += 1
+            rows.append(
+                {
+                    "item_key": item_key,
+                    "title": "",
+                    "status": "error",
+                    "out_dir": item_key,
+                    "error": str(exc),
+                }
+            )
+            print(f"ERROR {item_key}: {exc}", file=sys.stderr)
+        except Exception as exc:
+            errors += 1
+            rows.append(
+                {
+                    "item_key": item_key,
+                    "title": "",
+                    "status": "error",
+                    "out_dir": item_key,
+                    "error": f"{type(exc).__name__}: {exc}",
+                }
+            )
+            print(f"ERROR {item_key}: {type(exc).__name__}: {exc}", file=sys.stderr)
+
+    summary_path = base / "collection.json"
+    summary_path.write_text(
+        json.dumps(
+            {
+                "collection": collection,
+                "scale": args.scale,
+                "only_tagged": args.only_tagged,
+                "items": rows,
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    counts = {}
+    for row in rows:
+        counts[row["status"]] = counts.get(row["status"], 0) + 1
+    print(
+        f"collection export finished: {len(rows)} item(s), "
+        + ", ".join(f"{key}={value}" for key, value in sorted(counts.items()))
+    )
+    print(f"summary: {summary_path}")
+    if errors:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
