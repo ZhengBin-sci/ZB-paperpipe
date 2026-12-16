@@ -108,3 +108,20 @@ uv run python tools\figure-packets.py `
 - `--case` 可重复，格式为 `名字=图片路径`，名字只用来创建图包子目录；
 - 之后由 AI 读取图包并写 `spec.json`，再由 WPD 取数和校验；
 - 图包、spec、结果和 overlay 都在 `digitized/` 下，默认不提交。
+
+## 第三步：自动校验
+
+```powershell
+uv run python tools\validate-digitization.py `
+  digitized\pilot-20261216\simple_clear\spec.json `
+  digitized\pilot-20261216\simple_blurry\spec.json
+```
+
+它检查：
+
+- 坐标轴校准误差是否超过 `--max-axis-error`（默认 0.3%）；
+- 数据集点数是否和 `points` / `labels` / `xvals` 期望数量一致；
+- 空数据集、缺失值、重复标签；
+- 图片、`results.json` 和 overlay 是否存在。
+
+每个图目录会写入 `checks.json`。结果为 `PASS` / `WARN` / `FAIL`；`FAIL` 时退出码为 1，并在报告里标记 `needsAiReview`。也可以传目录，递归查找其中的 `spec.json`。
