@@ -1,0 +1,18 @@
+.DS_Store
+node_modules
+combined.js
+/*.html
+wpd.min.js
+wpd_node.js
+experiments
+test-results/
+playwright-report/
+# your own projects (the examples and the README are tracked)
+projects/*
+!projects/README.md
+!projects/example_*
+# work folders of the /digitize skill
+digitized/
+# local Claude Code state (the shared skills are in .agents/skills)
+.claude/settings.local.json
+.claude/scheduled_tasks.lock

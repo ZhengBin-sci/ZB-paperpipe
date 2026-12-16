@@ -1,0 +1,1527 @@
+
+
+<!DOCTYPE html>
+<!--
+    WebPlotDigitizer - web based chart data extraction software (and more)
+
+    Copyright (C) 2026 Ankit Rohatgi
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU Affero General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU Affero General Public License for more details.
+
+    You should have received a copy of the GNU Affero General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>
+-->
+<html>
+
+
+
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="Description" content="DSHPlot v0.10 - Веб-инструмент для извлечения числовых данных из изображений графиков и диаграмм." />
+    <meta name="Keywords" content="Plot, Digitizer, WebPlotDigitizer, Ankit Rohatgi, Extract Data, Convert Plots, XY, Polar, Ternary, Map, HTML5" />
+    <meta name="Author" content="Ankit Rohatgi" />
+    <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="pragma" content="no-cache" />
+    <meta http-equiv="expires" content="-1" />
+    <title>DSHPlot v0.10</title>
+    <link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="styles/styles.css" type="text/css" media="screen" />
+    <link rel="stylesheet" href="styles/widgets.css" type="text/css" media="screen" />
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+    
+<script src="wpd.min.js"></script>
+
+
+    <!-- thirdparty -->
+    <script type="module" src="node_modules/pdfjs-dist/build/pdf.min.mjs"></script>
+    <script src="node_modules/tarballjs/tarball.js"></script>
+</head>
+
+<body>
+
+    <div id="loadingCurtain" style="position: absolute; top: 0px; left: 0px; z-index: 100; width: 100%; height: 100%; background-color: white;">
+        Загрузка приложения, пожалуйста, подождите...
+        <br />
+        <br />
+        Проблемы с загрузкой? Убедитесь, что у вас установлена последняя версия Google Chrome, Firefox, Safari или Microsoft Edge.
+    </div>
+
+    <div id="wpd-tooltip"></div>
+
+    <div id="allContainer">
+        <!-- toolbar + graphics -->
+        <div id="mainContainer">
+            <div id="topContainer">
+                <div style="display: inline-block; width: 170px; text-align: center; padding-top: 9px;">
+
+                    <img src="images/icon/icon.svg" width="18" height="18" style="vertical-align: middle; filter: brightness(0) invert(1);" />
+
+                    <a href="#" onclick="wpd.popup.show('helpWindow'); return false;" title="Acknowledgements" style="text-decoration: none; color: white; vertical-align: middle; font-size: 13px;">Acknowledge</a>
+                </div>
+                <div id="menuButtonsContainer">
+
+<div class="wpd-menu">
+    <div class="wpd-menu-header">Файл</div>
+    <div class="wpd-menu-dropdown">
+        <ul>
+            <li onclick="wpd.popup.show('loadNewImage');">Загрузить изображение(я)/PDF</li>
+            <li onclick="wpd.saveResume.load();">Загрузить проект с диска</li>
+            
+            <li onclick="wpd.serverProjects.showList();">Загрузить проект с сервера</li>
+            
+            <li onclick="wpd.saveResume.save();">Сохранить проект на диск</li>
+            
+        </ul>
+    </div>
+</div>
+
+<div class="wpd-menu">
+    <div class="wpd-menu-header">Справка</div>
+    <div class="wpd-menu-dropdown">
+        <ul>
+            <li id="wpd-helpmenu-about" onclick="wpd.popup.show('helpWindow');">О программе WebPlotDigitizer</li>
+            
+            <li id="wpd-helpmenu-manual" onclick="window.open('/docs/', '_blank');">Руководство пользователя</li>
+            
+        </ul>
+    </div>
+</div>
+
+
+
+
+<div class="wpd-menu">
+    <div class="wpd-menu-header">
+        <span title="Ваша учётная запись"><i class="bi bi-person-circle"></i></span>
+    </div>
+    <div class="wpd-menu-dropdown">
+        <ul>
+            <li onclick="window.open('/account', '_blank');">Учётная запись</li>
+            <li onclick="wpd.showPrefs();">Настройки</li>
+            <li onclick="window.open('/api/logout', '_self');">Выйти</li>
+        </ul>
+    </div>
+</div>
+</div>
+
+
+                <div id="topToolbarContainer">
+                    <!-- controls that show on top -->
+                    <div style="position:relative;">
+                        <!-- Extra toolbars go here -->
+                        
+
+<div id="quick-actions-toolbar" class="toolbar permanent-toolbar">
+    <p>
+        <button onclick="wpd.popup.show('loadNewImage');" class="toolbar-button has-tooltip" data-tooltip="Загрузить изображение/PDF">
+            <i class="bi-image"></i> <span class="toolbar-button-label"></span>
+        </button>
+        <button onclick="wpd.saveResume.save();" class="toolbar-button has-tooltip" data-tooltip="Сохранить проект">
+            <i class="bi-save"></i> <span class="toolbar-button-label"></span>
+        </button>
+        <button onclick="wpd.calibrateAxesDialog.open();" class="toolbar-button has-tooltip" data-tooltip="Добавить калибровку осей">
+            <i class="bi-plus-square"></i> <span class="toolbar-button-label"></span>
+        </button>
+        <button onclick="wpd.dataSeriesManagement.showAddDataset();" class="toolbar-button has-tooltip" data-tooltip="Добавить набор данных">
+            <i class="bi-database-add"></i> <span class="toolbar-button-label"></span>
+        </button>
+    </p>
+</div>
+
+<!-- Adjust Points Toolbar -->
+<div id="adjustDataPointsToolbar" class="toolbar">
+    <p><input type="button" value="Показать комбинации клавиш" onclick="wpd.popup.show('adjust-data-points-keyboard-shortcuts-window');" /></p>
+</div>
+                    </div>
+                </div>
+
+                <div style="display: inline-block; text-align: right; padding-top: 9px; padding-right: 14px; white-space: nowrap; flex: 0 0 auto;">
+                    <button type="button" onclick="wpd.graphicsWidget.rotateCounterClockwise();" class="toolbar-button has-tooltip" data-tooltip="Повернуть на 90° против часовой стрелки">
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                    </button>
+                    <button type="button" onclick="wpd.graphicsWidget.rotateClockwise();" class="toolbar-button has-tooltip" data-tooltip="Повернуть на 90° по часовой стрелке">
+                        <i class="bi bi-arrow-clockwise"></i>
+                    </button>
+                    <button type="button" onclick="wpd.graphicsWidget.zoomIn();" class="toolbar-button has-tooltip" data-tooltip="Увеличить (Ctrl/Cmd+прокрутка)">+</button>
+                    <button type="button" onclick="wpd.graphicsWidget.zoomOut();" class="toolbar-button has-tooltip" data-tooltip="Уменьшить (Ctrl/Cmd+прокрутка)">-</button>
+                    <button type="button" onclick="wpd.graphicsWidget.zoom100perc();" class="toolbar-button has-tooltip" data-tooltip="Показать реальный размер">100%</button>
+                    <button type="button" onclick="wpd.graphicsWidget.zoomFit();" class="toolbar-button has-tooltip" data-tooltip="Вписать изображение в экран">Вписать</button>
+                    <button onclick="wpd.graphicsWidget.toggleExtendedCrosshairBtn();" class="toolbar-button has-tooltip" style="background-image: url('images/crosshair.png'); background-repeat: no-repeat; background-position: center;" id="extended-crosshair-btn" data-tooltip="Переключить расширенное перекрестие">&nbsp;</button>
+                </div>
+
+            </div>
+
+            <div style="display: flex;">
+                <div id="left-side-container" style="width:200px; flex: 0 0 169px;">
+                    <!-- tree control -->
+                    
+
+<div style="display: flex; flex-direction: column; width: 168px; max-height:100%;">
+    <div id="tree-container" style="flex: 1; overflow-y: auto; outline:none;" tabindex="1">
+        <!-- tree -->
+    </div>
+
+    <!-- tree widgets -->
+    <div id="image-item-tree-widget" class="tree-widget" style="flex: 0 0 100px;">
+        <p class="sidebar-title">Изображение</p>
+        <center>
+            <p><input type="button" value="Информация об изображении" style="width:150px;" onclick="wpd.imageEditing.showImageInfo();" /></p>
+        </center>
+    </div>
+
+    <div id="axes-group-tree-widget" class="tree-widget" style="flex: 0 0 100px;">
+        <p class="sidebar-title">Оси</p>
+        <center>
+            <p><input type="button" value="Добавить калибровку" style="width:150px;" onclick="wpd.alignAxes.addCalibration();" /></p>
+            <p><input type="button" value="Удалить сетку" style="width:150px;" onclick="wpd.gridDetection.start();" /></p>
+            <!-- <p><input type="button" value="Импортировать калибровку" style="width:150px;"/></p> -->
+            <!-- <p><input type="button" value="Экспортировать калибровку" style="width:150px;"/></p> -->
+        </center>
+    </div>
+
+    <div id="axes-item-tree-widget" class="tree-widget" style="flex: 0 0 100px;">
+        <p class="sidebar-title">Оси</p>
+        <center>
+            <p><input type="button" value="Переименовать" style="width:150px;" onclick="wpd.alignAxes.showRenameAxes();" /></p>
+            <p><input type="button" value="Удалить" style="width:150px;" onclick="wpd.alignAxes.deleteCalibration();" /></p>
+        </center>
+    </div>
+
+    <div id="dataset-group-tree-widget" class="tree-widget" style="flex: 0 0 130px;">
+        <p class="sidebar-title">Наборы данных</p>
+        <center>
+            <p><input type="button" value="Добавить набор данных" style="width:150px;" onclick="wpd.dataSeriesManagement.showAddDataset();" /></p>
+            <p><input type="button" value="Экспортировать все данные" style="width:150px;" onclick="wpd.dataExport.show();" /></p>
+        </center>
+        <center>
+            <p><input type="button" value="Очистить все данные" style="width:150px;" onclick="wpd.dataSeriesManagement.clearAllDatasets();" /></p>
+        </center>
+    </div>
+
+    <div id="measurement-group-tree-widget" class="tree-widget" style="flex: 0 0 100px;">
+        <p class="sidebar-title">Измерения</p>
+        <center>
+            <p><input type="button" value="Расстояние" style="width:150px;" onclick="wpd.tree.addMeasurement(wpd.measurementModes.distance);" /></p>
+            <p><input type="button" value="Угол" style="width:150px;" onclick="wpd.tree.addMeasurement(wpd.measurementModes.angle);" /></p>
+            <p><input type="button" value="Площадь/периметр" style="width:150px;" onclick="wpd.tree.addMeasurement(wpd.measurementModes.area);" /></p>
+        </center>
+    </div>
+
+    <div id="dataset-item-tree-widget" class="tree-widget" style="flex: 0 0 100px;">
+        <p class="sidebar-title">Набор данных</p>
+        <center>
+            <p>Оси: <select id="dataset-item-axes-select" style="min-width:100px; max-width:150px;" onchange="wpd.dataSeriesManagement.changeAxes(this.value);"></select></p>
+            <p><input type="button" value="Цвет отображения" style="width: 150px;" id="dataset-display-color-picker-button" onclick="wpd.dataSeriesManagement.startColorPicker();" /></p>
+            <div id="dataset-display-color-picker-container"></div>
+        <p><input type="button" value="Переименовать набор данных" style="width:150px;" onclick="wpd.dataSeriesManagement.showRenameDataset();" /></p>
+        <p><input type="button" value="Duplicate Dataset" style="width:150px;" onclick="wpd.dataSeriesManagement.duplicateDataset();" /></p>
+        <p><input type="button" value="Удалить набор данных" style="width:150px;" onclick="wpd.dataSeriesManagement.deleteDataset();" /></p>
+            <p><input type="button" value="Редактировать группы точек" id="dataset-edit-point-groups-button" style="width: 150px;" onclick="wpd.pointGroups.showSettingsPopup();" /></p>
+            <p><input type="button" value="Просмотреть данные" style="width:150px;" onclick="wpd.dataTable.showTable();" /></p>
+            <p><input type="button" value="Очистить данные" style="width:150px;" onclick="wpd.acquireData.clearAll();" /></p>
+            <p>Точки данных: <span class="data-point-counter">0</span></p>
+        </center>
+    </div>
+
+    <div id="distance-item-tree-widget" class="tree-widget" style="flex: 0 0 100px;">
+        <p class="sidebar-title">Расстояние</p>
+        <center>
+            <p>Оси: <select id="distance-item-axes-select" style="min-width:100px; max-width:150px;" onchange="wpd.measurement.changeAxes(this.value);"></select></p>
+            <p><input type="button" value="Очистить всё" style="width:150px;" onclick="wpd.measurement.clearAll();" /></p>
+            <p><input type="button" value="Просмотреть данные" style="width:150px;" onclick="wpd.dataTable.showDistanceData();" /></p>
+        </center>
+    </div>
+
+    <div id="angle-item-tree-widget" class="tree-widget" style="flex: 0 0 100px;">
+        <p class="sidebar-title">Угол</p>
+        <center>
+            <p><input type="button" value="Очистить всё" style="width:150px;" onclick="wpd.measurement.clearAll();" /></p>
+            <p><input type="button" value="Просмотреть данные" style="width:150px;" onclick="wpd.dataTable.showAngleData();" /></p>
+        </center>
+    </div>
+
+    <div id="area-item-tree-widget" class="tree-widget" style="flex: 0 0 100px;">
+        <p class="sidebar-title">Площадь/периметр</p>
+        <center>
+            <p>Оси: <select id="area-item-axes-select" style="min-width:100px; max-width:150px;" onchange="wpd.measurement.changeAxes(this.value);"></select></p>
+            <p><input type="button" value="Очистить всё" style="width:150px;" onclick="wpd.measurement.clearAll();" /></p>
+            <p><input type="button" value="Просмотреть данные" style="width:150px;" onclick="wpd.dataTable.showAreaData();" /></p>
+        </center>
+    </div>
+
+</div>
+                </div>
+
+                <div id="graphicsContainer" style="flex: 1;">
+                    <!-- the main canvas goes here -->
+                    <div id="canvasDiv" style="position:relative;">
+                        <canvas id="mainCanvas" class="canvasLayers" style="z-index:1;"></canvas>
+                        <canvas id="dataCanvas" class="canvasLayers" style="z-index:2;"></canvas>
+                        <canvas id="drawCanvas" class="canvasLayers" style="z-index:3;"></canvas>
+                        <canvas id="hoverCanvas" class="canvasLayers" style="z-index:4;"></canvas>
+                        <canvas id="topCanvas" class="canvasLayers" style="z-index:5;"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div id="bottomContainer">
+                <div id="bottomNavbarContainer">
+
+<!-- Image and Page navigation bar -->
+<div id="imageAndPageNavbar">
+    <span class="files" hidden>Изображение: </span>
+    <div class="files" hidden><select id="image-file-select" style="width:100%;" onchange="wpd.appData.getFileManager().switch(this.value);"></select></div>
+    <div id="navSeparator" hidden></div>
+    <span class="paged" hidden>Страница: </span>
+    <div class="paged" hidden><select id="image-page-nav-select" style="width:100%;" onchange="wpd.appData.getPageManager().switch(this.value);"></select></div>
+    <div class="paged" hidden><input type="button" value="Назад" style="width:100px;" onclick="wpd.appData.getPageManager().previous();" /></div>
+    <div class="paged" hidden><input type="button" value="Далее" style="width:100px;" onclick="wpd.appData.getPageManager().next();" /></div>
+    <div class="paged" hidden><input type="button" value="Метки страниц" style="width:100px;" onclick="wpd.popup.show('image-page-relabel-popup');" /></div>
+</div></div>
+            </div>
+        </div>
+
+        <!-- sidebar + zoom -->
+        <div id="sidebarContainer">
+            <!-- zoom window goes here -->
+            <div style="position:relative;" id="zoomDiv">
+                <canvas id="zoomCanvas" class="zoomLayers" width=250 height=250 style="position:relative; top: 0px; left: 0px; z-index:1;"></canvas>
+                <canvas id="zoomCrossHair" class="zoomLayers" width=250 height=250 style="position:absolute; top: 0px; left: 0px; z-index:2; background:transparent;"></canvas>
+                <div id="cursorPosition" style="position:relative;">
+                    [<span id="mousePosition"></span>]
+                </div>
+                <div id="zoom-hint">Совет: выбранную точку можно сдвигать клавишами со стрелками (Shift — быстрее, при увеличении — точнее)</div>
+            </div>
+
+            <div id="zoom-settings-container">
+                <button id="zoom-settings-button" class="has-tooltip" onclick="wpd.zoomView.showSettingsWindow();" data-tooltip="Изменить настройки масштаба">
+                    <i class="bi bi-gear-fill"></i>
+                </button>
+            </div>
+
+            <div style="position:relative;" id="sidebarControlsContainer">
+                <!-- side bars go here -->
+                
+
+<!-- axes calibration -->
+<div id="axes-calibration-sidebar" class="sidebar">
+    <p class="sidebar-title">Калибровка осей</p>
+    <p>Щёлкайте по точкам для выбора и используйте клавиши-стрелки для изменения положения. Используйте Shift+стрелка для более быстрого перемещения. По завершении нажмите «Готово».</p>
+    <p align="center"><input type="button" value="Готово!" style="width: 120px;" onclick="wpd.alignAxes.getCornerValues();" /></p>
+</div>
+
+<!-- acquire data -->
+<div id="acquireDataSidebar" class="sidebar">
+    <p class="sidebar-title">Ручное извлечение</p>
+    <p>
+        <input type="button" value="Добавить точку (A)" onclick="wpd.acquireData.manualSelection();" style="width:115px;" id="manual-select-button">
+        <input type="button" value="Изменить точку (S)" onClick="wpd.acquireData.adjustPoints();" style="width: 115px;" id="manual-adjust-button">
+    </p>
+    <p>
+        <input type="button" value="Удалить точку (D)" onclick="wpd.acquireData.deletePoint();" style="width: 115px;" id="delete-point-button">
+        <input type="button" value="Редактировать метки (E)" id="edit-data-labels" onclick="wpd.acquireData.editLabels();" style="display: none; width: 115px;">
+    </p>
+    <br />
+    <p class="sidebar-title">Автоматическое извлечение</p>
+    <p>Маска <input type="button" value="Область" style="width:50px;" onclick="wpd.dataMask.markBox();" id="box-mask"><input type="button" value="Кисть" style="width:45px;" onClick="wpd.dataMask.markPen();" id="pen-mask"><input type="button" value="Стереть" style="width:50px;" onClick="wpd.dataMask.eraseMarks();" id="erase-mask"><input type="button" value="Просмотр" style="width:40px;" onclick="wpd.dataMask.viewMask();" id="view-mask" /></p>
+    <div id="mask-erase-container" class="sidebar-extras">
+        <p align="center">Ширина <input type="range" id="eraseThickness" min="1" max="150" value="20" style="width:100px;" oninput="document.getElementById('eraseThicknessValue').value = this.value;"> <input type="number" id="eraseThicknessValue" min="1" max="150" value="20" style="width:50px;" oninput="wpd.dataMask.setStrokeWidth('eraseThickness', this.value);"></p>
+        <p align="center"><input type="button" id="clearMaskBtn" value="Стереть всё" style="width:80px;" onclick="wpd.dataMask.confirmClearMask();" /></p>
+    </div>
+    <div id="mask-paint-container" class="sidebar-extras">
+        <p align="center">Ширина <input type="range" id="paintThickness" min="1" max="150" value="20" style="width:100px;" oninput="document.getElementById('paintThicknessValue').value = this.value;"> <input type="number" id="paintThicknessValue" min="1" max="150" value="20" style="width:50px;" oninput="wpd.dataMask.setStrokeWidth('paintThickness', this.value);"></p>
+    </div>
+    <hr />
+    <p>Цвет
+        <button id="color-button" onclick="wpd.colorPicker.startPicker();" style="width: 25px;" class="has-tooltip" data-tooltip="Выбрать цвет из изображения">
+            <i class="bi bi-eyedropper"></i>
+        </button>
+
+        <select id="color-detection-mode-select" onchange="wpd.colorPicker.changeDetectionMode();">
+            <option value="fg">Передний план</option>
+            <option value="bg">Фон</option>
+        </select>
+    </p>
+    <div id="dataset-color-picker-container"></div>
+    <p>Расстояние <input type="text" size="3" id="color-distance-value" onchange="wpd.colorPicker.changeColorDistance();" />
+        <input type="button" value="Фильтр цветов" onclick="wpd.colorPicker.testColorDetection();" style="width: 90px;">
+    </p>
+    <hr />
+    <p>Алгоритм
+        <select id="auto-extract-algo-name" onchange="wpd.algoManager.applyAlgoSelection();"></select>
+    </p>
+    <div id="algo-parameter-container" style="margin-left: 10px; margin-top: 5px;"></div>
+    <div id="template-matcher-controls" class="algo-controls">
+        <p>
+            Шаблон
+            <button id="template-selection-point-btn" onclick="wpd.algoManager.selectTemplate('point');">Точка</button>
+            <button id="template-selection-box-btn" onclick="wpd.algoManager.selectTemplate('box');">Область</button>
+        </p>
+    </div>
+    <div id="custom-indeps-controls" class="algo-controls">
+        <p>
+            <button onclick="wpd.algoManager.getCustomXValues();">Задать пользовательские значения X</button>
+        </p>
+    </div>
+    <p style="margin-top: 5px;">
+        <input type="button" value="Выполнить" id="algo-run-btn" style="width:40px;" onclick="wpd.algoManager.run();" />
+    </p>
+    <div id="point-groups-controls" hidden>
+        <br />
+        <p class="sidebar-title">Группы точек</p>
+        <p>Текущий кортеж: <span id="current-point-tuple-index" style="font-weight: bold;"></span></p>
+        <p>Текущая группа: <span id="current-point-group-name" style="font-weight: bold;"></span></p>
+        <p>
+            <input type="button" value="Предыдущая группа (,)" onclick="wpd.pointGroups.previousGroup();" style="width: 115px;">
+            <input type="button" value="Следующая группа (.)" onclick="wpd.pointGroups.nextGroup();" style="width: 115px;">
+        </p>
+    </div>
+    <div id="value-overrides-controls" hidden>
+        <br />
+        <p class="sidebar-title">Переопределения</p>
+        <p>
+            <input type="button" value="Переопределить значения (R)" id="override-data-values" style="width: 140px;">
+            <span id="overridden-data-indicator" hidden>&#8682;</span>
+        </p>
+    </div>
+</div>
+
+<!-- color picker -->
+<div id="color-picker-widget" class="sidebar-extras">
+    <p>RGB: </p>
+    <div style="float: right; position: absolute; top: 2px; right: 2px;">
+        <button onclick="wpd.colorSelectionWidget.closePicker();">X</button>
+    </div>
+    <p>
+        <input type="text" size="3" value="255" id="color-picker-red" onchange="wpd.colorSelectionWidget.setColor();" />,
+        <input type="text" size="3" value="255" id="color-picker-green" onchange="wpd.colorSelectionWidget.setColor();" />,
+        <input type="text" size="3" value="255" id="color-picker-blue" onchange="wpd.colorSelectionWidget.setColor();" />
+    </p>
+    <p>Преобладающие цвета:</p>
+    <div id="color-picker-dominant-colors"></div>
+</div>
+
+<!-- edit image -->
+<div id="editImageToolbar" class="sidebar">
+    <p align="center"><b>Редактировать изображение</b></p>
+    <p align="center"><input type="button" value="Отразить по гор." style="width: 75px;" onclick="hflip();"><input type="button" value="Отразить по верт." style="width: 75px;" onClick="vflip();"></p>
+    <p align="center"><input type="button" value="Обрезать" style="width: 150px;" onclick="cropPlot();"></p>
+    <p align="center"><input type="button" value="Восстановить" style="width: 150px;" onclick="restoreOriginalImage();"></p>
+    <p align="center"><input type="button" value="Сохранить в .PNG" style="width: 150px;" onclick="savePNG();"></p>
+</div>
+
+<!-- distance measurement -->
+<div id="measure-distances-sidebar" class="sidebar">
+    <p class="sidebar-title">Измерить расстояния</p>
+    <p>
+        <input type="button" value="Добавить пару (A)" style="width: 115px;" id="add-pair-button" onclick="wpd.measurement.addItem();" />
+        <input type="button" value="Удалить пару (D)" style="width: 115px;" id="delete-pair-button" onclick="wpd.measurement.deleteItem();" />
+    </p>
+</div>
+
+<!-- angle measurement -->
+<div id="measure-angles-sidebar" class="sidebar">
+    <p class="sidebar-title">Измерить углы</p>
+    <p>
+        <input type="button" value="Добавить угол (A)" style="width: 115px;" id="add-angle-button" onclick="wpd.measurement.addItem();" />
+        <input type="button" value="Удалить угол (D)" style="width: 115px;" id="delete-angle-button" onclick="wpd.measurement.deleteItem();" />
+    </p>
+</div>
+
+<!-- distance measurement -->
+<div id="measure-area-sidebar" class="sidebar">
+    <p class="sidebar-title">Измерить площадь/периметр</p>
+    <p align="center"><input type="button" value="Добавить многоугольник (A)" style="width: 145px;" id="add-polygon-button" onclick="wpd.measurement.addItem();" /></p>
+    <p align="center"><input type="button" value="Удалить многоугольник (D)" style="width: 145px;" id="delete-polygon-button" onclick="wpd.measurement.deleteItem();" /></p>
+    <br />
+    <p><span id="add-polygon-info">Нажмите Enter или Esc, чтобы завершить многоугольник</span></p>
+</div>
+
+
+<!-- open path measurement -->
+<div id="measure-open-path-sidebar" class="sidebar">
+    <p class="sidebar-title">Измерить путь</p>
+    <p>
+        <input type="button" value="Добавить путь (A)" style="width: 115px;" id="add-open-path-button" onclick="wpd.measurement.addItem();" />
+        <input type="button" value="Удалить путь (D)" style="width: 115px;" id="delete-open-path-button" onclick="wpd.measurement.deleteItem();" />
+    </p>
+</div>
+
+<!-- closed path measurement -->
+<div id="measure-closed-path-sidebar" class="sidebar">
+    <p class="sidebar-title">Измерить замкнутый путь</p>
+    <p>
+        <input type="button" value="Добавить путь (A)" style="width: 115px;" id="add-closed-path-button" onclick="wpd.measurement.addItem();" />
+        <input type="button" value="Удалить путь (D)" style="width: 115px;" id="delete-closed-path-button" onclick="wpd.measurement.deleteItem();" />
+    </p>
+</div>
+
+<!-- grid detection -->
+<div id="grid-detection-sidebar" class="sidebar">
+    <p class="sidebar-title">Обнаружить сетку</p>
+    <p>
+        Маска
+        <input type="button" value="Область" style="width: 60px;" id="grid-mask-box" onclick="wpd.gridDetection.markBox();" />
+        <input type="button" value="Очистить" style="width: 60px;" id="grid-mask-clear" onclick="wpd.gridDetection.clearMask();" />
+        <input type="button" value="Просмотр" style="width: 60px;" id="grid-mask-view" onclick="wpd.gridDetection.viewMask();" />
+    </p>
+    <hr />
+    <p>
+        Цвет
+        <input type="button" value="Выбрать" style="width: 60px;" id="grid-color-picker-button" onclick="wpd.gridDetection.startColorPicker();" />
+        <input type="text" value="10" style="width: 60px;" id="grid-color-distance" onchange="wpd.gridDetection.changeColorDistance();" />
+        <input type="button" value="Проверить" style="width: 60px;" id="grid-color-test" onclick="wpd.gridDetection.testColor();" />
+    </p>
+    <div id="grid-color-picker-container"></div>
+    <p align="center"><input type="checkbox" id="grid-background-mode" checked onchange="wpd.gridDetection.changeBackgroundMode();" /> Режим фона</p>
+    <hr />
+    <table>
+        <tr>
+            <td align="right">Горизонтально </td>
+            <td><input type="checkbox" id="grid-horiz-enable" checked /></td>
+        </tr>
+        <tr>
+            <td align="right">X% </td>
+            <td>&nbsp; <input type="text" value="80" id="grid-horiz-perc" style="width: 40px;" /></td>
+        </tr>
+        <tr>
+            <td align="right">Вертикально </td>
+            <td><input type="checkbox" id="grid-vert-enable" checked /></td>
+        </tr>
+        <tr>
+            <td align="right">Y% </td>
+            <td>&nbsp; <input type="text" value="80" id="grid-vert-perc" style="width: 40px;" /></td>
+        </tr>
+    </table>
+    <hr />
+    <p align="center">
+        <input type="button" value="Обнаружить" style="width: 100px;" onclick="wpd.gridDetection.run();" />
+        &nbsp;
+        <input type="button" value="Сбросить" style="width: 100px;" onclick="wpd.gridDetection.reset();" />
+    </p>
+</div>
+
+<!-- startup sidebar -->
+<div id="start-sidebar" class="sidebar">
+    <p class="sidebar-title">DSHPlot v0.10</p>
+    <br />
+    <center>
+        <p><input type="button" value="Загрузить изображение" style="width: 180px;" onclick="wpd.popup.show('loadNewImage');" /></p>
+        <p><input type="button" value="Руководство пользователя" style="width: 180px;" onclick="window.open('/docs/','_blank');" /></p>
+    </center>
+</div>
+
+<!-- image editing sidebar -->
+<div id="image-editing-sidebar" class="sidebar">
+    <p class="sidebar-title">Редактирование изображения</p>
+    <br />
+    <center>
+        <p align="center">
+            <input type="button" value="Отменить" style="width: 120px;" onclick="wpd.imageEditing.undo()" id="image-editing-undo" />
+            <input type="button" value="Повторить" style="width: 120px;" onclick="wpd.imageEditing.redo()" id="image-editing-redo" />
+        </p>
+        <br />
+        <p align="center">
+            <input type="button" value="Обрезать" style="width: 120px;" onclick="wpd.imageEditing.startImageCrop()" id="image-editing-crop" />
+            <!-- <input type="button" value="Исправить перспективу" style="width: 120px;" onclick="wpd.imageEditing.startPerspective()" id="image-editing-perspective" /> -->
+        </p>
+        <!--
+        <p align="center">
+            <input type="button" value="Повернуть" style="width: 120px;" onclick="" id="image-editing-rotate" />
+            <input type="button" value="?" style="width: 120px;" onclick="" id="image-editing-misc" />
+        </p>
+        -->
+        <p><span id="image-editing-crop-info">Щёлкните и перетащите, чтобы отметить область обрезки. Нажмите Enter, чтобы завершить обрезку, или Esc для отмены</span></p>
+    </center>
+</div>
+
+<div id="xy-axes-sidebar" class="sidebar">
+    <p class="sidebar-title">Калибровка осей XY</p>
+    <p>Укажите четыре точки: X1, X2 на оси X и Y1, Y2 на оси Y</p>
+    <table style="padding: 10px;">
+        <tr>
+            <td style="text-align: right;">Ось X</td>
+            <td style="padding-left: 10px;">
+                <select style="width:120px;" id="xy-axes-xscale">
+                    <option value="linear">Линейная</option>
+                    <option value="log">Логарифмическая (любое основание)</option>
+                    <option value="date">Дата/время</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">X1</td>
+            <td style="padding-left: 10px;"><input type="text" value="0" style="width:120px;" id="xy-axes-x1" /></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">X2</td>
+            <td style="padding-left: 10px;"><input type="text" value="1" style="width:120px;" id="xy-axes-x2" /></td>
+        </tr>
+        <tr>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">Ось Y</td>
+            <td style="padding-left: 10px;">
+                <select style="width:120px;" id="xy-axes-yscale">
+                    <option value="linear">Линейная</option>
+                    <option value="log">Логарифмическая (любое основание)</option>
+                    <option value="date">Дата/время</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">Y1</td>
+            <td style="padding-left: 10px;"><input type="text" value="0" style="width:120px;" id="xy-axes-y1" /></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">Y2</td>
+            <td style="padding-left: 10px;"><input type="text" value="1" style="width:120px;" id="xy-axes-y2" /></td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <p><label><input type="checkbox" id="xy-axes-skip-rotation"> Пропустить коррекцию поворота</label></p>
+            </td>
+        </tr>
+    </table>
+    <p>Имя: <input type="text" style="width:140px;" id="xy-axes-name" /></p>
+    <p align="center">
+        <button id="xy-axes-calibrate" onclick="wpd.alignAxes.align();">Калибровать</button>
+    </p>
+    <p>&nbsp;</p>
+    <hr>
+    <p class="footnote">Refer to the expected <a href="/docs/#input-format-for-calibration-values" target="_blank">input format for calibration values</a>, especially for dates and exponentials.</p>
+</div>
+
+<div id="bar-axes-sidebar" class="sidebar">
+    <p class="sidebar-title">Калибровка столбчатой диаграммы</p>
+    <p>Укажите две точки на осях вдоль столбцов (P1, P2)</p>
+    <table style="padding: 10px;">
+        <tr>
+            <td style="text-align: right;">Шкала</td>
+            <td style="padding-left: 10px;">
+                <select style="width:120px;" id="bar-axes-scale">
+                    <option value="linear">Линейная</option>
+                    <option value="log">Логарифмическая (любое основание)</option>
+                    <option value="date">Дата/время</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">P1</td>
+            <td style="padding-left: 10px;"><input type="text" value="0" style="width:120px;" id="bar-axes-p1" /></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">P2</td>
+            <td style="padding-left: 10px;"><input type="text" value="1" style="width:120px;" id="bar-axes-p2" /></td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <p><label><input type="checkbox" id="bar-axes-rotated"> Повёрнутые оси (не строго вертикальные или горизонтальные)</label></p>
+            </td>
+        </tr>
+    </table>
+    <p>Имя: <input type="text" style="width:140px;" id="bar-axes-name" /></p>
+    <p align="center">
+        <button id="bar-axes-calibrate" onclick="wpd.alignAxes.align();">Калибровать</button>
+    </p>
+    <p>&nbsp;</p>
+    <hr>
+    <p class="footnote">Refer to the expected <a href="/docs/#input-format-for-calibration-values" target="_blank">input format for calibration values</a>, especially for dates and exponentials.</p>
+</div>
+
+<div id="map-axes-sidebar" class="sidebar">
+    <p class="sidebar-title">Калибровка карты</p>
+    <p>Укажите две точки на масштабной линейке/опорном размере (P1, P2)</p>
+    <table style="padding: 10px;">
+        <tr>
+            <td style="text-align: right;">Начало координат</td>
+            <td style="padding-left: 10px;">
+                <select style="width:120px;" id="map-axes-origin">
+                    <option value="bottom-left">Снизу слева</option>
+                    <option value="top-left">Сверху слева</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">Шкала</td>
+            <td style="padding-left: 10px;"><input type="text" value="1" style="width:120px;" id="map-axes-scale" /></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">Единицы</td>
+            <td style="padding-left: 10px;"><input type="text" value="Единицы" style="width:120px;" id="map-axes-units" /></td>
+        </tr>
+    </table>
+    <p>Имя: <input type="text" style="width:140px;" id="map-axes-name" /></p>
+    <p align="center">
+        <button id="map-axes-calibrate" onclick="wpd.alignAxes.align();">Калибровать</button>
+    </p>
+</div>
+
+<div id="polar-axes-sidebar" class="sidebar">
+    <p class="sidebar-title">Калибровка полярной диаграммы</p>
+    <p>Укажите начало координат и две известные точки (P1, P2)</p>
+    <table style="padding: 10px;">
+        <tr>
+            <td>Радиальная</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">Шкала</td>
+            <td style="padding-left: 10px;">
+                <select style="width:120px;" id="polar-axes-scale">
+                    <option value="linear">Линейная</option>
+                    <option value="log">Логарифмическая</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">R1</td>
+            <td style="padding-left: 10px;"><input type="text" value="1" style="width:120px;" id="polar-axes-r1" /></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">R2</td>
+            <td style="padding-left: 10px;"><input type="text" value="1" style="width:120px;" id="polar-axes-r2" /></td>
+        </tr>
+        <tr>
+            <td colspan="2">&nbsp;</td>
+        </tr>
+        <tr>
+            <td>Угловой</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">Единица</td>
+            <td style="padding-left: 10px;">
+                <select style="width:120px;" id="polar-axes-angular-units">
+                    <option value="degrees">Градусы</option>
+                    <option value="radians">Радианы</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">Ориентация</td>
+            <td style="padding-left: 10px;">
+                <select style="width:120px;" id="polar-axes-angular-orientation">
+                    <option value="anticlockwise">Против часовой стрелки</option>
+                    <option value="clockwise">По часовой стрелке</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">Θ1</td>
+            <td style="padding-left: 10px;"><input type="text" value="1" style="width:120px;" id="polar-axes-theta1" /></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">Θ2</td>
+            <td style="padding-left: 10px;"><input type="text" value="2" style="width:120px;" id="polar-axes-theta2" /></td>
+        </tr>
+    </table>
+    <p>Имя: <input type="text" style="width:140px;" id="polar-axes-name" /></p>
+    <p align="center">
+        <button id="polar-axes-calibrate" onclick="wpd.alignAxes.align();">Калибровать</button>
+    </p>
+</div>
+
+<div id="ternary-axes-sidebar" class="sidebar">
+    <p class="sidebar-title">Калибровка тройной диаграммы</p>
+    <p>Укажите три точки в вершинах тройной диаграммы (A, B, C)</p>
+    <table style="padding: 10px;">
+        <tr>
+            <td style="text-align: right;">Шкала</td>
+            <td style="padding-left: 10px;">
+                <select style="width:120px;" id="ternary-axes-scale">
+                    <option value="scale1">От 0 до 1</option>
+                    <option value="scale100">От 0 до 100</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: right; vertical-align: center;"><label>Обычная<input type="radio" id="ternary-axes-normal" name="ternary-axes-orientation" checked></label></td>
+            <td>
+                <img src="images/ternarynormal.png" width="150">
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: right; vertical-align: center;"><label>Обратная<input type="radio" id="ternary-axes-reverse" name="ternary-axes-orientation"></label></td>
+            <td>
+                <img src="images/ternaryreverse.png" width="150">
+            </td>
+        </tr>
+    </table>
+    <p>Имя: <input type="text" style="width:140px;" id="ternary-axes-name" /></p>
+    <p align="center">
+        <button id="ternary-axes-calibrate" onclick="wpd.alignAxes.align();">Калибровать</button>
+    </p>
+</div>
+
+<div id="ccr-axes-sidebar" class="sidebar">
+    <p class="sidebar-title">Калибровка круговой диаграммы</p>
+    <p>Укажите 5 точек: 3 при разных значениях, но в одно и то же время. 2 в разное время, но с тем же значением, что и R2</p>
+    <table style="padding: 10px;">
+        <tr>
+            <td>Время</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">Время начала диаграммы (T_Start)</td>
+            <td style="padding-left: 10px;"><input type="text" value="0" style="width:120px;" id="ccr-tstart" /></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">Время (T_0)</td>
+            <td style="padding-left: 10px;"><input type="text" value="0" style="width:120px;" id="ccr-t0" /></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">Время оборота</td>
+            <td style="padding-left: 10px;">
+                <select id="ccr-rotation-time">
+                    <option value="week">1 неделя (7 дней)</option>
+                    <option value="day">1 день (24 часа)</option>
+                    <!-- <option value="month">1 месяц</option> -->
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">Направление вращения</td>
+            <td style="padding-left: 10px;">
+                <select id="ccr-direction">
+                    <option value="anticlockwise">Против часовой стрелки</option>
+                    <option value="clockwise">По часовой стрелке</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2"></td>
+        </tr>
+        <tr>
+            <td>Диапазон значений</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">R0</td>
+            <td style="padding-left: 10px;">
+                <input type="text" size="6" id="ccr-r0" value="0" />
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">R2</td>
+            <td style="padding-left: 10px;">
+                <input type="text" size="6" id="ccr-r2" value="0" />
+            </td>
+        </tr>
+    </table>
+    <p>Имя: <input type="text" style="width:140px;" id="ccr-axes-name" /></p>
+    <p align="center">
+        <button id="ccr-axes-calibrate" onclick="wpd.alignAxes.align();">Калибровать</button>
+    </p>
+    <p>&nbsp;</p>
+    <hr>
+    <p class="footnote">Refer to the expected <a href="/docs/#input-format-for-calibration-values" target="_blank">input format for calibration values</a>, especially for dates and exponentials.</p>
+</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- popup windows go here -->
+    
+
+<!-- Background curtain for popups -->
+<div id="shadow" style="width:100%; height:100%; background-color: rgba(0,0,0,0.3); position:absolute; top:0px; left:0px; z-index:50; visibility:hidden;">
+</div>
+
+<!-- busy note -->
+<div id="wait">
+    <p>Обработка...</p>
+</div>
+
+<!-- Load Image -->
+<div id="loadNewImage" class="popup" style="width: 400px;">
+    <div class="popupheading">Загрузить файл(ы) изображения</div>
+    <p align="center">Выберите файлы изображений или документы PDF</p>
+    <p>&nbsp;</p>
+    <p align="center">
+        <input type="file" id="fileLoadBox" multiple onchange="wpd.imageManager.load();" />
+    </p>
+    <p>&nbsp;</p>
+    <p align="center">Вы также можете перетащить или вставить изображения</p>
+    <p>&nbsp;</p>
+    <p align="center">
+        <input type="button" value="Загрузить" onclick="wpd.imageManager.load();" />
+        &nbsp;&nbsp;
+        <input type="button" value="Отмена" onclick="wpd.popup.close('loadNewImage');" />
+    </p>
+</div>
+
+<!-- Zoom Settings -->
+<div id="zoom-settings-popup" class="popup" style="width: 300px;">
+    <div class="popupheading">Настройки увеличенного просмотра</div>
+    <p>&nbsp;</p>
+    <center>
+        <table>
+            <tr>
+                <td>
+                    <p>Увеличение: </p>
+                </td>
+                <td>
+                    <p><input type="text" id="zoom-magnification-value" size="3" />раз</p>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <p>Цвет перекрестия: </p>
+                </td>
+                <td>
+                    <p>
+                        <select id="zoom-crosshair-color-value">
+                            <option value="black">Чёрный</option>
+                            <option value="red">Красный</option>
+                            <option value="yellow">Жёлтый</option>
+                        </select>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <p><label><input type="checkbox" id="zoom-crosshair-ticks-value" /> Показывать деления пикселей</label></p>
+                </td>
+            </tr>
+        </table>
+    </center>
+    <p>&nbsp;</p>
+    <p align="center"><input type="button" value="Применить" onclick="wpd.zoomView.applySettings();" /> <input type="button" value="Отмена" onclick="wpd.popup.close('zoom-settings-popup');" /></p>
+</div>
+
+<!-- Run Script -->
+<div id="runScriptPopup" class="popup" style="width: 500px;">
+    <div class="popupheading">Выполнить скрипт</div>
+    <p align="left">Загрузите файл JavaScript, чтобы расширить возможности WebPlotDigitizer.</p>
+    <p align="left">Примеры можно найти в <a href="https://github.com/ankitrohatgi/WebPlotDigitizer/tree/master/script_examples" target="_blank">репозитории WebPlotDigitizer</a>.</p>
+    <p>&nbsp;</p>
+    <p align="center"><input type="file" id="runScriptFileInput" /></p>
+    <p>&nbsp;</p>
+    <p align="center"><input type="button" value="Выполнить" onclick="wpd.scriptInjector.load();" /> <input type="button" value="Отмена" onclick="wpd.scriptInjector.cancel();" /></p>
+</div>
+
+<!-- Webcam Capture -->
+<div id="webcamCapture" class="popup" style="width: 650px;">
+    <div class="popupheading">Захват с веб-камеры</div>
+    <p>&nbsp;</p>
+    <p align="center"><video id="webcamVideo" autoplay="true" height="350"></video></p>
+    <p align="center"><input type="button" value="Снимок" onclick="wpd.webcamCapture.capture();" /> <input type="button" value="Отмена" onclick="wpd.webcamCapture.cancel();" /></p>
+</div>
+
+<!-- Generic Message Popup -->
+<div id="messagePopup" class="popup" style="width: 400px;">
+    <div id="message-popup-heading" class="popupheading"></div>
+    <p>&nbsp;</p>
+    <p align="center" id="message-popup-text"></p>
+    <p>&nbsp;</p>
+    <p align="center"><input type="button" value="ОК" onclick="wpd.messagePopup.close()" /></p>
+</div>
+
+<!-- Generic Ok/Cancel Popup -->
+<div id="okCancelPopup" class="popup" style="width: 400px; z-index: 110;">
+    <div id="ok-cancel-popup-heading" class="popupheading"></div>
+    <p>&nbsp;</p>
+    <p align="center" id="ok-cancel-popup-text"></p>
+    <p>&nbsp;</p>
+    <p align="center">
+        <input id="ok-cancel-popup-ok-button" type="button" onclick="wpd.okCancelPopup.ok()" />
+        <input id="ok-cancel-popup-cancel-button" type="button" onclick="wpd.okCancelPopup.cancel()" />
+    </p>
+</div>
+
+<!-- View Data -->
+<div id="csvWindow" class="popup" style="width: 800px; height: 480px;">
+    <div class="popupheading">Полученные данные</div>
+    <table style="width:780px;">
+        <tr>
+            <td>
+                <!-- left panel -->
+                <span id="data-table-dataset-control">
+                    <p>Набор данных: <select id="data-table-dataset-list" onchange="wpd.dataTable.changeDataset();"></select></p>
+                </span>
+                <p align="center">Переменные: <span id="dataVariables"></span></p>
+                <p align="center"><textarea id="digitizedDataTable" style="width: 480px; height: 250px;"></textarea></p>
+                <p align="center">
+                    <input type="button" value="Скопировать в буфер обмена" onclick="wpd.dataTable.copyToClipboard();" />
+                    <select id="data-table-download-format">
+                        <option value="csv">CSV</option>
+                        <option value="mat">MATLAB (.mat)</option>
+                        <option value="xlsx">Excel (.xlsx)</option>
+                        <option value="python">Python (.py)</option>
+                    </select>
+                    <input type="button" value="Download" onclick="wpd.dataTable.download();" />
+                    <input type="button" value="Graph in Plotly*" onclick="wpd.dataTable.exportToPlotly();" />
+                    <input type="button" value="Закрыть" onclick="wpd.popup.close('csvWindow');" />
+                </p>
+                <p align="center" class="footnote">*Plotly — это защищённый сайт для анализа данных и построения графиков с возможностью совместного доступа и контроля прав.</p>
+                <p align="center" class="footnote">Подробности см. на сайте <a href="https://chart-studio.plotly.com" target="plotlyWebsite">https://chart-studio.plotly.com</a>.</p>
+            </td>
+            <td valign="top" style="width:250px;">
+                <!-- data side controls -->
+                <p><b>Сортировка</b></p>
+                <p class="leftIndent">Сортировать по: <select id="data-sort-variables" onchange="wpd.dataTable.reSort();"></select></p>
+                <p class="leftIndent">Порядок:
+                    <select id="data-sort-order" onchange="wpd.dataTable.reSort();">
+                        <option value="ascending">По возрастанию</option>
+                        <option value="descending">По убыванию</option>
+                    </select>
+                </p>
+                <hr />
+                <p><b>Формат</b></p>
+                <p class="leftIndent">
+                    <span id="data-date-formatting-container">
+                        Формат даты:
+                        <span id="data-date-formatting"></span>
+                    </span>
+                </p>
+                <p class="leftIndent">Формат чисел:</p>
+                <p>Цифры: <input type="text" value="5" size="2" id="data-number-format-digits" />
+                    <select id="data-number-format-style">
+                        <option value="ignore">Игнорировать</option>
+                        <option value="fixed">Фиксированный</option>
+                        <option value="precision">Точность</option>
+                        <option value="exponential">Экспоненциальный</option>
+                    </select>
+                </p>
+                <p>Decimal Separator:
+                    <select id="data-number-format-decimal-separator">
+                        <option value="auto">Автоматически (язык браузера)</option>
+                        <option value="point">Точка (1.5)</option>
+                        <option value="comma">Запятая (1,5)</option>
+                    </select>
+                </p>
+                <p>Разделитель столбцов: <input type="text" value=", " size="2" id="data-number-format-separator" /></p>
+                <p align="right"><input type="button" value="Формат" onclick="wpd.dataTable.reSort();" /></p>
+            </td>
+        </tr>
+    </table>
+</div>
+
+<!-- About WPD -->
+<div id="helpWindow" class="popup" style="width: 600px;">
+    <div class="popupheading">WebPlotDigitizer — извлечение данных из графиков</div>
+    <div style="margin:auto; width:100px; height:100px; display: block;">
+        <img src="images/icon/icon.svg" width="100" heigh="100" />
+    </div>
+    <p align="center">WebPlotDigitizer 5.4</p>
+    <p>&nbsp;</p>
+    <p align="center">Copyright 2026 Automeris LLC, California, USA &lt;plots@automeris.io&gt;</p>
+    <p align="center"><a href="https://automeris.io" target="_blank">https://automeris.io</a></p>
+    <p>&nbsp;</p>
+    <p align="center"><a href="https://ko-fi.com/L4L010CWIY" target="_blank" style="display: inline-block; padding: 6px 12px; border: 1px solid #bbb; border-radius: 4px; text-decoration: none; color: #333; background: #f7f7f7;"><i class="bi bi-cup-hot"></i> Поддержать WPD</a></p>
+    <p>&nbsp;</p>
+    <p>WebPlotDigitizer распространяется на условиях <a href="https://www.gnu.org/licenses/agpl-3.0.en.html" target="_blank">GNU Affero General Public License версии 3.0</a>.</p>
+    <p>&nbsp;</p>
+    <p align="center"><input type="button" value="Закрыть" onclick="wpd.popup.close('helpWindow');"></p>
+</div>
+
+<!-- Export JSON -->
+<div id="export-json-window" class="popup" style="width:500px;">
+    <div class="popupheading">Экспорт JSON или файла проекта</div>
+    <p>Export a JSON file containing the axes calibrations, digitized data and measurements. This JSON file can be loaded to resume work at a later time. You can also download a combined 'project file' which includes this JSON and also the image in a single gzip-compressed TAR file.</p>
+    <br />
+    <p align="center">Имя проекта: <input type="text" value="wpd_project" id="project-name-input" />.json/.tar.gz</p>
+    <br />
+    <p align="center">
+        <input type="button" value="Скачать JSON" onclick="wpd.saveResume.downloadJSON();" />
+        <input type="button" value="Download Project File (.tar.gz)" onclick="wpd.saveResume.downloadProject();" />
+        <input type="button" id="save-to-server-button" value="Сохранить на сервере" onclick="wpd.serverProjects.save();" style="display:none;" />
+        <input type="button" value="Отмена" onclick="wpd.popup.close('export-json-window');" />
+    </p>
+    <p id="save-to-server-note" style="display:none;">«Сохранить на сервере» сохраняет файл проекта в папку проектов сервера, на котором работает WebPlotDigitizer.</p>
+</div>
+
+<!-- Projects on the server -->
+<div id="server-projects-window" class="popup" style="width:500px;">
+    <div class="popupheading">Загрузить проект с сервера</div>
+    <p>Откройте один из проектов из папки проектов этого сервера.</p>
+    <p>(Примечание: это удалит все несохранённые данные в текущем графике.)</p>
+    <ul id="server-projects-list" class="server-projects-list"></ul>
+    <p id="server-projects-empty" align="center" style="display:none;">На этом сервере нет проектов.</p>
+    <p align="center">
+        <input type="button" value="Отмена" onclick="wpd.popup.close('server-projects-window');" />
+    </p>
+</div>
+
+<!-- Import JSON -->
+<div id="import-json-window" class="popup" style="width:500px;">
+    <div class="popupheading">Импорт JSON/проекта</div>
+    <p>Load a previously exported JSON or project file (.tar or .tar.gz) </p>
+    <p>(Примечание: это удалит все несохранённые данные в текущем графике.)</p>
+    <p>&nbsp;</p>
+    <p align="center">Файл JSON/проекта: <input type="file" id="import-json-file" onchange="wpd.saveResume.read();" /></p>
+    <p>&nbsp;</p>
+    <p align="center">
+        <input type="button" value="Импорт" onclick="wpd.saveResume.read();" />
+        <input type="button" value="Отмена" onclick="wpd.popup.close('import-json-window');" />
+    </p>
+</div>
+
+<!-- Adjust Data Points Keyboard Shortcuts -->
+<div id="adjust-data-points-keyboard-shortcuts-window" class="popup" style="width:500px;">
+    <div class="popupheading">Комбинации клавиш</div>
+    <p>Щёлкните, чтобы выбрать точку данных. Затем для изменения её положения можно использовать следующие клавиши:</p>
+    <center>
+        <table cellspacing="5" border="0">
+            <tr>
+                <td align="right">Курсор (стрелки) -</td>
+                <td>Перемещение вверх/вниз/вправо/влево</td>
+            </tr>
+            <tr>
+                <td align="right">Shift + курсор -</td>
+                <td>Более быстрое перемещение</td>
+            </tr>
+            <tr>
+                <td align="right">Q -</td>
+                <td>Выбрать следующую точку</td>
+            </tr>
+            <tr>
+                <td align="right">W -</td>
+                <td>Выбрать предыдущую точку</td>
+            </tr>
+            <tr>
+                <td align="right">Del/Backspace -</td>
+                <td>Удалить точку</td>
+            </tr>
+            <tr>
+                <td align="right">E -</td>
+                <td>Редактировать метку (столбчатая диаграмма)</td>
+            </tr>
+            <tr>
+                <td align="right" style="vertical-align: top;">R -</td>
+                <td>
+                    Переопределить значение (при изменении 
+                    <br />
+                    точек, отличных от столбчатой диаграммы
+                </td>
+            </tr>
+        </table>
+    </center>
+    <p>&nbsp;</p>
+    <p align="center"><input type="button" value="Закрыть" onclick="wpd.popup.close('adjust-data-points-keyboard-shortcuts-window');" /></p>
+</div>
+
+<!-- Data point label editor -->
+<div id="data-point-label-editor" class="popup" style="width:280px;">
+    <div class="popupheading">Редактировать метку</div>
+    <p>&nbsp;</p>
+    <p align="center">Метка: <input type="text" value="Точка данных" id="data-point-label-field" onkeydown="wpd.dataPointLabelEditor.keydown(event);" /></p>
+    <p>&nbsp;</p>
+    <p align="center">
+        <input type="button" value="ОК" onclick="wpd.dataPointLabelEditor.ok();" />
+        <input type="button" value="Отмена" onclick="wpd.dataPointLabelEditor.cancel();" />
+    </p>
+</div>
+
+<!-- Data point value editor -->
+<div id="data-point-value-override-editor" class="popup" style="width:280px;">
+    <div class="popupheading">Переопределить значения точки</div>
+    <p>&nbsp;</p>
+    <table style="margin-left: 35px;" id="data-point-value-override-editor-table"></table>
+    <p>&nbsp;</p>
+    <p align="center">
+        <input type="hidden" id="data-point-value-override-revert-flag" value="0" />
+        <input type="button" value="ОК" onclick="wpd.dataPointValueOverrideEditor.ok();" />
+        <input type="button" value="Отмена" onclick="wpd.dataPointValueOverrideEditor.cancel();" />
+        <input type="button" value="Очистить" onclick="wpd.dataPointValueOverrideEditor.clear();" />
+    </p>
+</div>
+
+<!-- Perspective Transform Instructions -->
+<div id="perspective-info" class="popup" style="width:500px;">
+    <div class="popupheading">Перспективное преобразование</div>
+    <p align="center"><img src="images/perspective.png" width="350"></p>
+    <br />
+    <p align="center">Щёлкните по четырём углам преобразуемой области, как показано.</p>
+    <br />
+    <p align="center">
+        <input type="button" value="ОК" onclick="wpd.perspective.pickCorners();" />
+        <input type="button" value="Отмена" onclick="wpd.popup.close('perspective-info');" />
+    </p>
+</div>
+
+<!-- Edit or Reset Calibration Dialog -->
+<div id="edit-or-reset-calibration-popup" class="popup" style="width:500px;">
+    <div class="popupheading">Изменить существующую калибровку?</div>
+    <br />
+    <p align="center">Хотите изменить существующую калибровку осей или выбрать новый тип осей?</p>
+    <br />
+    <p align="center">
+        <input type="button" value="Изменить калибровку" onclick="wpd.alignAxes.reloadCalibrationForEditing();" />
+
+        <input type="button" value="Изменить тип осей" onclick="wpd.popup.close('edit-or-reset-calibration-popup');wpd.calibrateAxesDialog.open();" />
+
+        <input type="button" value="Отмена" onclick="wpd.popup.close('edit-or-reset-calibration-popup');" />
+    </p>
+</div>
+
+<!-- Export all data dialog -->
+<div id="export-all-data-popup" class="popup" style="width:420px;">
+    <div class="popupheading">Экспортировать все наборы данных</div>
+    <p>Экспортировать данные из всех наборов данных</p>
+    <br />
+    <p>Формат чисел:
+        Цифры <input type="text" value="5" size="2" id="export-all-number-format-digits" />
+        <select id="export-all-number-format-style">
+            <option value="ignore">Игнорировать</option>
+            <option value="fixed">Фиксированный</option>
+            <option value="precision">Точность</option>
+            <option value="exponential">Экспоненциальный</option>
+        </select>
+    </p>
+    <p>Decimal Separator:
+        <select id="export-all-number-format-decimal-separator">
+            <option value="auto">Автоматически (язык браузера)</option>
+            <option value="point">Точка (1.5)</option>
+            <option value="comma">Запятая (1,5)</option>
+        </select>
+    </p>
+    <p>Разделитель столбцов: <input type="text" value=", " size="2" id="export-all-number-format-separator" /></p>
+    <p class="footnote">Разделители применяются к файлам CSV. Настройки общие с окном «Просмотреть данные».</p>
+    <br />
+    <p align="center">
+        <select id="export-all-data-format">
+            <option value="csv">CSV</option>
+            <option value="mat">MATLAB (.mat)</option>
+            <option value="xlsx">Excel (.xlsx)</option>
+            <option value="python">Python (.py)</option>
+        </select>
+        <input type="button" value="Download" onclick="wpd.dataExport.download();" />
+        <input type="button" value="Export to Plotly" onclick="wpd.dataExport.exportToPlotly();" />
+        <input type="button" value="Отмена" onclick="wpd.popup.close('export-all-data-popup');" />
+    </p>
+</div>
+
+<!-- Add dataset -->
+<div id="add-dataset-popup" class="popup" style="width:450px;">
+    <div class="popupheading">Добавить набор данных</div>
+    <p>Имя: <input type="text" id="add-single-dataset-name-input" value="Новый набор данных" /> <input type="button" value="Добавить один набор данных" onclick="wpd.dataSeriesManagement.addSingleDataset();" /></p>
+    <br />
+    <p>Количество: <input type="text" id="add-multiple-datasets-count-input" value="1" /> <input type="button" value="Добавить несколько наборов данных" onclick="wpd.dataSeriesManagement.addMultipleDatasets();" /></p>
+    <br />
+    <p align="center"><input type="button" value="Отмена" onclick="wpd.popup.close('add-dataset-popup');" /></p>
+</div>
+
+<!-- Rename dataset -->
+<div id="rename-dataset-popup" class="popup" style="width:400px;">
+    <div class="popupheading">Переименовать набор данных</div>
+    <center>
+        <br />
+        <p>Имя: <input type="text" id="rename-dataset-name-input" value="Набор данных" onkeypress="wpd.dataSeriesManagement.renameKeypress(event);" /></p>
+        <br />
+        <p><input type="button" value="Переименовать" onclick="wpd.dataSeriesManagement.renameDataset();" /> <input type="button" value="Отмена" onclick="wpd.popup.close('rename-dataset-popup');" /></p>
+    </center>
+</div>
+
+<!-- Rename axes -->
+<div id="rename-axes-popup" class="popup" style="width:400px;">
+    <div class="popupheading">Переименовать оси</div>
+    <center>
+        <br />
+        <p>Имя: <input type="text" id="rename-axes-name-input" value="Оси" onkeypress="wpd.alignAxes.renameKeypress(event);" /></p>
+        <br />
+        <p><input type="button" value="Переименовать" onclick="wpd.alignAxes.renameAxes();" /> <input type="button" value="Отмена" onclick="wpd.popup.close('rename-axes-popup');" /></p>
+    </center>
+</div>
+
+<!-- Image info -->
+<div id="image-info-popup" class="popup" style="width:400px;">
+    <div class="popupheading">Информация об изображении</div>
+    <center>
+        <br />
+        <p>Размеры: <span id="image-info-dimensions"></span> пикселей</p>
+        <p class="paged" hidden>Страниц: <span id="image-info-pages"></span> страниц</p>
+        <br />
+        <p><input type="button" value="ОК" onclick="wpd.popup.close('image-info-popup');" /></p>
+    </center>
+</div>
+
+<!-- Page relabelling -->
+<div id="image-page-relabel-popup" class="popup" style="width:400px;">
+    <div class="popupheading">Метки страниц</div>
+    <p>Переименуйте номер текущей страницы буквенно-цифровой строкой. При желании можно перенумеровать все страницы изображения на основе текущей страницы (поддерживаются только целые числа).</p>
+    <br />
+    <p>Новая метка страницы: <input id="image-page-relabel-input" type="text" onkeyup="wpd.appData.getPageManager().validateLabel(this.value)" /></p>
+    <center>
+        <p style="color: lightgray;">
+            <input id="image-page-relabel-all-checkbox" type="checkbox" disabled />
+            <label for="image-page-relabel-all-checkbox">Перенумеровать все страницы</label>
+        </p>
+        <br />
+        <p>
+            <input id="image-page-relabel-set-button" type="button" value="Переименовать" onclick="wpd.appData.getPageManager().setLabel();" disabled />
+            <input id="image-page-relabel-delete-button" type="button" value="Сбросить" onclick="wpd.appData.getPageManager().deleteLabel();" disabled />
+            <input id="image-page-relabel-delete-all-button" type="button" value="Сбросить всё" onclick="wpd.appData.getPageManager().deleteLabel(true);" disabled />
+            <input id="image-page-relabel-cancel-button" type="button" value="Отмена" onclick="wpd.popup.close('image-page-relabel-popup');" />
+        </p>
+    </center>
+</div>
+
+<!-- Data point group settings -->
+<div id="point-group-settings-popup" class="popup" style="width: 600px;">
+    <div class="popupheading">Группы точек</div>
+    <table style="margin: 0 auto;">
+        <tr>
+            <td style="vertical-align: top;">
+                <p>
+                    Группы точек — это группы связанных точек данных, например, стандартная ошибка или доверительные интервалы.
+                </p>
+                <br />
+                <p>
+                    Чтобы задать группу точек, введите имя в текстовом поле ниже. При необходимости создайте дополнительные группы точек.
+                </p>
+                <br />
+                <p>
+                    Например, предположим, что заданы 3 группы точек: Медиана, Стандартная ошибка +1 и Стандартная ошибка -1. Точки будут вводиться в порядке, показанном на изображении справа. Для каждого набора точек сначала записывается значение медианы, затем стандартная ошибка +1 и, наконец, стандартная ошибка -1. Процесс повторяется для следующего набора точек.
+                </p>
+            </td>
+            <td>
+                <center>
+                    <img src="images/pointgroups.png" width="300px">
+                </center>
+            </td>
+        </tr>
+    </table>
+    <br />
+    <table style="margin: 0 auto;">
+        <tbody id="point-group-table">
+            <tr>
+                <td>
+                    Группа <span>0</span>:
+                </td>
+                <td>
+                    <input id="point-group-0" placeholder="Основная группа" type="text" />
+                </td>
+                <td>&nbsp;</td>
+            </tr>
+        </tbody>
+    </table>
+    <br />
+    <p style="text-align: center;">
+        <input id="point-group-add-button" type="button" value="Добавить новую группу" onclick="wpd.pointGroups.addSettingsRow(true);" />
+    </p>
+    <p style="text-align: center;">
+        <input id="point-group-save-button" type="button" value="Сохранить" onclick="wpd.pointGroups.saveSettings();" />
+        <input id="point-group-cancel-button" type="button" value="Отмена" onclick="wpd.pointGroups.closeSettingsPopup();" />
+    </p>
+</div>
+
+<div id="calibrate-axes-options" class="popup" style="width: 600px;">
+    <div class="popupheading">Выберите тип осей</div>
+    <div style="display: flex;">
+        <div style="flex: 30%; border-right: thin lightgray solid;">
+            <ul class="selectable-list">
+                <li class="calibrate-axes-item" id="calibrate-axes-option-xy">Оси 2D XY</li>
+                <li class="calibrate-axes-item" id="calibrate-axes-option-bar">Столбчатая диаграмма</li>
+                <li class="calibrate-axes-item" id="calibrate-axes-option-polar">Полярная диаграмма</li>
+                <li class="calibrate-axes-item" id="calibrate-axes-option-ternary">Тройная диаграмма</li>
+                <li class="calibrate-axes-item" id="calibrate-axes-option-map">Карта (масштабная линейка)</li>
+                <li class="calibrate-axes-item" id="calibrate-axes-option-image">Изображение</li>
+                <li class="calibrate-axes-item" id="calibrate-axes-option-circular-chart-recorder">Круговой самописец</li>
+            </ul>
+        </div>
+
+        <div style="flex: 70%; height: 360px;">
+            <!-- XY -->
+            <div class="calibrate-axes-option-info" id="calibrate-axes-info-xy">
+                <p align="center"><img src="images/xyaxes.png" width="220" /></p>
+                <p align="center">Щёлкните по четырём известным точкам на осях в <font color="red">порядке, показанном красным</font>. Две на оси X (X1, X2) и две на оси Y (Y1, Y2).</p>
+            </div>
+            <!-- BAR -->
+            <div class="calibrate-axes-option-info" id="calibrate-axes-info-bar">
+                <p align="center"><img src="images/baraxes.png" width="250" /></p>
+                <p align="center">Щёлкните по двум известным точкам (P1, P2) на непрерывной оси вдоль столбцов</p>
+            </div>
+            <!-- POLAR -->
+            <div class="calibrate-axes-option-info" id="calibrate-axes-info-polar">
+                <p align="center"><img src="images/polaraxes.png" width="280" style="margin-top: 30px;" /></p>
+                <p align="center">Щёлкните по центру, затем по двум известным точкам.</p>
+            </div>
+            <!-- MAP -->
+            <div class="calibrate-axes-option-info" id="calibrate-axes-info-map">
+                <p align="center"><img src="images/map.png" /></p>
+                <p align="center">Щёлкните по двум концам масштабной линейки на карте.</p>
+            </div>
+            <!-- TERNARY -->
+            <div class="calibrate-axes-option-info" id="calibrate-axes-info-ternary">
+                <p align="center"><img src="images/ternaryaxes.png" width="280" style="margin-top: 30px;" /></p>
+                <p align="center">Щёлкните по трём углам в порядке, показанном выше.</p>
+            </div>
+            <!-- IMAGE -->
+            <div class="calibrate-axes-option-info" id="calibrate-axes-info-image">
+                <p align="center">
+                    <i class="bi bi-card-image" style="font-size: 220px; color: lightgray;"></i>
+                </p>
+                <p>Нажмите «Калибровать», чтобы задать соответствие 1:1 между пикселями изображения и данными</p>
+            </div>
+            <!-- CIRCULAR CHART RECORDER -->
+            <div class="calibrate-axes-option-info" id="calibrate-axes-info-circular-chart-recorder">
+                <p align="center"><img src="images/circular_chart_recorder_axes.png" width="230" /></p>
+                <p align="left">Щёлкните по пяти точкам на осях диаграммы, как показано:</p>
+                <p align="left">
+                <ul>
+                    <li>Первые три точки в разных радиальных положениях, но в одно и то же известное время (T0).</li>
+                    <li>Следующие две точки в любое время (T1, T2), но в том же радиальном положении, что и R2.</li>
+                </ul>
+                </p>
+            </div>
+        </div>
+
+    </div>
+    <div>
+        <p style="text-align: center;">
+            <input type="button" value="Калибровать" onclick="wpd.calibrateAxesDialog.calibrate();" />
+            &nbsp;
+            &nbsp;
+            <input type="button" value="Отмена" onclick="wpd.calibrateAxesDialog.cancel();" />
+        </p>
+    </div>
+</div>
+
+<div id="custom-indeps-dialog" class="popup" style="width:400px;">
+    <div class="popupheading">Пользовательские значения X</div>
+    <p>Укажите значения X для извлечения данных, например
+    <pre>[1, 2, 3]</pre>
+    </p>
+    <textarea rows="10" cols="40" id="custom-indeps-x-input"></textarea>
+    <p align="center"><button onclick="wpd.algoManager.setCustomXValues();">ОК</button></p>
+</div>
+
+<div id="user-prefs-dialog" class="popup" style="width:500px;">
+    <div class="popupheading">Настройки</div>
+    <p align="center">
+        Язык: &nbsp;
+        <select id="user-prefs-language">
+            <option value="english">Английский</option>
+            <option value="chinese">Упрощённый китайский</option>
+        </select>
+    </p>
+    <p>&nbsp;</p>
+    <p>Примечание: после сохранения изменений может потребоваться полная перезагрузка этой страницы (<a href="https://filecamp.com/support/problem-solving/hard-refresh/" target="_blank">узнать как</a>).</p>
+    <p>&nbsp;</p>
+    <p align="center"><button onclick="wpd.savePrefs();">Сохранить</button> &nbsp; <button onclick="wpd.cancelPrefs();">Отмена</button></p>
+</div>
+
+<!-- Unit testing -->
+
+
+    <!-- strings for translation -->
+    
+
+<div class="i18n-string" id="i18n-string-wpd">WebPlotDigitizer</div>
+<div class="i18n-string" id="i18n-string-unstable-version-warning">Предупреждение о нестабильной версии!</div>
+<div class="i18n-string" id="i18n-string-unstable-version-warning-text">Вы используете бета-версию WebPlotDigitizer. В программе возможны определённые известные проблемы.</div>
+<div class="i18n-string" id="i18n-string-import-json">Импорт JSON/проекта</div>
+<div class="i18n-string" id="i18n-string-json-data-loaded">Данные JSON/проекта загружены!</div>
+<div class="i18n-string" id="i18n-string-calibration-invalid-inputs">Недопустимые значения</div>
+<div class="i18n-string" id="i18n-string-calibration-enter-valid">Введите корректные значения для калибровки.</div>
+<div class="i18n-string" id="i18n-string-calibration-invalid-log-inputs">Недопустимое значение логарифмической шкалы</div>
+<div class="i18n-string" id="i18n-string-calibration-enter-valid-log">Значения на оси с логарифмической шкалой не могут быть равны нулю, так как log(0) не определён. Введите ненулевое значение.</div>
+<div class="i18n-string" id="i18n-string-acquire-data">Получить данные</div>
+<div class="i18n-string" id="i18n-string-acquire-data-calibration">Прежде чем получать данные, откалибруйте оси.</div>
+<div class="i18n-string" id="i18n-string-clear-data-points">Очистить точки данных?</div>
+<div class="i18n-string" id="i18n-string-clear-all-datasets">Очистить все наборы данных?</div>
+<div class="i18n-string" id="i18n-string-clear-all-datasets-text">Будут удалены все точки данных и определения групп точек из всех наборов данных на этом изображении. Сами наборы данных сохранятся.</div>
+<div class="i18n-string" id="i18n-string-clear-data-points-text">Это удалит все точки данных и определения групп точек из этого набора данных</div>
+<div class="i18n-string" id="i18n-string-webcam-capture">Захват с веб-камеры</div>
+<div class="i18n-string" id="i18n-string-webcam-capture-text">Ваш браузер не поддерживает захват с веб-камеры через API HTML5. Рекомендуется использовать последнюю версию Google Chrome.</div>
+<div class="i18n-string" id="i18n-string-transformation-eqns">Уравнения преобразования</div>
+<div class="i18n-string" id="i18n-string-transformation-eqns-text">Уравнения преобразования доступны только после калибровки осей.</div>
+<div class="i18n-string" id="i18n-string-unsupported">Неподдерживаемая функция!</div>
+<div class="i18n-string" id="i18n-string-unsupported-text">Эта функция не реализована в текущей версии. Она может появиться в одном из будущих выпусков.</div>
+<div class="i18n-string" id="i18n-string-processing">Обработка</div>
+<div class="i18n-string" id="i18n-string-invalid-file">ОШИБКА: недопустимый файл!</div>
+<div class="i18n-string" id="i18n-string-invalid-file-text">Загрузите допустимый файл изображения. Должны подойти распространённые форматы, такие как JPG, PNG, BMP, GIF и др. Документы Word не поддерживаются.</div>
+<div class="i18n-string" id="i18n-string-image-decode-error-text">Не удалось открыть этот файл. Возможно, ваш браузер не поддерживает этот формат изображений (например, изображения TIFF открываются только в Safari). Преобразуйте файл в PNG или JPG и повторите попытку.</div>
+<div class="i18n-string" id="i18n-string-raw">Исходный</div>
+<div class="i18n-string" id="i18n-string-nearest-neighbor">Ближайший сосед</div>
+<div class="i18n-string" id="i18n-string-manage-datasets">Управление наборами данных</div>
+<div class="i18n-string" id="i18n-string-manage-datasets-text">Прежде чем управлять наборами данных, откалибруйте оси.</div>
+<div class="i18n-string" id="i18n-string-delete-dataset">Удалить набор данных</div>
+<div class="i18n-string" id="i18n-string-delete-dataset-text">Вы уверены, что хотите удалить этот набор данных?</div>
+<div class="i18n-string" id="i18n-string-delete-associated-datasets">Удалить связанные наборы данных</div>
+<div class="i18n-string" id="i18n-string-delete-associated-datasets-text">Удалить все наборы данных, связанные с этими осями?</div>
+<div class="i18n-string" id="i18n-string-delete-axes">Удалить оси</div>
+<div class="i18n-string" id="i18n-string-delete-axes-text">Вы уверены, что хотите удалить эти оси?</div>
+<div class="i18n-string" id="i18n-string-averaging-window">Окно усреднения</div>
+<div class="i18n-string" id="i18n-string-x-step-with-interpolation">Шаг по X с интерполяцией</div>
+<div class="i18n-string" id="i18n-string-custom-independents">Пользовательские независимые переменные</div>
+<div class="i18n-string" id="i18n-string-x-step">Шаг по X</div>
+<div class="i18n-string" id="i18n-string-blob-detector">Детектор пятен</div>
+<div class="i18n-string" id="i18n-string-bar-extraction">Извлечение столбцов</div>
+<div class="i18n-string" id="i18n-string-histogram">Гистограмма</div>
+<div class="i18n-string" id="i18n-string-specify-foreground-color">Укажите цвет графика (переднего плана)</div>
+<div class="i18n-string" id="i18n-string-specify-background-color">Укажите цвет фона</div>
+<div class="i18n-string" id="i18n-string-no-datasets-to-export">Прежде чем экспортировать, добавьте данные.</div>
+<div class="i18n-string" id="i18n-string-no-datasets-to-export-error">Ошибка: нет наборов данных для экспорта!</div>
+<div class="i18n-string" id="i18n-string-add-dataset-error">Ошибка добавления набора данных!</div>
+<div class="i18n-string" id="i18n-string-rename-dataset-error">Ошибка переименования набора данных!</div>
+<div class="i18n-string" id="i18n-string-dataset-exists-error">Набор данных с таким именем уже существует. Выберите другое имя.</div>
+<div class="i18n-string" id="i18n-string-rename-axes-error">Ошибка переименования осей!</div>
+<div class="i18n-string" id="i18n-string-axes-exists-error">Оси с таким именем уже существуют. Выберите другое имя.</div>
+<div class="i18n-string" id="i18n-string-add-dataset-count-error">Укажите допустимое количество наборов данных для добавления!</div>
+<div class="i18n-string" id="i18n-string-dataset">Набор данных</div>
+<div class="i18n-string" id="i18n-string-datasets">Наборы данных</div>
+<div class="i18n-string" id="i18n-string-measurements">Измерения</div>
+<div class="i18n-string" id="i18n-string-axes">Оси</div>
+<div class="i18n-string" id="i18n-string-distance">Расстояние</div>
+<div class="i18n-string" id="i18n-string-angle">Угол</div>
+<div class="i18n-string" id="i18n-string-area">Площадь/периметр</div>
+<div class="i18n-string" id="i18n-string-axes-name-xy">XY</div>
+<div class="i18n-string" id="i18n-string-axes-name-image">Изображение</div>
+<div class="i18n-string" id="i18n-string-axes-name-bar">Столбец</div>
+<div class="i18n-string" id="i18n-string-axes-name-polar">Полярная</div>
+<div class="i18n-string" id="i18n-string-axes-name-ternary">Тройная</div>
+<div class="i18n-string" id="i18n-string-axes-name-map">Карта</div>
+<div class="i18n-string" id="i18n-string-axes-name-circular-chart-recorder">Круговая диаграмма</div>
+<div class="i18n-string" id="i18n-string-project">Проект</div>
+<div class="i18n-string" id="i18n-string-distance-measurements">Измерения расстояний</div>
+<div class="i18n-string" id="i18n-string-angle-measurements">Измерения углов</div>
+<div class="i18n-string" id="i18n-string-area-measurements">Измерения площади</div>
+<div class="i18n-string" id="i18n-string-dataset-no-calibration">Некалиброванный набор данных!</div>
+<div class="i18n-string" id="i18n-string-calibrate-dataset">Назначьте этому набору данных калибровку осей!</div>
+<div class="i18n-string" id="i18n-string-invalid-project">Недопустимый проект!</div>
+<div class="i18n-string" id="i18n-string-invalid-project-msg">Недопустимый формат файла проекта!</div>
+<div class="i18n-string" id="i18n-string-server-project-load-failed">Не удалось загрузить этот проект с сервера:</div>
+<div class="i18n-string" id="i18n-string-server-project-not-found">не найден</div>
+<div class="i18n-string" id="i18n-string-server-project-saved">Проект сохранён</div>
+<div class="i18n-string" id="i18n-string-server-project-saved-msg">Проект сохранён на сервере:</div>
+<div class="i18n-string" id="i18n-string-server-project-save-failed">Проект не сохранён</div>
+<div class="i18n-string" id="i18n-string-server-project-save-failed-msg">Не удалось сохранить проект на сервере. Его по-прежнему можно скачать с помощью «Скачать файл проекта».</div>
+<div class="i18n-string" id="i18n-string-server-project-exists">Проект уже существует</div>
+<div class="i18n-string" id="i18n-string-server-project-overwrite">Проект с таким именем уже есть на сервере. Заменить его?</div>
+<div class="i18n-string" id="i18n-string-server-project-overwrite-button">Заменить</div>
+<div class="i18n-string" id="i18n-string-image">Изображение</div>
+<div class="i18n-string" id="i18n-string-image-of">из</div>
+<div class="i18n-string" id="i18n-string-image-page">Страница</div>
+<div class="i18n-string" id="i18n-string-erase-mask-confirm-title">Стереть всё</div>
+<div class="i18n-string" id="i18n-string-erase-mask-confirm-text">Стереть всю маску? Это действие нельзя отменить.</div>
+<div class="i18n-string" id="i18n-string-ok">ОК</div>
+<div class="i18n-string" id="i18n-string-cancel">Отмена</div>
+<div class="i18n-string" id="i18n-string-yes">Да</div>
+<div class="i18n-string" id="i18n-string-no">Нет</div>
+<div class="i18n-string" id="i18n-string-tuple-delete-title">Удалить кортеж точек</div>
+<div class="i18n-string" id="i18n-string-tuple-delete-text">Удалить все точки в этом кортеже?</div>
+<div class="i18n-string" id="i18n-string-group-delete-title">Удалить группу</div>
+<div class="i18n-string" id="i18n-string-group-delete-text">Удалить все точки в удалённых группах?</div>
+<div class="i18n-string" id="i18n-string-point-group-group">Группа</div>
+<div class="i18n-string" id="i18n-string-point-group-delete-group">Удалить группу</div>
+<div class="i18n-string" id="i18n-string-point-group-primary-group">Основная группа</div>
+<div class="i18n-string" id="i18n-string-point-group-new-tuple">новый кортеж</div>
+<div class="i18n-string" id="i18n-string-template-matcher">Сопоставление с шаблоном</div>
+
+</body>
+
+</html>

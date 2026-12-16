@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="DSHPlot">
+  <defs>
+    <linearGradient id="dshplot-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f6ba8"/>
+      <stop offset="1" stop-color="#0f3b5f"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#dshplot-bg)"/>
+  <path d="M16 14v36h36" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M21 44c5.5-1.5 6-11 12-11 4.5 0 7 5 12.5-9" fill="none" stroke="#8fd6f3" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="33" cy="33" r="8" fill="none" stroke="#fff" stroke-width="2.6"/>
+  <circle cx="33" cy="33" r="2.6" fill="#fff"/>
+  <path d="M33 18.5v4.5M33 43v4.5M18.5 33H23M43 33h4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

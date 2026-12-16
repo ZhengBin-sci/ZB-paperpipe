@@ -1,0 +1,14 @@
+services:
+  wpd:
+    container_name: wpd
+    build:
+      context: .
+    volumes:
+      - ./:/usr/src/app
+    environment:
+      NODE_ENV: development
+      # "1" lets WPD save and replace projects in ./projects ("Save to Server")
+      WPD_ALLOW_PROJECT_WRITES: "0"
+    ports:
+      - 8080:8080
+

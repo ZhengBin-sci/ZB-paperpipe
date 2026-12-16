@@ -1,0 +1,1615 @@
+
+
+<!DOCTYPE html>
+<!--
+    WebPlotDigitizer - web based chart data extraction software (and more)
+
+    Copyright (C) 2026 Ankit Rohatgi
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU Affero General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU Affero General Public License for more details.
+
+    You should have received a copy of the GNU Affero General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>
+-->
+<html>
+
+
+
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="Description" content="DSHPlot v0.10 - プロットやグラフの画像から数値データを抽出するためのブラウザベースのツール。" />
+    <meta name="Keywords" content="Plot, Digitizer, WebPlotDigitizer, Ankit Rohatgi, Extract Data, Convert Plots, XY, Polar, Ternary, Map, HTML5" />
+    <meta name="Author" content="Ankit Rohatgi" />
+    <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="pragma" content="no-cache" />
+    <meta http-equiv="expires" content="-1" />
+    <title>DSHPlot v0.10</title>
+    <link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="styles/styles.css" type="text/css" media="screen" />
+    <link rel="stylesheet" href="styles/widgets.css" type="text/css" media="screen" />
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+    
+<!-- Individual, uncompressed javascript files -->
+<script src="javascript/controllers/appData.js"></script>
+<script src="javascript/controllers/autoDetection.js"></script>
+<script src="javascript/controllers/axesCalibration.js"></script>
+<script src="javascript/controllers/browserInfo.js"></script>
+<script src="javascript/controllers/colorPicker.js"></script>
+<script src="javascript/controllers/datasetManagement.js"></script>
+<script src="javascript/controllers/fileManager.js"></script>
+<script src="javascript/controllers/gridDetection.js"></script>
+<script src="javascript/controllers/i18n.js"></script>
+<script src="javascript/controllers/imageEditing.js"></script>
+<script src="javascript/controllers/imageManager.js"></script>
+<script src="javascript/controllers/manualDetection.js"></script>
+<script src="javascript/controllers/measurements.js"></script>
+<script src="javascript/controllers/pageManager.js"></script>
+<script src="javascript/controllers/undoManager.js"></script>
+<script src="javascript/controllers/utils.js"></script>
+<script src="javascript/core/autoDetection.js"></script>
+<script src="javascript/core/axes/bar.js"></script>
+<script src="javascript/core/axes/circularChartRecorder.js"></script>
+<script src="javascript/core/axes/image.js"></script>
+<script src="javascript/core/axes/map.js"></script>
+<script src="javascript/core/axes/polar.js"></script>
+<script src="javascript/core/axes/ternary.js"></script>
+<script src="javascript/core/axes/xy.js"></script>
+<script src="javascript/core/calibration.js"></script>
+<script src="javascript/core/color.js"></script>
+<script src="javascript/core/colorAnalysis.js"></script>
+<script src="javascript/core/connectedPoints.js"></script>
+<script src="javascript/core/curve_detection/averagingWindow.js"></script>
+<script src="javascript/core/curve_detection/averagingWindowCore.js"></script>
+<script src="javascript/core/curve_detection/averagingWindowWithStepSize.js"></script>
+<script src="javascript/core/curve_detection/barExtraction.js"></script>
+<script src="javascript/core/curve_detection/blobdetector.js"></script>
+<script src="javascript/core/curve_detection/customIndependents.js"></script>
+<script src="javascript/core/curve_detection/xStepWithInterpolation.js"></script>
+<script src="javascript/core/dataProviders.js"></script>
+<script src="javascript/core/numberFormat.js"></script>
+<script src="javascript/core/dataset.js"></script>
+<script src="javascript/core/dateConversion.js"></script>
+<script src="javascript/core/gridDetectionCore.js"></script>
+<script src="javascript/core/inputParser.js"></script>
+<script src="javascript/core/mathFunctions.js"></script>
+<script src="javascript/core/plotData.js"></script>
+<script src="javascript/core/point_detection/templateMatcherAlgo.js"></script>
+<script src="javascript/core/rle.js"></script>
+<script src="javascript/main.js"></script>
+<script src="javascript/services/args.js"></script>
+<script src="javascript/services/cloud.js"></script>
+<script src="javascript/services/serverProjects.js"></script>
+<script src="javascript/services/compression.js"></script>
+<script src="javascript/services/dataExport.js"></script>
+<script src="javascript/services/download.js"></script>
+<script src="javascript/services/events.js"></script>
+<script src="javascript/services/log.js"></script>
+<script src="javascript/services/matWriter.js"></script>
+<script src="javascript/services/plotly.js"></script>
+<script src="javascript/services/prefs.js"></script>
+<script src="javascript/services/saveResume.js"></script>
+<script src="javascript/services/scriptInjection.js"></script>
+<script src="javascript/services/tableExport.js"></script>
+<script src="javascript/services/xlsxWriter.js"></script>
+<script src="javascript/services/zipWriter.js"></script>
+<script src="javascript/tools/base/boundingBoxTool.js"></script>
+<script src="javascript/tools/algoInputTools.js"></script>
+<script src="javascript/tools/axesCalibrationTools.js"></script>
+<script src="javascript/tools/colorPickerTools.js"></script>
+<script src="javascript/tools/graphicsHelper.js"></script>
+<script src="javascript/tools/gridDetectionTools.js"></script>
+<script src="javascript/tools/imageEditingTools.js"></script>
+<script src="javascript/tools/imageOps.js"></script>
+<script src="javascript/tools/keyCodes.js"></script>
+<script src="javascript/tools/manualDetectionTools.js"></script>
+<script src="javascript/tools/maskTools.js"></script>
+<script src="javascript/tools/measurementTools.js"></script>
+<script src="javascript/widgets/calibrateAxesDialog.js"></script>
+<script src="javascript/widgets/dataTable.js"></script>
+<script src="javascript/widgets/graphicsWidget.js"></script>
+<script src="javascript/widgets/layoutManager.js"></script>
+<script src="javascript/widgets/pointGroups.js"></script>
+<script src="javascript/widgets/popups.js"></script>
+<script src="javascript/widgets/sidebars.js"></script>
+<script src="javascript/widgets/toolbars.js"></script>
+<script src="javascript/widgets/tree.js"></script>
+<script src="javascript/widgets/webcam.js"></script>
+<script src="javascript/widgets/tooltip.js"></script>
+<script src="javascript/widgets/zoom.js"></script>
+
+
+    <!-- thirdparty -->
+    <script type="module" src="node_modules/pdfjs-dist/build/pdf.min.mjs"></script>
+    <script src="node_modules/tarballjs/tarball.js"></script>
+</head>
+
+<body>
+
+    <div id="loadingCurtain" style="position: absolute; top: 0px; left: 0px; z-index: 100; width: 100%; height: 100%; background-color: white;">
+        アプリケーションを読み込んでいます。しばらくお待ちください...
+        <br />
+        <br />
+        読み込みに問題がありますか？Google Chrome、Firefox、Safari、Microsoft Edge の最新版がインストールされていることを確認してください。
+    </div>
+
+    <div id="wpd-tooltip"></div>
+
+    <div id="allContainer">
+        <!-- toolbar + graphics -->
+        <div id="mainContainer">
+            <div id="topContainer">
+                <div style="display: inline-block; width: 170px; text-align: center; padding-top: 9px;">
+
+                    <img src="images/icon/icon.svg" width="18" height="18" style="vertical-align: middle; filter: brightness(0) invert(1);" />
+
+                    <a href="#" onclick="wpd.popup.show('helpWindow'); return false;" title="Acknowledgements" style="text-decoration: none; color: white; vertical-align: middle; font-size: 13px;">Acknowledge</a>
+                </div>
+                <div id="menuButtonsContainer">
+
+<div class="wpd-menu">
+    <div class="wpd-menu-header">ファイル</div>
+    <div class="wpd-menu-dropdown">
+        <ul>
+            <li onclick="wpd.popup.show('loadNewImage');">画像/PDFを読み込む</li>
+            <li onclick="wpd.saveResume.load();">ディスクからプロジェクトを読み込む</li>
+            
+            <li onclick="wpd.serverProjects.showList();">サーバーからプロジェクトを読み込む</li>
+            
+            <li onclick="wpd.saveResume.save();">プロジェクトをディスクに保存</li>
+            
+        </ul>
+    </div>
+</div>
+
+<div class="wpd-menu">
+    <div class="wpd-menu-header">ヘルプ</div>
+    <div class="wpd-menu-dropdown">
+        <ul>
+            <li id="wpd-helpmenu-about" onclick="wpd.popup.show('helpWindow');">WebPlotDigitizerについて</li>
+            
+            <li id="wpd-helpmenu-manual" onclick="window.open('/docs/', '_blank');">ユーザーマニュアル</li>
+            <li id="wpd-helpmenu-issues" onclick="window.open('https://github.com/automeris-io/WebPlotDigitizer/issues', '_blank');">問題を報告</li>
+            
+        </ul>
+    </div>
+</div>
+
+
+<div class="wpd-menu">
+    <div class="wpd-menu-header"><span title="言語"><i class="bi bi-translate"></i></span></div>
+    <div class="wpd-menu-dropdown">
+        <ul>
+            <li onclick="wpd.switchLanguage('en_US');">English</li>
+            <li onclick="wpd.switchLanguage('zh_CN');">简体中文</li>
+            <li onclick="wpd.switchLanguage('fr_FR');">Français</li>
+            <li onclick="wpd.switchLanguage('de_DE');">Deutsch</li>
+            <li onclick="wpd.switchLanguage('ru');">Русский</li>
+            <li onclick="wpd.switchLanguage('ja');">日本語</li>
+        </ul>
+    </div>
+</div>
+
+
+</div>
+
+
+                <div id="topToolbarContainer">
+                    <!-- controls that show on top -->
+                    <div style="position:relative;">
+                        <!-- Extra toolbars go here -->
+                        
+
+<div id="quick-actions-toolbar" class="toolbar permanent-toolbar">
+    <p>
+        <button onclick="wpd.popup.show('loadNewImage');" class="toolbar-button has-tooltip" data-tooltip="画像/PDFを読み込む">
+            <i class="bi-image"></i> <span class="toolbar-button-label"></span>
+        </button>
+        <button onclick="wpd.saveResume.save();" class="toolbar-button has-tooltip" data-tooltip="プロジェクトを保存">
+            <i class="bi-save"></i> <span class="toolbar-button-label"></span>
+        </button>
+        <button onclick="wpd.calibrateAxesDialog.open();" class="toolbar-button has-tooltip" data-tooltip="軸較正を追加">
+            <i class="bi-plus-square"></i> <span class="toolbar-button-label"></span>
+        </button>
+        <button onclick="wpd.dataSeriesManagement.showAddDataset();" class="toolbar-button has-tooltip" data-tooltip="データセットを追加">
+            <i class="bi-database-add"></i> <span class="toolbar-button-label"></span>
+        </button>
+    </p>
+</div>
+
+<!-- Adjust Points Toolbar -->
+<div id="adjustDataPointsToolbar" class="toolbar">
+    <p><input type="button" value="キーボードショートカットを表示" onclick="wpd.popup.show('adjust-data-points-keyboard-shortcuts-window');" /></p>
+</div>
+                    </div>
+                </div>
+
+                <div style="display: inline-block; text-align: right; padding-top: 9px; padding-right: 14px; white-space: nowrap; flex: 0 0 auto;">
+                    <button type="button" onclick="wpd.graphicsWidget.rotateCounterClockwise();" class="toolbar-button has-tooltip" data-tooltip="反時計回りに90°回転">
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                    </button>
+                    <button type="button" onclick="wpd.graphicsWidget.rotateClockwise();" class="toolbar-button has-tooltip" data-tooltip="時計回りに90°回転">
+                        <i class="bi bi-arrow-clockwise"></i>
+                    </button>
+                    <button type="button" onclick="wpd.graphicsWidget.zoomIn();" class="toolbar-button has-tooltip" data-tooltip="ズームイン（Ctrl/Cmd+スクロール）">+</button>
+                    <button type="button" onclick="wpd.graphicsWidget.zoomOut();" class="toolbar-button has-tooltip" data-tooltip="ズームアウト（Ctrl/Cmd+スクロール）">-</button>
+                    <button type="button" onclick="wpd.graphicsWidget.zoom100perc();" class="toolbar-button has-tooltip" data-tooltip="実際のサイズを表示">100%</button>
+                    <button type="button" onclick="wpd.graphicsWidget.zoomFit();" class="toolbar-button has-tooltip" data-tooltip="画像を画面に合わせる">フィット</button>
+                    <button onclick="wpd.graphicsWidget.toggleExtendedCrosshairBtn();" class="toolbar-button has-tooltip" style="background-image: url('images/crosshair.png'); background-repeat: no-repeat; background-position: center;" id="extended-crosshair-btn" data-tooltip="拡張十字カーソルを切り替え">&nbsp;</button>
+                </div>
+
+            </div>
+
+            <div style="display: flex;">
+                <div id="left-side-container" style="width:200px; flex: 0 0 169px;">
+                    <!-- tree control -->
+                    
+
+<div style="display: flex; flex-direction: column; width: 168px; max-height:100%;">
+    <div id="tree-container" style="flex: 1; overflow-y: auto; outline:none;" tabindex="1">
+        <!-- tree -->
+    </div>
+
+    <!-- tree widgets -->
+    <div id="image-item-tree-widget" class="tree-widget" style="flex: 0 0 100px;">
+        <p class="sidebar-title">画像</p>
+        <center>
+            <p><input type="button" value="画像情報" style="width:150px;" onclick="wpd.imageEditing.showImageInfo();" /></p>
+        </center>
+    </div>
+
+    <div id="axes-group-tree-widget" class="tree-widget" style="flex: 0 0 100px;">
+        <p class="sidebar-title">軸</p>
+        <center>
+            <p><input type="button" value="較正を追加" style="width:150px;" onclick="wpd.alignAxes.addCalibration();" /></p>
+            <p><input type="button" value="グリッドを削除" style="width:150px;" onclick="wpd.gridDetection.start();" /></p>
+            <!-- <p><input type="button" value="較正をインポート" style="width:150px;"/></p> -->
+            <!-- <p><input type="button" value="較正をエクスポート" style="width:150px;"/></p> -->
+        </center>
+    </div>
+
+    <div id="axes-item-tree-widget" class="tree-widget" style="flex: 0 0 100px;">
+        <p class="sidebar-title">軸</p>
+        <center>
+            <p><input type="button" value="名前を変更" style="width:150px;" onclick="wpd.alignAxes.showRenameAxes();" /></p>
+            <p><input type="button" value="削除" style="width:150px;" onclick="wpd.alignAxes.deleteCalibration();" /></p>
+        </center>
+    </div>
+
+    <div id="dataset-group-tree-widget" class="tree-widget" style="flex: 0 0 130px;">
+        <p class="sidebar-title">データセット</p>
+        <center>
+            <p><input type="button" value="データセットを追加" style="width:150px;" onclick="wpd.dataSeriesManagement.showAddDataset();" /></p>
+            <p><input type="button" value="すべてのデータをエクスポート" style="width:150px;" onclick="wpd.dataExport.show();" /></p>
+        </center>
+        <center>
+            <p><input type="button" value="すべてのデータを消去" style="width:150px;" onclick="wpd.dataSeriesManagement.clearAllDatasets();" /></p>
+        </center>
+    </div>
+
+    <div id="measurement-group-tree-widget" class="tree-widget" style="flex: 0 0 100px;">
+        <p class="sidebar-title">測定</p>
+        <center>
+            <p><input type="button" value="距離" style="width:150px;" onclick="wpd.tree.addMeasurement(wpd.measurementModes.distance);" /></p>
+            <p><input type="button" value="角度" style="width:150px;" onclick="wpd.tree.addMeasurement(wpd.measurementModes.angle);" /></p>
+            <p><input type="button" value="面積/周囲長" style="width:150px;" onclick="wpd.tree.addMeasurement(wpd.measurementModes.area);" /></p>
+        </center>
+    </div>
+
+    <div id="dataset-item-tree-widget" class="tree-widget" style="flex: 0 0 100px;">
+        <p class="sidebar-title">データセット</p>
+        <center>
+            <p>軸: <select id="dataset-item-axes-select" style="min-width:100px; max-width:150px;" onchange="wpd.dataSeriesManagement.changeAxes(this.value);"></select></p>
+            <p><input type="button" value="表示色" style="width: 150px;" id="dataset-display-color-picker-button" onclick="wpd.dataSeriesManagement.startColorPicker();" /></p>
+            <div id="dataset-display-color-picker-container"></div>
+        <p><input type="button" value="データセット名を変更" style="width:150px;" onclick="wpd.dataSeriesManagement.showRenameDataset();" /></p>
+        <p><input type="button" value="Duplicate Dataset" style="width:150px;" onclick="wpd.dataSeriesManagement.duplicateDataset();" /></p>
+        <p><input type="button" value="データセットを削除" style="width:150px;" onclick="wpd.dataSeriesManagement.deleteDataset();" /></p>
+            <p><input type="button" value="点グループを編集" id="dataset-edit-point-groups-button" style="width: 150px;" onclick="wpd.pointGroups.showSettingsPopup();" /></p>
+            <p><input type="button" value="データを表示" style="width:150px;" onclick="wpd.dataTable.showTable();" /></p>
+            <p><input type="button" value="データをクリア" style="width:150px;" onclick="wpd.acquireData.clearAll();" /></p>
+            <p>データ点: <span class="data-point-counter">0</span></p>
+        </center>
+    </div>
+
+    <div id="distance-item-tree-widget" class="tree-widget" style="flex: 0 0 100px;">
+        <p class="sidebar-title">距離</p>
+        <center>
+            <p>軸: <select id="distance-item-axes-select" style="min-width:100px; max-width:150px;" onchange="wpd.measurement.changeAxes(this.value);"></select></p>
+            <p><input type="button" value="すべてクリア" style="width:150px;" onclick="wpd.measurement.clearAll();" /></p>
+            <p><input type="button" value="データを表示" style="width:150px;" onclick="wpd.dataTable.showDistanceData();" /></p>
+        </center>
+    </div>
+
+    <div id="angle-item-tree-widget" class="tree-widget" style="flex: 0 0 100px;">
+        <p class="sidebar-title">角度</p>
+        <center>
+            <p><input type="button" value="すべてクリア" style="width:150px;" onclick="wpd.measurement.clearAll();" /></p>
+            <p><input type="button" value="データを表示" style="width:150px;" onclick="wpd.dataTable.showAngleData();" /></p>
+        </center>
+    </div>
+
+    <div id="area-item-tree-widget" class="tree-widget" style="flex: 0 0 100px;">
+        <p class="sidebar-title">面積/周囲長</p>
+        <center>
+            <p>軸: <select id="area-item-axes-select" style="min-width:100px; max-width:150px;" onchange="wpd.measurement.changeAxes(this.value);"></select></p>
+            <p><input type="button" value="すべてクリア" style="width:150px;" onclick="wpd.measurement.clearAll();" /></p>
+            <p><input type="button" value="データを表示" style="width:150px;" onclick="wpd.dataTable.showAreaData();" /></p>
+        </center>
+    </div>
+
+</div>
+                </div>
+
+                <div id="graphicsContainer" style="flex: 1;">
+                    <!-- the main canvas goes here -->
+                    <div id="canvasDiv" style="position:relative;">
+                        <canvas id="mainCanvas" class="canvasLayers" style="z-index:1;"></canvas>
+                        <canvas id="dataCanvas" class="canvasLayers" style="z-index:2;"></canvas>
+                        <canvas id="drawCanvas" class="canvasLayers" style="z-index:3;"></canvas>
+                        <canvas id="hoverCanvas" class="canvasLayers" style="z-index:4;"></canvas>
+                        <canvas id="topCanvas" class="canvasLayers" style="z-index:5;"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div id="bottomContainer">
+                <div id="bottomNavbarContainer">
+
+<!-- Image and Page navigation bar -->
+<div id="imageAndPageNavbar">
+    <span class="files" hidden>画像： </span>
+    <div class="files" hidden><select id="image-file-select" style="width:100%;" onchange="wpd.appData.getFileManager().switch(this.value);"></select></div>
+    <div id="navSeparator" hidden></div>
+    <span class="paged" hidden>ページ： </span>
+    <div class="paged" hidden><select id="image-page-nav-select" style="width:100%;" onchange="wpd.appData.getPageManager().switch(this.value);"></select></div>
+    <div class="paged" hidden><input type="button" value="前へ" style="width:100px;" onclick="wpd.appData.getPageManager().previous();" /></div>
+    <div class="paged" hidden><input type="button" value="次へ" style="width:100px;" onclick="wpd.appData.getPageManager().next();" /></div>
+    <div class="paged" hidden><input type="button" value="ページラベル" style="width:100px;" onclick="wpd.popup.show('image-page-relabel-popup');" /></div>
+</div></div>
+            </div>
+        </div>
+
+        <!-- sidebar + zoom -->
+        <div id="sidebarContainer">
+            <!-- zoom window goes here -->
+            <div style="position:relative;" id="zoomDiv">
+                <canvas id="zoomCanvas" class="zoomLayers" width=250 height=250 style="position:relative; top: 0px; left: 0px; z-index:1;"></canvas>
+                <canvas id="zoomCrossHair" class="zoomLayers" width=250 height=250 style="position:absolute; top: 0px; left: 0px; z-index:2; background:transparent;"></canvas>
+                <div id="cursorPosition" style="position:relative;">
+                    [<span id="mousePosition"></span>]
+                </div>
+                <div id="zoom-hint">ヒント: 選択した点は矢印キーで微調整できます（Shift: 速く、拡大: より細かく）</div>
+            </div>
+
+            <div id="zoom-settings-container">
+                <button id="zoom-settings-button" class="has-tooltip" onclick="wpd.zoomView.showSettingsWindow();" data-tooltip="拡大設定を変更">
+                    <i class="bi bi-gear-fill"></i>
+                </button>
+            </div>
+
+            <div style="position:relative;" id="sidebarControlsContainer">
+                <!-- side bars go here -->
+                
+
+<!-- axes calibration -->
+<div id="axes-calibration-sidebar" class="sidebar">
+    <p class="sidebar-title">軸較正</p>
+    <p>点をクリックして選択し、カーソルキーで位置を調整します。Shift+矢印キーでより速く移動できます。完了したら「完了」をクリックしてください。</p>
+    <p align="center"><input type="button" value="完了！" style="width: 120px;" onclick="wpd.alignAxes.getCornerValues();" /></p>
+</div>
+
+<!-- acquire data -->
+<div id="acquireDataSidebar" class="sidebar">
+    <p class="sidebar-title">手動抽出</p>
+    <p>
+        <input type="button" value="点を追加 (A)" onclick="wpd.acquireData.manualSelection();" style="width:115px;" id="manual-select-button">
+        <input type="button" value="点を調整 (S)" onClick="wpd.acquireData.adjustPoints();" style="width: 115px;" id="manual-adjust-button">
+    </p>
+    <p>
+        <input type="button" value="点を削除 (D)" onclick="wpd.acquireData.deletePoint();" style="width: 115px;" id="delete-point-button">
+        <input type="button" value="ラベルを編集 (E)" id="edit-data-labels" onclick="wpd.acquireData.editLabels();" style="display: none; width: 115px;">
+    </p>
+    <br />
+    <p class="sidebar-title">自動抽出</p>
+    <p>マスク <input type="button" value="ボックス" style="width:50px;" onclick="wpd.dataMask.markBox();" id="box-mask"><input type="button" value="ペン" style="width:45px;" onClick="wpd.dataMask.markPen();" id="pen-mask"><input type="button" value="消去" style="width:50px;" onClick="wpd.dataMask.eraseMarks();" id="erase-mask"><input type="button" value="表示" style="width:40px;" onclick="wpd.dataMask.viewMask();" id="view-mask" /></p>
+    <div id="mask-erase-container" class="sidebar-extras">
+        <p align="center">幅 <input type="range" id="eraseThickness" min="1" max="150" value="20" style="width:100px;" oninput="document.getElementById('eraseThicknessValue').value = this.value;"> <input type="number" id="eraseThicknessValue" min="1" max="150" value="20" style="width:50px;" oninput="wpd.dataMask.setStrokeWidth('eraseThickness', this.value);"></p>
+        <p align="center"><input type="button" id="clearMaskBtn" value="すべて消去" style="width:80px;" onclick="wpd.dataMask.confirmClearMask();" /></p>
+    </div>
+    <div id="mask-paint-container" class="sidebar-extras">
+        <p align="center">幅 <input type="range" id="paintThickness" min="1" max="150" value="20" style="width:100px;" oninput="document.getElementById('paintThicknessValue').value = this.value;"> <input type="number" id="paintThicknessValue" min="1" max="150" value="20" style="width:50px;" oninput="wpd.dataMask.setStrokeWidth('paintThickness', this.value);"></p>
+    </div>
+    <hr />
+    <p>色
+        <button id="color-button" onclick="wpd.colorPicker.startPicker();" style="width: 25px;" class="has-tooltip" data-tooltip="画像から色を選択">
+            <i class="bi bi-eyedropper"></i>
+        </button>
+
+        <select id="color-detection-mode-select" onchange="wpd.colorPicker.changeDetectionMode();">
+            <option value="fg">前景</option>
+            <option value="bg">背景</option>
+        </select>
+    </p>
+    <div id="dataset-color-picker-container"></div>
+    <p>距離 <input type="text" size="3" id="color-distance-value" onchange="wpd.colorPicker.changeColorDistance();" />
+        <input type="button" value="色をフィルタ" onclick="wpd.colorPicker.testColorDetection();" style="width: 90px;">
+    </p>
+    <hr />
+    <p>アルゴリズム
+        <select id="auto-extract-algo-name" onchange="wpd.algoManager.applyAlgoSelection();"></select>
+    </p>
+    <div id="algo-parameter-container" style="margin-left: 10px; margin-top: 5px;"></div>
+    <div id="template-matcher-controls" class="algo-controls">
+        <p>
+            テンプレート
+            <button id="template-selection-point-btn" onclick="wpd.algoManager.selectTemplate('point');">点</button>
+            <button id="template-selection-box-btn" onclick="wpd.algoManager.selectTemplate('box');">ボックス</button>
+        </p>
+    </div>
+    <div id="custom-indeps-controls" class="algo-controls">
+        <p>
+            <button onclick="wpd.algoManager.getCustomXValues();">カスタムX値を設定</button>
+        </p>
+    </div>
+    <p style="margin-top: 5px;">
+        <input type="button" value="実行" id="algo-run-btn" style="width:40px;" onclick="wpd.algoManager.run();" />
+    </p>
+    <div id="point-groups-controls" hidden>
+        <br />
+        <p class="sidebar-title">点グループ</p>
+        <p>現在のタプル： <span id="current-point-tuple-index" style="font-weight: bold;"></span></p>
+        <p>現在のグループ： <span id="current-point-group-name" style="font-weight: bold;"></span></p>
+        <p>
+            <input type="button" value="前のグループ (,)" onclick="wpd.pointGroups.previousGroup();" style="width: 115px;">
+            <input type="button" value="次のグループ (.)" onclick="wpd.pointGroups.nextGroup();" style="width: 115px;">
+        </p>
+    </div>
+    <div id="value-overrides-controls" hidden>
+        <br />
+        <p class="sidebar-title">上書き設定</p>
+        <p>
+            <input type="button" value="値を上書き (R)" id="override-data-values" style="width: 140px;">
+            <span id="overridden-data-indicator" hidden>&#8682;</span>
+        </p>
+    </div>
+</div>
+
+<!-- color picker -->
+<div id="color-picker-widget" class="sidebar-extras">
+    <p>RGB: </p>
+    <div style="float: right; position: absolute; top: 2px; right: 2px;">
+        <button onclick="wpd.colorSelectionWidget.closePicker();">X</button>
+    </div>
+    <p>
+        <input type="text" size="3" value="255" id="color-picker-red" onchange="wpd.colorSelectionWidget.setColor();" />,
+        <input type="text" size="3" value="255" id="color-picker-green" onchange="wpd.colorSelectionWidget.setColor();" />,
+        <input type="text" size="3" value="255" id="color-picker-blue" onchange="wpd.colorSelectionWidget.setColor();" />
+    </p>
+    <p>主要な色:</p>
+    <div id="color-picker-dominant-colors"></div>
+</div>
+
+<!-- edit image -->
+<div id="editImageToolbar" class="sidebar">
+    <p align="center"><b>画像を編集</b></p>
+    <p align="center"><input type="button" value="左右反転" style="width: 75px;" onclick="hflip();"><input type="button" value="上下反転" style="width: 75px;" onClick="vflip();"></p>
+    <p align="center"><input type="button" value="切り取り" style="width: 150px;" onclick="cropPlot();"></p>
+    <p align="center"><input type="button" value="復元" style="width: 150px;" onclick="restoreOriginalImage();"></p>
+    <p align="center"><input type="button" value=".PNGとして保存" style="width: 150px;" onclick="savePNG();"></p>
+</div>
+
+<!-- distance measurement -->
+<div id="measure-distances-sidebar" class="sidebar">
+    <p class="sidebar-title">距離を測定</p>
+    <p>
+        <input type="button" value="ペアを追加 (A)" style="width: 115px;" id="add-pair-button" onclick="wpd.measurement.addItem();" />
+        <input type="button" value="ペアを削除 (D)" style="width: 115px;" id="delete-pair-button" onclick="wpd.measurement.deleteItem();" />
+    </p>
+</div>
+
+<!-- angle measurement -->
+<div id="measure-angles-sidebar" class="sidebar">
+    <p class="sidebar-title">角度を測定</p>
+    <p>
+        <input type="button" value="角度を追加 (A)" style="width: 115px;" id="add-angle-button" onclick="wpd.measurement.addItem();" />
+        <input type="button" value="角度を削除 (D)" style="width: 115px;" id="delete-angle-button" onclick="wpd.measurement.deleteItem();" />
+    </p>
+</div>
+
+<!-- distance measurement -->
+<div id="measure-area-sidebar" class="sidebar">
+    <p class="sidebar-title">面積/周囲長を測定</p>
+    <p align="center"><input type="button" value="多角形を追加 (A)" style="width: 145px;" id="add-polygon-button" onclick="wpd.measurement.addItem();" /></p>
+    <p align="center"><input type="button" value="多角形を削除 (D)" style="width: 145px;" id="delete-polygon-button" onclick="wpd.measurement.deleteItem();" /></p>
+    <br />
+    <p><span id="add-polygon-info">EnterキーまたはEscキーを押して多角形を完了してください</span></p>
+</div>
+
+
+<!-- open path measurement -->
+<div id="measure-open-path-sidebar" class="sidebar">
+    <p class="sidebar-title">パスを測定</p>
+    <p>
+        <input type="button" value="パスを追加 (A)" style="width: 115px;" id="add-open-path-button" onclick="wpd.measurement.addItem();" />
+        <input type="button" value="パスを削除 (D)" style="width: 115px;" id="delete-open-path-button" onclick="wpd.measurement.deleteItem();" />
+    </p>
+</div>
+
+<!-- closed path measurement -->
+<div id="measure-closed-path-sidebar" class="sidebar">
+    <p class="sidebar-title">閉じたパスを測定</p>
+    <p>
+        <input type="button" value="パスを追加 (A)" style="width: 115px;" id="add-closed-path-button" onclick="wpd.measurement.addItem();" />
+        <input type="button" value="パスを削除 (D)" style="width: 115px;" id="delete-closed-path-button" onclick="wpd.measurement.deleteItem();" />
+    </p>
+</div>
+
+<!-- grid detection -->
+<div id="grid-detection-sidebar" class="sidebar">
+    <p class="sidebar-title">グリッドを検出</p>
+    <p>
+        マスク
+        <input type="button" value="ボックス" style="width: 60px;" id="grid-mask-box" onclick="wpd.gridDetection.markBox();" />
+        <input type="button" value="クリア" style="width: 60px;" id="grid-mask-clear" onclick="wpd.gridDetection.clearMask();" />
+        <input type="button" value="表示" style="width: 60px;" id="grid-mask-view" onclick="wpd.gridDetection.viewMask();" />
+    </p>
+    <hr />
+    <p>
+        色
+        <input type="button" value="選択" style="width: 60px;" id="grid-color-picker-button" onclick="wpd.gridDetection.startColorPicker();" />
+        <input type="text" value="10" style="width: 60px;" id="grid-color-distance" onchange="wpd.gridDetection.changeColorDistance();" />
+        <input type="button" value="テスト" style="width: 60px;" id="grid-color-test" onclick="wpd.gridDetection.testColor();" />
+    </p>
+    <div id="grid-color-picker-container"></div>
+    <p align="center"><input type="checkbox" id="grid-background-mode" checked onchange="wpd.gridDetection.changeBackgroundMode();" /> 背景モード</p>
+    <hr />
+    <table>
+        <tr>
+            <td align="right">水平 </td>
+            <td><input type="checkbox" id="grid-horiz-enable" checked /></td>
+        </tr>
+        <tr>
+            <td align="right">X% </td>
+            <td>&nbsp; <input type="text" value="80" id="grid-horiz-perc" style="width: 40px;" /></td>
+        </tr>
+        <tr>
+            <td align="right">垂直 </td>
+            <td><input type="checkbox" id="grid-vert-enable" checked /></td>
+        </tr>
+        <tr>
+            <td align="right">Y% </td>
+            <td>&nbsp; <input type="text" value="80" id="grid-vert-perc" style="width: 40px;" /></td>
+        </tr>
+    </table>
+    <hr />
+    <p align="center">
+        <input type="button" value="検出" style="width: 100px;" onclick="wpd.gridDetection.run();" />
+        &nbsp;
+        <input type="button" value="リセット" style="width: 100px;" onclick="wpd.gridDetection.reset();" />
+    </p>
+</div>
+
+<!-- startup sidebar -->
+<div id="start-sidebar" class="sidebar">
+    <p class="sidebar-title">DSHPlot v0.10</p>
+    <br />
+    <center>
+        <p><input type="button" value="画像を読み込む" style="width: 180px;" onclick="wpd.popup.show('loadNewImage');" /></p>
+        <p><input type="button" value="ユーザーマニュアル" style="width: 180px;" onclick="window.open('/docs/','_blank');" /></p>
+    </center>
+</div>
+
+<!-- image editing sidebar -->
+<div id="image-editing-sidebar" class="sidebar">
+    <p class="sidebar-title">画像編集</p>
+    <br />
+    <center>
+        <p align="center">
+            <input type="button" value="元に戻す" style="width: 120px;" onclick="wpd.imageEditing.undo()" id="image-editing-undo" />
+            <input type="button" value="やり直す" style="width: 120px;" onclick="wpd.imageEditing.redo()" id="image-editing-redo" />
+        </p>
+        <br />
+        <p align="center">
+            <input type="button" value="切り取り" style="width: 120px;" onclick="wpd.imageEditing.startImageCrop()" id="image-editing-crop" />
+            <!-- <input type="button" value="遠近感を補正" style="width: 120px;" onclick="wpd.imageEditing.startPerspective()" id="image-editing-perspective" /> -->
+        </p>
+        <!--
+        <p align="center">
+            <input type="button" value="回転" style="width: 120px;" onclick="" id="image-editing-rotate" />
+            <input type="button" value="？" style="width: 120px;" onclick="" id="image-editing-misc" />
+        </p>
+        -->
+        <p><span id="image-editing-crop-info">クリックしてドラッグし、切り取り範囲を指定します。Enterキーで切り取りを確定、Escキーでキャンセルします</span></p>
+    </center>
+</div>
+
+<div id="xy-axes-sidebar" class="sidebar">
+    <p class="sidebar-title">XY軸較正</p>
+    <p>4点を指定してください：X軸上のX1、X2とY軸上のY1、Y2</p>
+    <table style="padding: 10px;">
+        <tr>
+            <td style="text-align: right;">X軸</td>
+            <td style="padding-left: 10px;">
+                <select style="width:120px;" id="xy-axes-xscale">
+                    <option value="linear">線形</option>
+                    <option value="log">対数（任意の底）</option>
+                    <option value="date">日付/時刻</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">X1</td>
+            <td style="padding-left: 10px;"><input type="text" value="0" style="width:120px;" id="xy-axes-x1" /></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">X2</td>
+            <td style="padding-left: 10px;"><input type="text" value="1" style="width:120px;" id="xy-axes-x2" /></td>
+        </tr>
+        <tr>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">Y軸</td>
+            <td style="padding-left: 10px;">
+                <select style="width:120px;" id="xy-axes-yscale">
+                    <option value="linear">線形</option>
+                    <option value="log">対数（任意の底）</option>
+                    <option value="date">日付/時刻</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">Y1</td>
+            <td style="padding-left: 10px;"><input type="text" value="0" style="width:120px;" id="xy-axes-y1" /></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">Y2</td>
+            <td style="padding-left: 10px;"><input type="text" value="1" style="width:120px;" id="xy-axes-y2" /></td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <p><label><input type="checkbox" id="xy-axes-skip-rotation"> 回転補正をスキップ</label></p>
+            </td>
+        </tr>
+    </table>
+    <p>名前: <input type="text" style="width:140px;" id="xy-axes-name" /></p>
+    <p align="center">
+        <button id="xy-axes-calibrate" onclick="wpd.alignAxes.align();">較正</button>
+    </p>
+    <p>&nbsp;</p>
+    <hr>
+    <p class="footnote">Refer to the expected <a href="/docs/#input-format-for-calibration-values" target="_blank">input format for calibration values</a>, especially for dates and exponentials.</p>
+</div>
+
+<div id="bar-axes-sidebar" class="sidebar">
+    <p class="sidebar-title">棒グラフ較正</p>
+    <p>棒に沿った軸上の2点（P1、P2）を指定してください</p>
+    <table style="padding: 10px;">
+        <tr>
+            <td style="text-align: right;">スケール</td>
+            <td style="padding-left: 10px;">
+                <select style="width:120px;" id="bar-axes-scale">
+                    <option value="linear">線形</option>
+                    <option value="log">対数（任意の底）</option>
+                    <option value="date">日付/時刻</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">P1</td>
+            <td style="padding-left: 10px;"><input type="text" value="0" style="width:120px;" id="bar-axes-p1" /></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">P2</td>
+            <td style="padding-left: 10px;"><input type="text" value="1" style="width:120px;" id="bar-axes-p2" /></td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <p><label><input type="checkbox" id="bar-axes-rotated"> 傾いた軸（垂直または水平から外れている場合）</label></p>
+            </td>
+        </tr>
+    </table>
+    <p>名前: <input type="text" style="width:140px;" id="bar-axes-name" /></p>
+    <p align="center">
+        <button id="bar-axes-calibrate" onclick="wpd.alignAxes.align();">較正</button>
+    </p>
+    <p>&nbsp;</p>
+    <hr>
+    <p class="footnote">Refer to the expected <a href="/docs/#input-format-for-calibration-values" target="_blank">input format for calibration values</a>, especially for dates and exponentials.</p>
+</div>
+
+<div id="map-axes-sidebar" class="sidebar">
+    <p class="sidebar-title">地図較正</p>
+    <p>縮尺バー/基準寸法上の2点（P1、P2）を指定してください</p>
+    <table style="padding: 10px;">
+        <tr>
+            <td style="text-align: right;">原点</td>
+            <td style="padding-left: 10px;">
+                <select style="width:120px;" id="map-axes-origin">
+                    <option value="bottom-left">左下</option>
+                    <option value="top-left">左上</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">スケール</td>
+            <td style="padding-left: 10px;"><input type="text" value="1" style="width:120px;" id="map-axes-scale" /></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">単位</td>
+            <td style="padding-left: 10px;"><input type="text" value="単位" style="width:120px;" id="map-axes-units" /></td>
+        </tr>
+    </table>
+    <p>名前: <input type="text" style="width:140px;" id="map-axes-name" /></p>
+    <p align="center">
+        <button id="map-axes-calibrate" onclick="wpd.alignAxes.align();">較正</button>
+    </p>
+</div>
+
+<div id="polar-axes-sidebar" class="sidebar">
+    <p class="sidebar-title">極座標グラフ較正</p>
+    <p>原点と既知の2点（P1、P2）を指定してください</p>
+    <table style="padding: 10px;">
+        <tr>
+            <td>動径</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">スケール</td>
+            <td style="padding-left: 10px;">
+                <select style="width:120px;" id="polar-axes-scale">
+                    <option value="linear">線形</option>
+                    <option value="log">対数</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">R1</td>
+            <td style="padding-left: 10px;"><input type="text" value="1" style="width:120px;" id="polar-axes-r1" /></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">R2</td>
+            <td style="padding-left: 10px;"><input type="text" value="1" style="width:120px;" id="polar-axes-r2" /></td>
+        </tr>
+        <tr>
+            <td colspan="2">&nbsp;</td>
+        </tr>
+        <tr>
+            <td>角度</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">単位</td>
+            <td style="padding-left: 10px;">
+                <select style="width:120px;" id="polar-axes-angular-units">
+                    <option value="degrees">度</option>
+                    <option value="radians">ラジアン</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">向き</td>
+            <td style="padding-left: 10px;">
+                <select style="width:120px;" id="polar-axes-angular-orientation">
+                    <option value="anticlockwise">反時計回り</option>
+                    <option value="clockwise">時計回り</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">Θ1</td>
+            <td style="padding-left: 10px;"><input type="text" value="1" style="width:120px;" id="polar-axes-theta1" /></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">Θ2</td>
+            <td style="padding-left: 10px;"><input type="text" value="2" style="width:120px;" id="polar-axes-theta2" /></td>
+        </tr>
+    </table>
+    <p>名前: <input type="text" style="width:140px;" id="polar-axes-name" /></p>
+    <p align="center">
+        <button id="polar-axes-calibrate" onclick="wpd.alignAxes.align();">較正</button>
+    </p>
+</div>
+
+<div id="ternary-axes-sidebar" class="sidebar">
+    <p class="sidebar-title">三角図較正</p>
+    <p>三角図の頂点にある3点（A、B、C）を指定してください</p>
+    <table style="padding: 10px;">
+        <tr>
+            <td style="text-align: right;">スケール</td>
+            <td style="padding-left: 10px;">
+                <select style="width:120px;" id="ternary-axes-scale">
+                    <option value="scale1">0～1</option>
+                    <option value="scale100">0～100</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: right; vertical-align: center;"><label>通常<input type="radio" id="ternary-axes-normal" name="ternary-axes-orientation" checked></label></td>
+            <td>
+                <img src="images/ternarynormal.png" width="150">
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: right; vertical-align: center;"><label>反転<input type="radio" id="ternary-axes-reverse" name="ternary-axes-orientation"></label></td>
+            <td>
+                <img src="images/ternaryreverse.png" width="150">
+            </td>
+        </tr>
+    </table>
+    <p>名前: <input type="text" style="width:140px;" id="ternary-axes-name" /></p>
+    <p align="center">
+        <button id="ternary-axes-calibrate" onclick="wpd.alignAxes.align();">較正</button>
+    </p>
+</div>
+
+<div id="ccr-axes-sidebar" class="sidebar">
+    <p class="sidebar-title">円形チャート較正</p>
+    <p>5点を指定してください：異なる値だが同じ時刻の点が3点、異なる時刻だがR2と同じ値の点が2点</p>
+    <table style="padding: 10px;">
+        <tr>
+            <td>時刻</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">チャート開始時刻（T_Start）</td>
+            <td style="padding-left: 10px;"><input type="text" value="0" style="width:120px;" id="ccr-tstart" /></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">時刻（T_0）</td>
+            <td style="padding-left: 10px;"><input type="text" value="0" style="width:120px;" id="ccr-t0" /></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">回転時間</td>
+            <td style="padding-left: 10px;">
+                <select id="ccr-rotation-time">
+                    <option value="week">1週間（7日間）</option>
+                    <option value="day">1日（24時間）</option>
+                    <!-- <option value="month">1か月</option> -->
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">回転方向</td>
+            <td style="padding-left: 10px;">
+                <select id="ccr-direction">
+                    <option value="anticlockwise">反時計回り</option>
+                    <option value="clockwise">時計回り</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2"></td>
+        </tr>
+        <tr>
+            <td>値の範囲</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">R0</td>
+            <td style="padding-left: 10px;">
+                <input type="text" size="6" id="ccr-r0" value="0" />
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">R2</td>
+            <td style="padding-left: 10px;">
+                <input type="text" size="6" id="ccr-r2" value="0" />
+            </td>
+        </tr>
+    </table>
+    <p>名前: <input type="text" style="width:140px;" id="ccr-axes-name" /></p>
+    <p align="center">
+        <button id="ccr-axes-calibrate" onclick="wpd.alignAxes.align();">較正</button>
+    </p>
+    <p>&nbsp;</p>
+    <hr>
+    <p class="footnote">Refer to the expected <a href="/docs/#input-format-for-calibration-values" target="_blank">input format for calibration values</a>, especially for dates and exponentials.</p>
+</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- popup windows go here -->
+    
+
+<!-- Background curtain for popups -->
+<div id="shadow" style="width:100%; height:100%; background-color: rgba(0,0,0,0.3); position:absolute; top:0px; left:0px; z-index:50; visibility:hidden;">
+</div>
+
+<!-- busy note -->
+<div id="wait">
+    <p>処理中...</p>
+</div>
+
+<!-- Load Image -->
+<div id="loadNewImage" class="popup" style="width: 400px;">
+    <div class="popupheading">画像ファイルを読み込む</div>
+    <p align="center">画像ファイルまたはPDF文書を選択してください</p>
+    <p>&nbsp;</p>
+    <p align="center">
+        <input type="file" id="fileLoadBox" multiple onchange="wpd.imageManager.load();" />
+    </p>
+    <p>&nbsp;</p>
+    <p align="center">画像はドラッグ＆ドロップまたは貼り付けでも読み込めます</p>
+    <p>&nbsp;</p>
+    <p align="center">
+        <input type="button" value="読み込み" onclick="wpd.imageManager.load();" />
+        &nbsp;&nbsp;
+        <input type="button" value="キャンセル" onclick="wpd.popup.close('loadNewImage');" />
+    </p>
+</div>
+
+<!-- Zoom Settings -->
+<div id="zoom-settings-popup" class="popup" style="width: 300px;">
+    <div class="popupheading">拡大表示の設定</div>
+    <p>&nbsp;</p>
+    <center>
+        <table>
+            <tr>
+                <td>
+                    <p>拡大率: </p>
+                </td>
+                <td>
+                    <p><input type="text" id="zoom-magnification-value" size="3" />倍</p>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <p>十字カーソルの色: </p>
+                </td>
+                <td>
+                    <p>
+                        <select id="zoom-crosshair-color-value">
+                            <option value="black">黒</option>
+                            <option value="red">赤</option>
+                            <option value="yellow">黄</option>
+                        </select>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <p><label><input type="checkbox" id="zoom-crosshair-ticks-value" /> ピクセルの目盛りを表示</label></p>
+                </td>
+            </tr>
+        </table>
+    </center>
+    <p>&nbsp;</p>
+    <p align="center"><input type="button" value="適用" onclick="wpd.zoomView.applySettings();" /> <input type="button" value="キャンセル" onclick="wpd.popup.close('zoom-settings-popup');" /></p>
+</div>
+
+<!-- Run Script -->
+<div id="runScriptPopup" class="popup" style="width: 500px;">
+    <div class="popupheading">スクリプトを実行</div>
+    <p align="left">JavaScriptファイルを読み込んで、WebPlotDigitizerの機能をさらに拡張します。</p>
+    <p align="left">例については、以下をご覧ください： <a href="https://github.com/ankitrohatgi/WebPlotDigitizer/tree/master/script_examples" target="_blank">WebPlotDigitizerリポジトリ</a>.</p>
+    <p>&nbsp;</p>
+    <p align="center"><input type="file" id="runScriptFileInput" /></p>
+    <p>&nbsp;</p>
+    <p align="center"><input type="button" value="実行" onclick="wpd.scriptInjector.load();" /> <input type="button" value="キャンセル" onclick="wpd.scriptInjector.cancel();" /></p>
+</div>
+
+<!-- Webcam Capture -->
+<div id="webcamCapture" class="popup" style="width: 650px;">
+    <div class="popupheading">ウェブカメラキャプチャ</div>
+    <p>&nbsp;</p>
+    <p align="center"><video id="webcamVideo" autoplay="true" height="350"></video></p>
+    <p align="center"><input type="button" value="キャプチャ" onclick="wpd.webcamCapture.capture();" /> <input type="button" value="キャンセル" onclick="wpd.webcamCapture.cancel();" /></p>
+</div>
+
+<!-- Generic Message Popup -->
+<div id="messagePopup" class="popup" style="width: 400px;">
+    <div id="message-popup-heading" class="popupheading"></div>
+    <p>&nbsp;</p>
+    <p align="center" id="message-popup-text"></p>
+    <p>&nbsp;</p>
+    <p align="center"><input type="button" value="OK" onclick="wpd.messagePopup.close()" /></p>
+</div>
+
+<!-- Generic Ok/Cancel Popup -->
+<div id="okCancelPopup" class="popup" style="width: 400px; z-index: 110;">
+    <div id="ok-cancel-popup-heading" class="popupheading"></div>
+    <p>&nbsp;</p>
+    <p align="center" id="ok-cancel-popup-text"></p>
+    <p>&nbsp;</p>
+    <p align="center">
+        <input id="ok-cancel-popup-ok-button" type="button" onclick="wpd.okCancelPopup.ok()" />
+        <input id="ok-cancel-popup-cancel-button" type="button" onclick="wpd.okCancelPopup.cancel()" />
+    </p>
+</div>
+
+<!-- View Data -->
+<div id="csvWindow" class="popup" style="width: 800px; height: 480px;">
+    <div class="popupheading">取得したデータ</div>
+    <table style="width:780px;">
+        <tr>
+            <td>
+                <!-- left panel -->
+                <span id="data-table-dataset-control">
+                    <p>データセット: <select id="data-table-dataset-list" onchange="wpd.dataTable.changeDataset();"></select></p>
+                </span>
+                <p align="center">変数: <span id="dataVariables"></span></p>
+                <p align="center"><textarea id="digitizedDataTable" style="width: 480px; height: 250px;"></textarea></p>
+                <p align="center">
+                    <input type="button" value="クリップボードにコピー" onclick="wpd.dataTable.copyToClipboard();" />
+                    <select id="data-table-download-format">
+                        <option value="csv">CSV</option>
+                        <option value="mat">MATLAB (.mat)</option>
+                        <option value="xlsx">Excel (.xlsx)</option>
+                        <option value="python">Python (.py)</option>
+                    </select>
+                    <input type="button" value="Download" onclick="wpd.dataTable.download();" />
+                    <input type="button" value="Graph in Plotly*" onclick="wpd.dataTable.exportToPlotly();" />
+                    <input type="button" value="閉じる" onclick="wpd.popup.close('csvWindow');" />
+                </p>
+                <p align="center" class="footnote">*Plotlyは、データ共有とアクセス制御機能を備えた安全なデータ分析・グラフ作成サイトです。</p>
+                <p align="center" class="footnote">詳細は<a href="https://chart-studio.plotly.com" target="plotlyWebsite">https://chart-studio.plotly.com</a>をご覧ください。</p>
+            </td>
+            <td valign="top" style="width:250px;">
+                <!-- data side controls -->
+                <p><b>並べ替え</b></p>
+                <p class="leftIndent">並べ替え基準: <select id="data-sort-variables" onchange="wpd.dataTable.reSort();"></select></p>
+                <p class="leftIndent">順序:
+                    <select id="data-sort-order" onchange="wpd.dataTable.reSort();">
+                        <option value="ascending">昇順</option>
+                        <option value="descending">降順</option>
+                    </select>
+                </p>
+                <hr />
+                <p><b>書式</b></p>
+                <p class="leftIndent">
+                    <span id="data-date-formatting-container">
+                        日付書式:
+                        <span id="data-date-formatting"></span>
+                    </span>
+                </p>
+                <p class="leftIndent">数値書式:</p>
+                <p>桁数: <input type="text" value="5" size="2" id="data-number-format-digits" />
+                    <select id="data-number-format-style">
+                        <option value="ignore">無視</option>
+                        <option value="fixed">固定小数点</option>
+                        <option value="precision">精度</option>
+                        <option value="exponential">指数表記</option>
+                    </select>
+                </p>
+                <p>Decimal Separator:
+                    <select id="data-number-format-decimal-separator">
+                        <option value="auto">自動（ブラウザーの言語）</option>
+                        <option value="point">ピリオド (1.5)</option>
+                        <option value="comma">カンマ (1,5)</option>
+                    </select>
+                </p>
+                <p>列の区切り文字: <input type="text" value=", " size="2" id="data-number-format-separator" /></p>
+                <p align="right"><input type="button" value="書式" onclick="wpd.dataTable.reSort();" /></p>
+            </td>
+        </tr>
+    </table>
+</div>
+
+<!-- About WPD -->
+<div id="helpWindow" class="popup" style="width: 600px;">
+    <div class="popupheading">WebPlotDigitizer - チャートからデータを抽出</div>
+    <div style="margin:auto; width:100px; height:100px; display: block;">
+        <img src="images/icon/icon.svg" width="100" heigh="100" />
+    </div>
+    <p align="center">WebPlotDigitizer 5.4</p>
+    <p>&nbsp;</p>
+    <p align="center">Copyright 2026 Automeris LLC, California, USA &lt;plots@automeris.io&gt;</p>
+    <p align="center"><a href="https://automeris.io" target="_blank">https://automeris.io</a></p>
+    <p>&nbsp;</p>
+    <p align="center"><a href="https://ko-fi.com/L4L010CWIY" target="_blank" style="display: inline-block; padding: 6px 12px; border: 1px solid #bbb; border-radius: 4px; text-decoration: none; color: #333; background: #f7f7f7;"><i class="bi bi-cup-hot"></i> WPDを支援する</a></p>
+    <p>&nbsp;</p>
+    <p>WebPlotDigitizerは<a href="https://www.gnu.org/licenses/agpl-3.0.en.html" target="_blank">GNU Affero General Public License Version 3.0</a>の下で配布されています。</p>
+    <p>&nbsp;</p>
+    <p align="center"><input type="button" value="閉じる" onclick="wpd.popup.close('helpWindow');"></p>
+</div>
+
+<!-- Export JSON -->
+<div id="export-json-window" class="popup" style="width:500px;">
+    <div class="popupheading">JSONまたはプロジェクトファイルをエクスポート</div>
+    <p>Export a JSON file containing the axes calibrations, digitized data and measurements. This JSON file can be loaded to resume work at a later time. You can also download a combined 'project file' which includes this JSON and also the image in a single gzip-compressed TAR file.</p>
+    <br />
+    <p align="center">プロジェクト名： <input type="text" value="wpd_project" id="project-name-input" />.json/.tar.gz</p>
+    <br />
+    <p align="center">
+        <input type="button" value="JSONをダウンロード" onclick="wpd.saveResume.downloadJSON();" />
+        <input type="button" value="Download Project File (.tar.gz)" onclick="wpd.saveResume.downloadProject();" />
+        <input type="button" id="save-to-server-button" value="サーバーに保存" onclick="wpd.serverProjects.save();" style="display:none;" />
+        <input type="button" value="キャンセル" onclick="wpd.popup.close('export-json-window');" />
+    </p>
+    <p id="save-to-server-note" style="display:none;">「サーバーに保存」は、WebPlotDigitizer が動作しているサーバーのプロジェクトフォルダーにプロジェクトファイルを保存します。</p>
+</div>
+
+<!-- Projects on the server -->
+<div id="server-projects-window" class="popup" style="width:500px;">
+    <div class="popupheading">サーバーからプロジェクトを読み込む</div>
+    <p>このサーバーのプロジェクトフォルダーにあるプロジェクトを開きます。</p>
+    <p>（注意：現在のプロットの未保存データは消去されます。）</p>
+    <ul id="server-projects-list" class="server-projects-list"></ul>
+    <p id="server-projects-empty" align="center" style="display:none;">このサーバーにはプロジェクトがありません。</p>
+    <p align="center">
+        <input type="button" value="キャンセル" onclick="wpd.popup.close('server-projects-window');" />
+    </p>
+</div>
+
+<!-- Import JSON -->
+<div id="import-json-window" class="popup" style="width:500px;">
+    <div class="popupheading">JSON/プロジェクトをインポート</div>
+    <p>Load a previously exported JSON or project file (.tar or .tar.gz) </p>
+    <p>（注意：現在のプロットの未保存データは消去されます。）</p>
+    <p>&nbsp;</p>
+    <p align="center">JSON/プロジェクトファイル: <input type="file" id="import-json-file" onchange="wpd.saveResume.read();" /></p>
+    <p>&nbsp;</p>
+    <p align="center">
+        <input type="button" value="インポート" onclick="wpd.saveResume.read();" />
+        <input type="button" value="キャンセル" onclick="wpd.popup.close('import-json-window');" />
+    </p>
+</div>
+
+<!-- Adjust Data Points Keyboard Shortcuts -->
+<div id="adjust-data-points-keyboard-shortcuts-window" class="popup" style="width:500px;">
+    <div class="popupheading">キーボードショートカット</div>
+    <p>クリックしてデータ点を選択します。選択後、以下のキーで位置を調整できます:</p>
+    <center>
+        <table cellspacing="5" border="0">
+            <tr>
+                <td align="right">カーソル（矢印キー） -</td>
+                <td>上下左右に移動</td>
+            </tr>
+            <tr>
+                <td align="right">Shift + カーソル -</td>
+                <td>より速く移動</td>
+            </tr>
+            <tr>
+                <td align="right">Q -</td>
+                <td>次の点を選択</td>
+            </tr>
+            <tr>
+                <td align="right">W -</td>
+                <td>前の点を選択</td>
+            </tr>
+            <tr>
+                <td align="right">Del/Backspace -</td>
+                <td>点を削除</td>
+            </tr>
+            <tr>
+                <td align="right">E -</td>
+                <td>ラベルを編集（棒グラフ）</td>
+            </tr>
+            <tr>
+                <td align="right" style="vertical-align: top;">R -</td>
+                <td>
+                    値を上書き（調整対象：
+                    <br />
+                    棒グラフ以外の点
+                </td>
+            </tr>
+        </table>
+    </center>
+    <p>&nbsp;</p>
+    <p align="center"><input type="button" value="閉じる" onclick="wpd.popup.close('adjust-data-points-keyboard-shortcuts-window');" /></p>
+</div>
+
+<!-- Data point label editor -->
+<div id="data-point-label-editor" class="popup" style="width:280px;">
+    <div class="popupheading">ラベルを編集</div>
+    <p>&nbsp;</p>
+    <p align="center">ラベル: <input type="text" value="データ点" id="data-point-label-field" onkeydown="wpd.dataPointLabelEditor.keydown(event);" /></p>
+    <p>&nbsp;</p>
+    <p align="center">
+        <input type="button" value="OK" onclick="wpd.dataPointLabelEditor.ok();" />
+        <input type="button" value="キャンセル" onclick="wpd.dataPointLabelEditor.cancel();" />
+    </p>
+</div>
+
+<!-- Data point value editor -->
+<div id="data-point-value-override-editor" class="popup" style="width:280px;">
+    <div class="popupheading">点の値を上書き</div>
+    <p>&nbsp;</p>
+    <table style="margin-left: 35px;" id="data-point-value-override-editor-table"></table>
+    <p>&nbsp;</p>
+    <p align="center">
+        <input type="hidden" id="data-point-value-override-revert-flag" value="0" />
+        <input type="button" value="OK" onclick="wpd.dataPointValueOverrideEditor.ok();" />
+        <input type="button" value="キャンセル" onclick="wpd.dataPointValueOverrideEditor.cancel();" />
+        <input type="button" value="クリア" onclick="wpd.dataPointValueOverrideEditor.clear();" />
+    </p>
+</div>
+
+<!-- Perspective Transform Instructions -->
+<div id="perspective-info" class="popup" style="width:500px;">
+    <div class="popupheading">透視変換</div>
+    <p align="center"><img src="images/perspective.png" width="350"></p>
+    <br />
+    <p align="center">図のように、変換する領域の4つの角をクリックしてください。</p>
+    <br />
+    <p align="center">
+        <input type="button" value="OK" onclick="wpd.perspective.pickCorners();" />
+        <input type="button" value="キャンセル" onclick="wpd.popup.close('perspective-info');" />
+    </p>
+</div>
+
+<!-- Edit or Reset Calibration Dialog -->
+<div id="edit-or-reset-calibration-popup" class="popup" style="width:500px;">
+    <div class="popupheading">既存の較正を編集しますか？</div>
+    <br />
+    <p align="center">既存の軸較正を調整しますか、それとも新しい軸タイプを選択しますか？</p>
+    <br />
+    <p align="center">
+        <input type="button" value="較正を編集" onclick="wpd.alignAxes.reloadCalibrationForEditing();" />
+
+        <input type="button" value="軸タイプを変更" onclick="wpd.popup.close('edit-or-reset-calibration-popup');wpd.calibrateAxesDialog.open();" />
+
+        <input type="button" value="キャンセル" onclick="wpd.popup.close('edit-or-reset-calibration-popup');" />
+    </p>
+</div>
+
+<!-- Export all data dialog -->
+<div id="export-all-data-popup" class="popup" style="width:420px;">
+    <div class="popupheading">すべてのデータセットをエクスポート</div>
+    <p>すべてのデータセットのデータをエクスポート</p>
+    <br />
+    <p>数値書式:
+        桁数 <input type="text" value="5" size="2" id="export-all-number-format-digits" />
+        <select id="export-all-number-format-style">
+            <option value="ignore">無視</option>
+            <option value="fixed">固定小数点</option>
+            <option value="precision">精度</option>
+            <option value="exponential">指数表記</option>
+        </select>
+    </p>
+    <p>Decimal Separator:
+        <select id="export-all-number-format-decimal-separator">
+            <option value="auto">自動（ブラウザーの言語）</option>
+            <option value="point">ピリオド (1.5)</option>
+            <option value="comma">カンマ (1,5)</option>
+        </select>
+    </p>
+    <p>列の区切り文字: <input type="text" value=", " size="2" id="export-all-number-format-separator" /></p>
+    <p class="footnote">区切り文字は CSV ファイルに適用されます。設定は「データを表示」と共有されます。</p>
+    <br />
+    <p align="center">
+        <select id="export-all-data-format">
+            <option value="csv">CSV</option>
+            <option value="mat">MATLAB (.mat)</option>
+            <option value="xlsx">Excel (.xlsx)</option>
+            <option value="python">Python (.py)</option>
+        </select>
+        <input type="button" value="Download" onclick="wpd.dataExport.download();" />
+        <input type="button" value="Export to Plotly" onclick="wpd.dataExport.exportToPlotly();" />
+        <input type="button" value="キャンセル" onclick="wpd.popup.close('export-all-data-popup');" />
+    </p>
+</div>
+
+<!-- Add dataset -->
+<div id="add-dataset-popup" class="popup" style="width:450px;">
+    <div class="popupheading">データセットを追加</div>
+    <p>名前: <input type="text" id="add-single-dataset-name-input" value="新しいデータセット" /> <input type="button" value="単一のデータセットを追加" onclick="wpd.dataSeriesManagement.addSingleDataset();" /></p>
+    <br />
+    <p>個数: <input type="text" id="add-multiple-datasets-count-input" value="1" /> <input type="button" value="複数のデータセットを追加" onclick="wpd.dataSeriesManagement.addMultipleDatasets();" /></p>
+    <br />
+    <p align="center"><input type="button" value="キャンセル" onclick="wpd.popup.close('add-dataset-popup');" /></p>
+</div>
+
+<!-- Rename dataset -->
+<div id="rename-dataset-popup" class="popup" style="width:400px;">
+    <div class="popupheading">データセット名を変更</div>
+    <center>
+        <br />
+        <p>名前: <input type="text" id="rename-dataset-name-input" value="データセット" onkeypress="wpd.dataSeriesManagement.renameKeypress(event);" /></p>
+        <br />
+        <p><input type="button" value="名前を変更" onclick="wpd.dataSeriesManagement.renameDataset();" /> <input type="button" value="キャンセル" onclick="wpd.popup.close('rename-dataset-popup');" /></p>
+    </center>
+</div>
+
+<!-- Rename axes -->
+<div id="rename-axes-popup" class="popup" style="width:400px;">
+    <div class="popupheading">軸名を変更</div>
+    <center>
+        <br />
+        <p>名前: <input type="text" id="rename-axes-name-input" value="軸" onkeypress="wpd.alignAxes.renameKeypress(event);" /></p>
+        <br />
+        <p><input type="button" value="名前を変更" onclick="wpd.alignAxes.renameAxes();" /> <input type="button" value="キャンセル" onclick="wpd.popup.close('rename-axes-popup');" /></p>
+    </center>
+</div>
+
+<!-- Image info -->
+<div id="image-info-popup" class="popup" style="width:400px;">
+    <div class="popupheading">画像情報</div>
+    <center>
+        <br />
+        <p>寸法： <span id="image-info-dimensions"></span> ピクセル</p>
+        <p class="paged" hidden>ページ数： <span id="image-info-pages"></span> ページ</p>
+        <br />
+        <p><input type="button" value="OK" onclick="wpd.popup.close('image-info-popup');" /></p>
+    </center>
+</div>
+
+<!-- Page relabelling -->
+<div id="image-page-relabel-popup" class="popup" style="width:400px;">
+    <div class="popupheading">ページラベル</div>
+    <p>現在のページ番号を英数字の文字列で付け直します。オプションで、現在のページを基準に画像内のすべてのページ番号を付け直すこともできます（整数値のみ対応）。</p>
+    <br />
+    <p>新しいページラベル： <input id="image-page-relabel-input" type="text" onkeyup="wpd.appData.getPageManager().validateLabel(this.value)" /></p>
+    <center>
+        <p style="color: lightgray;">
+            <input id="image-page-relabel-all-checkbox" type="checkbox" disabled />
+            <label for="image-page-relabel-all-checkbox">すべてのページのラベルを付け直す</label>
+        </p>
+        <br />
+        <p>
+            <input id="image-page-relabel-set-button" type="button" value="ラベルを付け直す" onclick="wpd.appData.getPageManager().setLabel();" disabled />
+            <input id="image-page-relabel-delete-button" type="button" value="リセット" onclick="wpd.appData.getPageManager().deleteLabel();" disabled />
+            <input id="image-page-relabel-delete-all-button" type="button" value="すべてリセット" onclick="wpd.appData.getPageManager().deleteLabel(true);" disabled />
+            <input id="image-page-relabel-cancel-button" type="button" value="キャンセル" onclick="wpd.popup.close('image-page-relabel-popup');" />
+        </p>
+    </center>
+</div>
+
+<!-- Data point group settings -->
+<div id="point-group-settings-popup" class="popup" style="width: 600px;">
+    <div class="popupheading">点グループ</div>
+    <table style="margin: 0 auto;">
+        <tr>
+            <td style="vertical-align: top;">
+                <p>
+                    点グループとは、標準誤差や信頼区間など、関連するデータ点をまとめたグループです。
+                </p>
+                <br />
+                <p>
+                    点グループを定義するには、下のテキスト欄に名前を入力してください。必要に応じてさらに点グループを作成できます。
+                </p>
+                <br />
+                <p>
+                    例：中央値、標準誤差+1、標準誤差-1という3つの点グループが定義されているとします。点は右の画像に示す順序で入力されます。各点のセットについて、まず中央値、次に標準誤差+1、最後に標準誤差-1の順に記録されます。このプロセスが次の点のセットについて繰り返されます。
+                </p>
+            </td>
+            <td>
+                <center>
+                    <img src="images/pointgroups.png" width="300px">
+                </center>
+            </td>
+        </tr>
+    </table>
+    <br />
+    <table style="margin: 0 auto;">
+        <tbody id="point-group-table">
+            <tr>
+                <td>
+                    グループ <span>0</span>:
+                </td>
+                <td>
+                    <input id="point-group-0" placeholder="主グループ" type="text" />
+                </td>
+                <td>&nbsp;</td>
+            </tr>
+        </tbody>
+    </table>
+    <br />
+    <p style="text-align: center;">
+        <input id="point-group-add-button" type="button" value="新しいグループを追加" onclick="wpd.pointGroups.addSettingsRow(true);" />
+    </p>
+    <p style="text-align: center;">
+        <input id="point-group-save-button" type="button" value="保存" onclick="wpd.pointGroups.saveSettings();" />
+        <input id="point-group-cancel-button" type="button" value="キャンセル" onclick="wpd.pointGroups.closeSettingsPopup();" />
+    </p>
+</div>
+
+<div id="calibrate-axes-options" class="popup" style="width: 600px;">
+    <div class="popupheading">軸タイプを選択</div>
+    <div style="display: flex;">
+        <div style="flex: 30%; border-right: thin lightgray solid;">
+            <ul class="selectable-list">
+                <li class="calibrate-axes-item" id="calibrate-axes-option-xy">2D XY軸</li>
+                <li class="calibrate-axes-item" id="calibrate-axes-option-bar">棒グラフ</li>
+                <li class="calibrate-axes-item" id="calibrate-axes-option-polar">極座標グラフ</li>
+                <li class="calibrate-axes-item" id="calibrate-axes-option-ternary">三角図</li>
+                <li class="calibrate-axes-item" id="calibrate-axes-option-map">地図（縮尺バー）</li>
+                <li class="calibrate-axes-item" id="calibrate-axes-option-image">画像</li>
+                <li class="calibrate-axes-item" id="calibrate-axes-option-circular-chart-recorder">円形チャートレコーダー</li>
+            </ul>
+        </div>
+
+        <div style="flex: 70%; height: 360px;">
+            <!-- XY -->
+            <div class="calibrate-axes-option-info" id="calibrate-axes-info-xy">
+                <p align="center"><img src="images/xyaxes.png" width="220" /></p>
+                <p align="center">軸上の既知の4点を<font color="red">赤で示された順序</font>でクリックしてください。X軸上に2点（X1、X2）、Y軸上に2点（Y1、Y2）です。.</p>
+            </div>
+            <!-- BAR -->
+            <div class="calibrate-axes-option-info" id="calibrate-axes-info-bar">
+                <p align="center"><img src="images/baraxes.png" width="250" /></p>
+                <p align="center">棒に沿った連続軸上の既知の2点（P1、P2）をクリックしてください</p>
+            </div>
+            <!-- POLAR -->
+            <div class="calibrate-axes-option-info" id="calibrate-axes-info-polar">
+                <p align="center"><img src="images/polaraxes.png" width="280" style="margin-top: 30px;" /></p>
+                <p align="center">中心をクリックし、続けて既知の2点をクリックしてください。</p>
+            </div>
+            <!-- MAP -->
+            <div class="calibrate-axes-option-info" id="calibrate-axes-info-map">
+                <p align="center"><img src="images/map.png" /></p>
+                <p align="center">地図上の縮尺バーの両端をクリックしてください。</p>
+            </div>
+            <!-- TERNARY -->
+            <div class="calibrate-axes-option-info" id="calibrate-axes-info-ternary">
+                <p align="center"><img src="images/ternaryaxes.png" width="280" style="margin-top: 30px;" /></p>
+                <p align="center">上に示された順序で3つの角をクリックしてください。</p>
+            </div>
+            <!-- IMAGE -->
+            <div class="calibrate-axes-option-info" id="calibrate-axes-info-image">
+                <p align="center">
+                    <i class="bi bi-card-image" style="font-size: 220px; color: lightgray;"></i>
+                </p>
+                <p>「較正」をクリックすると、画像のピクセルとデータの1対1の対応を設定できます</p>
+            </div>
+            <!-- CIRCULAR CHART RECORDER -->
+            <div class="calibrate-axes-option-info" id="calibrate-axes-info-circular-chart-recorder">
+                <p align="center"><img src="images/circular_chart_recorder_axes.png" width="230" /></p>
+                <p align="left">図のように、チャートの軸上の5点をクリックしてください：</p>
+                <p align="left">
+                <ul>
+                    <li>最初の3点は、半径方向の位置は異なりますが、同じ既知の時刻（T0）にあります。</li>
+                    <li>次の2点は任意の時刻（T1、T2）ですが、R2と同じ半径方向の位置にあります。</li>
+                </ul>
+                </p>
+            </div>
+        </div>
+
+    </div>
+    <div>
+        <p style="text-align: center;">
+            <input type="button" value="較正" onclick="wpd.calibrateAxesDialog.calibrate();" />
+            &nbsp;
+            &nbsp;
+            <input type="button" value="キャンセル" onclick="wpd.calibrateAxesDialog.cancel();" />
+        </p>
+    </div>
+</div>
+
+<div id="custom-indeps-dialog" class="popup" style="width:400px;">
+    <div class="popupheading">カスタムX値</div>
+    <p>データ抽出用のX値を指定してください。例：
+    <pre>[1, 2, 3]</pre>
+    </p>
+    <textarea rows="10" cols="40" id="custom-indeps-x-input"></textarea>
+    <p align="center"><button onclick="wpd.algoManager.setCustomXValues();">OK</button></p>
+</div>
+
+<div id="user-prefs-dialog" class="popup" style="width:500px;">
+    <div class="popupheading">設定</div>
+    <p align="center">
+        言語: &nbsp;
+        <select id="user-prefs-language">
+            <option value="english">英語</option>
+            <option value="chinese">簡体字中国語</option>
+        </select>
+    </p>
+    <p>&nbsp;</p>
+    <p>注意：変更を保存した後、このページを強制的に再読み込みする必要がある場合があります (<a href="https://filecamp.com/support/problem-solving/hard-refresh/" target="_blank">方法を見る</a>).</p>
+    <p>&nbsp;</p>
+    <p align="center"><button onclick="wpd.savePrefs();">保存</button> &nbsp; <button onclick="wpd.cancelPrefs();">キャンセル</button></p>
+</div>
+
+<!-- Unit testing -->
+
+
+    <!-- strings for translation -->
+    
+
+<div class="i18n-string" id="i18n-string-wpd">WebPlotDigitizer</div>
+<div class="i18n-string" id="i18n-string-unstable-version-warning">不安定なバージョンに関する警告！</div>
+<div class="i18n-string" id="i18n-string-unstable-version-warning-text">WebPlotDigitizerのベータ版をご使用中です。ソフトウェアに予期される問題が含まれている場合があります。</div>
+<div class="i18n-string" id="i18n-string-import-json">JSON/プロジェクトをインポート</div>
+<div class="i18n-string" id="i18n-string-json-data-loaded">JSON/プロジェクトデータが読み込まれました！</div>
+<div class="i18n-string" id="i18n-string-calibration-invalid-inputs">無効な入力</div>
+<div class="i18n-string" id="i18n-string-calibration-enter-valid">較正のために有効な値を入力してください。</div>
+<div class="i18n-string" id="i18n-string-calibration-invalid-log-inputs">無効な対数スケール値</div>
+<div class="i18n-string" id="i18n-string-calibration-enter-valid-log">log(0)は定義されないため、対数スケール軸の値をゼロにすることはできません。ゼロ以外の値を入力してください。</div>
+<div class="i18n-string" id="i18n-string-acquire-data">データを取得</div>
+<div class="i18n-string" id="i18n-string-acquire-data-calibration">データを取得する前に軸を較正してください。</div>
+<div class="i18n-string" id="i18n-string-clear-data-points">データ点をクリアしますか？</div>
+<div class="i18n-string" id="i18n-string-clear-all-datasets">すべてのデータセットを空にしますか？</div>
+<div class="i18n-string" id="i18n-string-clear-all-datasets-text">この画像のすべてのデータセットから、すべてのデータ点とポイントグループの定義を削除します。データセット自体は残ります。</div>
+<div class="i18n-string" id="i18n-string-clear-data-points-text">このデータセットのすべてのデータ点と点グループの定義が削除されます</div>
+<div class="i18n-string" id="i18n-string-webcam-capture">ウェブカメラキャプチャ</div>
+<div class="i18n-string" id="i18n-string-webcam-capture-text">お使いのブラウザはHTML5 APIによるウェブカメラキャプチャに対応していません。最新版のGoogle Chromeを推奨します。</div>
+<div class="i18n-string" id="i18n-string-transformation-eqns">変換方程式</div>
+<div class="i18n-string" id="i18n-string-transformation-eqns-text">変換方程式は、軸が較正された後にのみ利用できます。</div>
+<div class="i18n-string" id="i18n-string-unsupported">未対応の機能！</div>
+<div class="i18n-string" id="i18n-string-unsupported-text">この機能は現在のバージョンには実装されていません。将来のリリースで利用可能になる場合があります。</div>
+<div class="i18n-string" id="i18n-string-processing">処理中</div>
+<div class="i18n-string" id="i18n-string-invalid-file">エラー：無効なファイルです！</div>
+<div class="i18n-string" id="i18n-string-invalid-file-text">有効な画像ファイルを読み込んでください。JPG、PNG、BMP、GIFなどの一般的な画像形式が使用できます。Word文書は使用できません。</div>
+<div class="i18n-string" id="i18n-string-image-decode-error-text">このファイルを開けませんでした。お使いのブラウザーはこの画像形式に対応していない可能性があります（例: TIFF 画像は Safari でのみ開けます）。PNG または JPG に変換してから、もう一度お試しください。</div>
+<div class="i18n-string" id="i18n-string-raw">生データ</div>
+<div class="i18n-string" id="i18n-string-nearest-neighbor">最近傍法</div>
+<div class="i18n-string" id="i18n-string-manage-datasets">データセットを管理</div>
+<div class="i18n-string" id="i18n-string-manage-datasets-text">データセットを管理する前に軸を較正してください。</div>
+<div class="i18n-string" id="i18n-string-delete-dataset">データセットを削除</div>
+<div class="i18n-string" id="i18n-string-delete-dataset-text">このデータセットを削除してもよろしいですか？</div>
+<div class="i18n-string" id="i18n-string-delete-associated-datasets">関連するデータセットを削除</div>
+<div class="i18n-string" id="i18n-string-delete-associated-datasets-text">この軸に関連付けられたすべてのデータセットを削除しますか？</div>
+<div class="i18n-string" id="i18n-string-delete-axes">軸を削除</div>
+<div class="i18n-string" id="i18n-string-delete-axes-text">この軸を削除してもよろしいですか？</div>
+<div class="i18n-string" id="i18n-string-averaging-window">平均化ウィンドウ</div>
+<div class="i18n-string" id="i18n-string-x-step-with-interpolation">補間付きXステップ</div>
+<div class="i18n-string" id="i18n-string-custom-independents">カスタム独立変数</div>
+<div class="i18n-string" id="i18n-string-x-step">Xステップ</div>
+<div class="i18n-string" id="i18n-string-blob-detector">ブロブ検出</div>
+<div class="i18n-string" id="i18n-string-bar-extraction">棒グラフ抽出</div>
+<div class="i18n-string" id="i18n-string-histogram">ヒストグラム</div>
+<div class="i18n-string" id="i18n-string-specify-foreground-color">プロット（前景）の色を指定</div>
+<div class="i18n-string" id="i18n-string-specify-background-color">背景色を指定</div>
+<div class="i18n-string" id="i18n-string-no-datasets-to-export">エクスポートする前にデータを追加してください。</div>
+<div class="i18n-string" id="i18n-string-no-datasets-to-export-error">エラー：エクスポートするデータセットがありません！</div>
+<div class="i18n-string" id="i18n-string-add-dataset-error">データセット追加エラー！</div>
+<div class="i18n-string" id="i18n-string-rename-dataset-error">データセット名変更エラー！</div>
+<div class="i18n-string" id="i18n-string-dataset-exists-error">この名前のデータセットは既に存在します。別の名前を選択してください。</div>
+<div class="i18n-string" id="i18n-string-rename-axes-error">軸名変更エラー！</div>
+<div class="i18n-string" id="i18n-string-axes-exists-error">この名前の軸は既に存在します。別の名前を選択してください。</div>
+<div class="i18n-string" id="i18n-string-add-dataset-count-error">追加するデータセットの有効な数を指定してください！</div>
+<div class="i18n-string" id="i18n-string-dataset">データセット</div>
+<div class="i18n-string" id="i18n-string-datasets">データセット</div>
+<div class="i18n-string" id="i18n-string-measurements">測定</div>
+<div class="i18n-string" id="i18n-string-axes">軸</div>
+<div class="i18n-string" id="i18n-string-distance">距離</div>
+<div class="i18n-string" id="i18n-string-angle">角度</div>
+<div class="i18n-string" id="i18n-string-area">面積/周囲長</div>
+<div class="i18n-string" id="i18n-string-axes-name-xy">XY</div>
+<div class="i18n-string" id="i18n-string-axes-name-image">画像</div>
+<div class="i18n-string" id="i18n-string-axes-name-bar">棒</div>
+<div class="i18n-string" id="i18n-string-axes-name-polar">極座標</div>
+<div class="i18n-string" id="i18n-string-axes-name-ternary">三角</div>
+<div class="i18n-string" id="i18n-string-axes-name-map">地図</div>
+<div class="i18n-string" id="i18n-string-axes-name-circular-chart-recorder">円形チャート</div>
+<div class="i18n-string" id="i18n-string-project">プロジェクト</div>
+<div class="i18n-string" id="i18n-string-distance-measurements">距離測定</div>
+<div class="i18n-string" id="i18n-string-angle-measurements">角度測定</div>
+<div class="i18n-string" id="i18n-string-area-measurements">面積測定</div>
+<div class="i18n-string" id="i18n-string-dataset-no-calibration">未較正のデータセット！</div>
+<div class="i18n-string" id="i18n-string-calibrate-dataset">このデータセットに軸較正を割り当ててください！</div>
+<div class="i18n-string" id="i18n-string-invalid-project">無効なプロジェクト！</div>
+<div class="i18n-string" id="i18n-string-invalid-project-msg">有効なプロジェクトファイル形式ではありません！</div>
+<div class="i18n-string" id="i18n-string-server-project-load-failed">このプロジェクトをサーバーから読み込めませんでした：</div>
+<div class="i18n-string" id="i18n-string-server-project-not-found">見つかりません</div>
+<div class="i18n-string" id="i18n-string-server-project-saved">プロジェクトを保存しました</div>
+<div class="i18n-string" id="i18n-string-server-project-saved-msg">プロジェクトをサーバーに保存しました：</div>
+<div class="i18n-string" id="i18n-string-server-project-save-failed">プロジェクトを保存できませんでした</div>
+<div class="i18n-string" id="i18n-string-server-project-save-failed-msg">プロジェクトをサーバーに保存できませんでした。「プロジェクトファイルをダウンロード」でダウンロードすることはできます。</div>
+<div class="i18n-string" id="i18n-string-server-project-exists">プロジェクトは既に存在します</div>
+<div class="i18n-string" id="i18n-string-server-project-overwrite">この名前のプロジェクトは既にサーバーにあります。置き換えますか？</div>
+<div class="i18n-string" id="i18n-string-server-project-overwrite-button">置き換える</div>
+<div class="i18n-string" id="i18n-string-image">画像</div>
+<div class="i18n-string" id="i18n-string-image-of">／</div>
+<div class="i18n-string" id="i18n-string-image-page">ページ</div>
+<div class="i18n-string" id="i18n-string-erase-mask-confirm-title">すべて消去</div>
+<div class="i18n-string" id="i18n-string-erase-mask-confirm-text">マスク全体を消去しますか？この操作は元に戻せません。</div>
+<div class="i18n-string" id="i18n-string-ok">OK</div>
+<div class="i18n-string" id="i18n-string-cancel">キャンセル</div>
+<div class="i18n-string" id="i18n-string-yes">はい</div>
+<div class="i18n-string" id="i18n-string-no">いいえ</div>
+<div class="i18n-string" id="i18n-string-tuple-delete-title">点タプルを削除</div>
+<div class="i18n-string" id="i18n-string-tuple-delete-text">このタプル内のすべての点を削除しますか？</div>
+<div class="i18n-string" id="i18n-string-group-delete-title">グループを削除</div>
+<div class="i18n-string" id="i18n-string-group-delete-text">削除されたグループ内のすべての点を削除しますか？</div>
+<div class="i18n-string" id="i18n-string-point-group-group">グループ</div>
+<div class="i18n-string" id="i18n-string-point-group-delete-group">グループを削除</div>
+<div class="i18n-string" id="i18n-string-point-group-primary-group">主グループ</div>
+<div class="i18n-string" id="i18n-string-point-group-new-tuple">新しいタプル</div>
+<div class="i18n-string" id="i18n-string-template-matcher">テンプレートマッチング</div>
+
+</body>
+
+</html>

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSHPlot",
+    "description": "Adds a DSHPlot button below the composer that opens the local WebPlotDigitizer in a new tab (Chinese UI, http://127.0.0.1:18080). Use File → Save Project To Disk → Save to Server to save a .tar.gz project into DSHPlot/projects and reopen it later. Listens on 127.0.0.1 only; WebPlotDigitizer must already be built in the workspace."
+  }
+}

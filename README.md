@@ -1,0 +1,49 @@
+# DSHPlot
+
+DSHPlot 是 DeepSeek Harness（DSH）里的本地图表取数入口，底层打包了 **WebPlotDigitizer（WPD）5.4**。它把 WPD 运行在本机，图表、PDF 和提取结果都留在本机浏览器与项目目录中。
+
+> **来源声明**：DSHPlot 基于 [WebPlotDigitizer 5.4](https://github.com/automeris-io/WebPlotDigitizer)（作者 Ankit Rohatgi / Automeris LLC）构建，是独立的本地集成和界面定制，**不是 WebPlotDigitizer 官方版本**，也不代表其背书。取数算法和界面基础来自 WPD；WPD 源码、许可证和本地修改记录都随本目录提供。
+
+本目录位于仓库 `ZB-paperpipe` 的 `DSHPlot` 分支。
+
+## 快速开始
+
+```bash
+git clone -b DSHPlot git@github.com:ZhengBin-sci/ZB-paperpipe.git DSHPlot
+cd DSHPlot
+```
+
+- Node ≥20 + pnpm：在 `WebPlotDigitizer/` 里执行 `pnpm install --force`（需要完整依赖，含 `@playwright/test`）。
+- Python 3.12 + uv：在当前目录执行 `uv sync`。
+- 浏览器：Chrome 或 Playwright Chromium。
+- Zotero 本地 API 用于导出图片批注。
+- 按 `NOTEBOOK_SETUP.md` 修改 `dshplot/cordis.patch.yml` 的本机路径，然后在 DSH 中安装 `dshplot/` 插件。
+- 安装完成后，DSH 对话输入区下方会出现 **DSHPlot** 按钮，打开本地 WPD。
+
+使用说明见 [WebPlotDigitizer/docs/manual.md](WebPlotDigitizer/docs/manual.md)，对应的本地页面是 `WebPlotDigitizer/docs/index.html`，在 WPD 中通过“用户手册”按钮打开。
+
+## 目录
+
+- `dshplot/`：DSH 插件包（按钮 + 启动本地 WPD 服务）。
+- `WebPlotDigitizer/`：WebPlotDigitizer 5.4 源码和构建产物，含本地修改（见 `LOCAL_CHANGES.md`）。
+- `tools/`：WPD 构建、Zotero 批注导出、本地用户手册生成脚本。
+- `projects/`：本机 WPD 工程目录；工程文件不提交到仓库。
+- `AGENTS.md`：Codex/agent 工作区说明。
+- `NOTEBOOK_SETUP.md`：迁移、环境安装与验收说明。
+
+## 数据
+
+Zotero PDF、论文图片、导出的工程和 `digitized/` 工作目录都留在本机，并由 `.gitignore` 排除，不随仓库分发。不要把出版社的 PDF 或论文图表提交到 GitHub。
+
+## 许可边界
+
+- `WebPlotDigitizer/` 目录及其中的 WPD 衍生文件：**GNU Affero General Public License v3.0**。完整源码和许可证在 `WebPlotDigitizer/` 下，本地修改记录在 `WebPlotDigitizer/LOCAL_CHANGES.md`。
+- `dshplot/`、`tools/`、本 README、`NOTEBOOK_SETUP.md`、`AGENTS.md` 以及 `WebPlotDigitizer/` 之外的本地包装代码和文档：按仓库根目录的 **MIT** 许可证提供（见仓库根 `LICENSE`）。
+- 如果合并分发这些目录，请同时遵守两份许可证；派生作品如何适用应以许可证原文和必要的专业意见为准。
+- DSHPlot 与 WebPlotDigitizer 项目没有隶属或官方背书关系。
+
+更完整的第三方声明见 [NOTICE.md](NOTICE.md)。
+
+## 致谢
+
+感谢 **Ankit Rohatgi**、**Automeris LLC** 以及所有为 WebPlotDigitizer 贡献代码、测试、文档和反馈的人。

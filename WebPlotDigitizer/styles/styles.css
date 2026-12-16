@@ -1,0 +1,386 @@
+@import url("constants.css");
+
+html {
+    height: 100%;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    font-size: var(--wpd-font-size);
+    font-family: var(--wpd-font-family);
+    line-height: 150%;
+    background: var(--wpd-page-background);
+    overflow: hidden;
+}
+
+tr,
+td {
+    margin: 0;
+    padding: 0;
+}
+
+#allContainer {
+    width: 100%;
+    height: 100%;
+    margin-left: 0;
+}
+
+#mainContainer {
+    float: left;
+}
+
+#topContainer {
+    background: var(--wpd-accent);
+    color: white;
+    border-bottom: 1px solid var(--wpd-accent-dark);
+    line-height: 28px;
+    padding-bottom: 10px;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+#topContainer .wpd-menu:hover>.wpd-menu-header,
+#topContainer .wpd-menu-header:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+#topContainer .wpd-menu-dropdown {
+    color: #222;
+}
+
+#left-side-container {
+    border-right: 3px solid var(--wpd-accent);
+    background: var(--wpd-panel-background);
+}
+
+#menuButtonsContainer {
+    padding-top: 4px;
+    padding-left: 5px;
+    padding-right: 5px;
+    display: inline-block;
+}
+
+#topToolbarContainer {
+    display: inline-block;
+    flex-grow: 4;
+    padding-top: 9px;
+}
+
+#graphicsContainer {
+    overflow: auto;
+    display: inline-block;
+    background: var(--wpd-surface-color);
+}
+
+#sidebarContainer {
+    float: right;
+    width: calc(var(--wpd-sidebar-width) + 10px);
+    height: 100%;
+    border-left: 1px solid var(--wpd-border-color);
+    background: var(--wpd-panel-background);
+}
+
+#bottomContainer {
+    width: 100%;
+    height: 40px;
+    border-top: 1px solid var(--wpd-border-color);
+}
+
+#canvasDiv {
+    height: 400px;
+    /* temporary */
+    width: 600px;
+    /* temporary */
+    background: white;
+    padding: 0;
+    margin: 0;
+}
+
+#mainCanvas {
+    background: white;
+}
+
+#canvasDiv:hover {
+    cursor: crosshair;
+}
+
+.canvasLayers {
+    background: transparent;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+}
+
+.zoomLayers {
+    border: thin grey solid;
+    margin: 0;
+    padding: 0;
+}
+
+#zoomDiv {
+    margin: 0 auto 5px;
+    padding: 0px;
+    width: 251px;
+    text-align: center;
+    background: var(--wpd-surface-color);
+}
+
+#zoom-hint {
+    width: 250px;
+    font-size: 11px;
+    line-height: 1.3;
+    color: #555;
+    text-align: center;
+    padding: 1px 0px 3px 0px;
+    background: var(--wpd-panel-background);
+}
+
+#cursorPosition {
+    padding: 0px 0px;
+    margin: 0;
+    margin-top: -5px;
+    background: var(--wpd-panel-background);
+    width: 250px;
+    top: 0px;
+    font-size: 13px;
+    text-align: center;
+}
+
+select {
+    height: 28px;
+    font-size: var(--wpd-font-size);
+    font-family: var(--wpd-font-family);
+    ;
+    border: thin grey solid;
+}
+
+select>option {
+    font-size: 16px;
+}
+
+.standardToolbar {
+    height: 25px;
+    padding: 0 0px;
+    margin: 0 0px;
+}
+
+.toolbar {
+    padding: 0 10px;
+    margin: 0;
+    height: 25px;
+    z-index: 4;
+    display: none;
+}
+
+.toolbar p {
+    padding: 0;
+    margin: 0;
+}
+
+#quick-actions-toolbar .toolbar-button {
+    min-width: 36px;
+    height: 36px;
+    padding: 4px 8px;
+    margin-right: 6px;
+    border-radius: 6px;
+    font-size: 19px;
+}
+
+.popupheading {
+    font-size: 16px;
+    text-align: left;
+    cursor: move;
+    background-color: var(--wpd-dialog-title-background);
+    color: var(--wpd-dialog-title-text-color);
+    margin: 0 -5px 10px -5px;
+    padding: 8px;
+    border-radius: 2px;
+}
+
+.popup {
+    padding: 0px 5px 12px 5px;
+    margin: 0;
+    border: thin #444 solid;
+    border-radius: 2px;
+    background: white;
+    z-index: 100;
+    position: absolute;
+    top: 0;
+    left: 0;
+    visibility: hidden;
+}
+
+.popup p {
+    padding: 0;
+    margin: 5px 5px;
+}
+
+.server-projects-list {
+    list-style: none;
+    margin: 10px 5px;
+    padding: 0;
+    max-height: 300px;
+    overflow-y: auto;
+    border: thin #ccc solid;
+}
+
+.server-projects-list:empty {
+    display: none;
+}
+
+.server-projects-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 8px;
+    border-bottom: thin #eee solid;
+}
+
+.server-projects-list li:last-child {
+    border-bottom: none;
+}
+
+.server-projects-list li:hover {
+    background: var(--wpd-accent-soft);
+}
+
+.server-project-size {
+    color: #777;
+    margin-left: 12px;
+    white-space: nowrap;
+}
+
+.popup-drag-mask {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    height: 100%;
+    background: none;
+    z-index: 5000;
+    display: none;
+}
+
+
+.sidebar p {
+    padding: 2px 0px 2px 8px;
+    margin: 2px 1px 2px 1px;
+    font-size: 15px;
+}
+
+.sidebar-title {
+    background: var(--wpd-accent-soft);
+    color: var(--wpd-accent-dark);
+    font-weight: 600;
+    padding: 3px 4px;
+    border-radius: 2px;
+}
+
+.sidebar {
+    padding: 0px 0px;
+    margin: 0;
+    background: var(--wpd-panel-background);
+    width: var(--wpd-sidebar-width);
+    display: none;
+    font-size: 15px;
+    overflow: auto;
+}
+
+.footnote {
+    font-size: 11px;
+}
+
+.leftIndent {
+    margin-left: 10px;
+}
+
+#zoom-settings-container {
+    position: absolute;
+    top: 5px;
+    right: 20px;
+    z-index: 3;
+}
+
+#zoom-settings-button {
+    width: 20px;
+    height: 20px;
+    font-size: 15px;
+    padding: 0px;
+}
+
+.colorOptionBox {
+    display: inline-block;
+    height: 20px;
+    width: 20px;
+    border: thin black solid;
+    margin-left: 5px;
+}
+
+.largeColorBox {
+    display: inline-block;
+    height: 40px;
+    width: 40px;
+    border: thin black solid;
+}
+
+#wait {
+    position: absolute;
+    top: 0px;
+    left: 400px;
+    background: #666666;
+    color: lightgreen;
+    width: 200px;
+    margin: 0px;
+    padding: 0px;
+    z-index: 100;
+    visibility: hidden;
+}
+
+#wait>p {
+    margin: 3px;
+    padding: 0px;
+}
+
+.i18n-string {
+    display: none;
+}
+
+.sidebar-extras {
+    border: thin lightgray solid;
+    padding-top: 5px;
+    display: none;
+    position: relative;
+}
+
+#bottomNavbarContainer {
+    height: 100%;
+}
+
+#imageAndPageNavbar {
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+#imageAndPageNavbar .paged {
+    margin-left: 10px;
+}
+
+#imageAndPageNavbar .files {
+    margin-left: 10px;
+}
+
+#navSeparator {
+    height: 100%;
+    margin: 0px 10px 0px 20px;
+    border-left: thin lightgray solid;
+}
+
+label {
+    vertical-align: top;
+}

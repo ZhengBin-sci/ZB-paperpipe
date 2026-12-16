@@ -1,0 +1,17 @@
+:root {
+    --wpd-page-background: #f7f9fb;
+    --wpd-panel-background: #f7f9fb;
+    --wpd-surface-color: #ffffff;
+    --wpd-accent: #4682b4;
+    --wpd-accent-dark: #2f5f86;
+    --wpd-accent-soft: #eef4fa;
+    --wpd-border-color: #d9e3ed;
+    --wpd-sidebar-width: 310px;
+    --wpd-widget-hover-color: var(--wpd-accent-soft);
+    --wpd-widget-active-color: #d8e8f4;
+    --wpd-dialog-title-background: var(--wpd-accent);
+    --wpd-dialog-title-text-color: white;
+    --wpd-button-background: #f3f6fa;
+    --wpd-font-family: ui-sans-serif, system-ui, sans-serif;
+    --wpd-font-size: 16px;
+}

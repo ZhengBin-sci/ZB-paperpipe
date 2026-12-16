@@ -1,0 +1,1900 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-16 16:24+0800\n"
+"PO-Revision-Date: 2026-07-26 23:59-0700\n"
+"Last-Translator: \n"
+"Language: ru\n"
+"Language-Team: ru <LL@li.org>\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: templates/_base.html:27
+msgid "Web based tool to extract numerical data from plots and graph images."
+msgstr ""
+"Веб-инструмент для извлечения числовых данных из изображений графиков и "
+"диаграмм."
+
+#: templates/_base.html:48
+msgid "Loading application, please wait..."
+msgstr "Загрузка приложения, пожалуйста, подождите..."
+
+#: templates/_base.html:51
+msgid ""
+"Problems loading? Make sure you have a recent version of Google Chrome, "
+"Firefox, Safari or Microsoft Edge installed."
+msgstr ""
+"Проблемы с загрузкой? Убедитесь, что у вас установлена последняя версия "
+"Google Chrome, Firefox, Safari или Microsoft Edge."
+
+#: templates/_base.html:78
+msgid "Rotate 90° counter-clockwise"
+msgstr "Повернуть на 90° против часовой стрелки"
+
+#: templates/_base.html:81
+msgid "Rotate 90° clockwise"
+msgstr "Повернуть на 90° по часовой стрелке"
+
+#: templates/_base.html:84
+msgid "Zoom In (Ctrl/Cmd+Scroll)"
+msgstr "Увеличить (Ctrl/Cmd+прокрутка)"
+
+#: templates/_base.html:85
+msgid "Zoom Out (Ctrl/Cmd+Scroll)"
+msgstr "Уменьшить (Ctrl/Cmd+прокрутка)"
+
+#: templates/_base.html:86
+msgid "View actual size"
+msgstr "Показать реальный размер"
+
+#: templates/_base.html:87
+msgid "Fit image to screen"
+msgstr "Вписать изображение в экран"
+
+#: templates/_base.html:87
+msgid "Fit"
+msgstr "Вписать"
+
+#: templates/_base.html:88
+msgid "Toggle extended crosshair"
+msgstr "Переключить расширенное перекрестие"
+
+#: templates/_base.html:125
+msgid ""
+"Tip: nudge the selected point with the arrow keys (Shift: faster, zoom "
+"in: finer)"
+msgstr ""
+"Совет: выбранную точку можно сдвигать клавишами со стрелками (Shift — "
+"быстрее, при увеличении — точнее)"
+
+#: templates/_base.html:129
+msgid "Change zoom settings"
+msgstr "Изменить настройки масштаба"
+
+#: templates/_menubar.html:21
+msgid "File"
+msgstr "Файл"
+
+#: templates/_menubar.html:24
+msgid "Load Image(s)/PDF(s)"
+msgstr "Загрузить изображение(я)/PDF"
+
+#: templates/_menubar.html:25
+msgid "Load Project From Disk"
+msgstr "Загрузить проект с диска"
+
+#: templates/_menubar.html:27 templates/_popups.html:229
+msgid "Load Project From Server"
+msgstr "Загрузить проект с сервера"
+
+#: templates/_menubar.html:29
+msgid "Save Project To Disk"
+msgstr "Сохранить проект на диск"
+
+#: templates/_menubar.html:31
+msgid "Quit"
+msgstr "Выход"
+
+#: templates/_menubar.html:38
+msgid "Help"
+msgstr "Справка"
+
+#: templates/_menubar.html:41
+msgid "About WebPlotDigitizer"
+msgstr "О программе WebPlotDigitizer"
+
+#: templates/_menubar.html:43 templates/_menubar.html:45
+#: templates/_sidebars.html:224
+msgid "User Manual"
+msgstr "Руководство пользователя"
+
+#: templates/_menubar.html:46
+msgid "Report Issues"
+msgstr "Сообщить о проблеме"
+
+#: templates/_menubar.html:54 templates/_popups.html:586
+msgid "Language"
+msgstr "Язык"
+
+#: templates/_menubar.html:71
+msgid "Your Account"
+msgstr "Ваша учётная запись"
+
+#: templates/_menubar.html:75
+msgid "Account"
+msgstr "Учётная запись"
+
+#: templates/_menubar.html:76 templates/_popups.html:584
+msgid "Preferences"
+msgstr "Настройки"
+
+#: templates/_menubar.html:77
+msgid "Sign out"
+msgstr "Выйти"
+
+#: templates/_navbar.html:22
+msgid "Image:"
+msgstr "Изображение:"
+
+#: templates/_navbar.html:25
+msgid "Page:"
+msgstr "Страница:"
+
+#: templates/_navbar.html:27
+msgid "Previous"
+msgstr "Назад"
+
+#: templates/_navbar.html:28
+msgid "Next"
+msgstr "Далее"
+
+#: templates/_navbar.html:29 templates/_popups.html:434
+msgid "Page Labels"
+msgstr "Метки страниц"
+
+#: templates/_popups.html:26
+msgid "Processing..."
+msgstr "Обработка..."
+
+#: templates/_popups.html:31
+msgid "Load Image File(s)"
+msgstr "Загрузить файл(ы) изображения"
+
+#: templates/_popups.html:32
+msgid "Select image files or PDF documents"
+msgstr "Выберите файлы изображений или документы PDF"
+
+#: templates/_popups.html:38
+msgid "You can also drag and drop or paste images"
+msgstr "Вы также можете перетащить или вставить изображения"
+
+#: templates/_popups.html:41
+msgid "Load"
+msgstr "Загрузить"
+
+#: templates/_popups.html:43 templates/_popups.html:82
+#: templates/_popups.html:93 templates/_popups.html:101
+#: templates/_popups.html:222 templates/_popups.html:235
+#: templates/_popups.html:249 templates/_popups.html:305
+#: templates/_popups.html:318 templates/_popups.html:332
+#: templates/_popups.html:347 templates/_popups.html:384
+#: templates/_popups.html:395 templates/_popups.html:405
+#: templates/_popups.html:416 templates/_popups.html:448
+#: templates/_popups.html:498 templates/_popups.html:569
+#: templates/_popups.html:595 templates/_strings.html:109
+msgid "Cancel"
+msgstr "Отмена"
+
+#: templates/_popups.html:49
+msgid "Magnified View Settings"
+msgstr "Настройки увеличенного просмотра"
+
+#: templates/_popups.html:55
+msgid "Magnification"
+msgstr "Увеличение"
+
+#: templates/_popups.html:58
+msgid "Times"
+msgstr "раз"
+
+#: templates/_popups.html:63
+msgid "Crosshair Color"
+msgstr "Цвет перекрестия"
+
+#: templates/_popups.html:68
+msgid "Black"
+msgstr "Чёрный"
+
+#: templates/_popups.html:69
+msgid "Red"
+msgstr "Красный"
+
+#: templates/_popups.html:70
+msgid "Yellow"
+msgstr "Жёлтый"
+
+#: templates/_popups.html:76
+msgid "Show pixel tick marks"
+msgstr "Показывать деления пикселей"
+
+#: templates/_popups.html:82
+msgid "Apply"
+msgstr "Применить"
+
+#: templates/_popups.html:87
+msgid "Run Script"
+msgstr "Выполнить скрипт"
+
+#: templates/_popups.html:88
+msgid ""
+"Load a Javascript file to further extend the capabilities of "
+"WebPlotDigitizer."
+msgstr "Загрузите файл JavaScript, чтобы расширить возможности WebPlotDigitizer."
+
+#: templates/_popups.html:89
+msgid "For examples, visit the"
+msgstr "Примеры можно найти в"
+
+#: templates/_popups.html:89
+msgid "WebPlotDigitizer repository"
+msgstr "репозитории WebPlotDigitizer"
+
+#: templates/_popups.html:93 templates/_sidebars.html:81
+msgid "Run"
+msgstr "Выполнить"
+
+#: templates/_popups.html:98 templates/_strings.html:35
+msgid "Webcam Capture"
+msgstr "Захват с веб-камеры"
+
+#: templates/_popups.html:101
+msgid "Capture"
+msgstr "Снимок"
+
+#: templates/_popups.html:110 templates/_popups.html:304
+#: templates/_popups.html:317 templates/_popups.html:331
+#: templates/_popups.html:428 templates/_popups.html:580
+#: templates/_strings.html:108
+msgid "OK"
+msgstr "ОК"
+
+#: templates/_popups.html:127
+msgid "Acquired Data"
+msgstr "Полученные данные"
+
+#: templates/_popups.html:133 templates/_popups.html:403
+#: templates/_strings.html:72 templates/_tree.html:72
+msgid "Dataset"
+msgstr "Набор данных"
+
+#: templates/_popups.html:135
+msgid "Variables"
+msgstr "Переменные"
+
+#: templates/_popups.html:138
+msgid "Copy to Clipboard"
+msgstr "Скопировать в буфер обмена"
+
+#: templates/_popups.html:140 templates/_popups.html:377
+msgid "CSV"
+msgstr ""
+
+#: templates/_popups.html:141 templates/_popups.html:378
+msgid "MATLAB (.mat)"
+msgstr ""
+
+#: templates/_popups.html:142 templates/_popups.html:379
+msgid "Excel (.xlsx)"
+msgstr ""
+
+#: templates/_popups.html:143 templates/_popups.html:380
+msgid "Python (.py)"
+msgstr ""
+
+#: templates/_popups.html:145 templates/_popups.html:382
+#, fuzzy
+msgid "Download"
+msgstr "Скачать JSON"
+
+#: templates/_popups.html:146
+msgid "Graph in Plotly*"
+msgstr ""
+
+#: templates/_popups.html:147 templates/_popups.html:208
+#: templates/_popups.html:294
+msgid "Close"
+msgstr "Закрыть"
+
+#: templates/_popups.html:149
+msgid ""
+"*Plotly is a secure data analysis and graphing site with data sharing and"
+" access controls."
+msgstr ""
+"*Plotly — это защищённый сайт для анализа данных и построения графиков с "
+"возможностью совместного доступа и контроля прав."
+
+#: templates/_popups.html:150
+msgid ""
+"Visit <a href=\"https://chart-studio.plotly.com\" "
+"target=\"plotlyWebsite\">https://chart-studio.plotly.com</a> for details."
+msgstr ""
+"Подробности см. на сайте <a href=\"https://chart-studio.plotly.com\" "
+"target=\"plotlyWebsite\">https://chart-studio.plotly.com</a>."
+
+#: templates/_popups.html:154
+msgid "Sort"
+msgstr "Сортировка"
+
+#: templates/_popups.html:155
+msgid "Sort by"
+msgstr "Сортировать по"
+
+#: templates/_popups.html:156
+msgid "Order"
+msgstr "Порядок"
+
+#: templates/_popups.html:158
+msgid "Ascending"
+msgstr "По возрастанию"
+
+#: templates/_popups.html:159
+msgid "Descending"
+msgstr "По убыванию"
+
+#: templates/_popups.html:163 templates/_popups.html:187
+msgid "Format"
+msgstr "Формат"
+
+#: templates/_popups.html:166
+msgid "Date Formatting"
+msgstr "Формат даты"
+
+#: templates/_popups.html:170 templates/_popups.html:356
+msgid "Number Formatting"
+msgstr "Формат чисел"
+
+#: templates/_popups.html:171 templates/_popups.html:357
+msgid "Digits"
+msgstr "Цифры"
+
+#: templates/_popups.html:173 templates/_popups.html:359
+msgid "Ignore"
+msgstr "Игнорировать"
+
+#: templates/_popups.html:174 templates/_popups.html:360
+msgid "Fixed"
+msgstr "Фиксированный"
+
+#: templates/_popups.html:175 templates/_popups.html:361
+msgid "Precision"
+msgstr "Точность"
+
+#: templates/_popups.html:176 templates/_popups.html:362
+msgid "Exponential"
+msgstr "Экспоненциальный"
+
+#: templates/_popups.html:179 templates/_popups.html:365
+#, fuzzy
+msgid "Decimal Separator"
+msgstr "Разделитель столбцов"
+
+#: templates/_popups.html:181 templates/_popups.html:367
+msgid "Auto (browser language)"
+msgstr "Автоматически (язык браузера)"
+
+#: templates/_popups.html:182 templates/_popups.html:368
+msgid "Point (1.5)"
+msgstr "Точка (1.5)"
+
+#: templates/_popups.html:183 templates/_popups.html:369
+msgid "Comma (1,5)"
+msgstr "Запятая (1,5)"
+
+#: templates/_popups.html:186 templates/_popups.html:372
+msgid "Column Separator"
+msgstr "Разделитель столбцов"
+
+#: templates/_popups.html:195
+msgid "WebPlotDigitizer - Extract Data From Charts"
+msgstr "WebPlotDigitizer — извлечение данных из графиков"
+
+#: templates/_popups.html:204
+msgid "Support WPD"
+msgstr "Поддержать WPD"
+
+#: templates/_popups.html:206
+msgid ""
+"WebPlotDigitizer is distributed under the <a "
+"href=\"https://www.gnu.org/licenses/agpl-3.0.en.html\" "
+"target=\"_blank\">GNU Affero General Public License Version 3.0</a>."
+msgstr ""
+"WebPlotDigitizer распространяется на условиях <a "
+"href=\"https://www.gnu.org/licenses/agpl-3.0.en.html\" "
+"target=\"_blank\">GNU Affero General Public License версии 3.0</a>."
+
+#: templates/_popups.html:213
+msgid "Export JSON or Project File"
+msgstr "Экспорт JSON или файла проекта"
+
+#: templates/_popups.html:214
+#, fuzzy
+msgid ""
+"Export a JSON file containing the axes calibrations, digitized data and "
+"measurements. This JSON file can be loaded to resume work at a later "
+"time. You can also download a combined 'project file' which includes this"
+" JSON and also the image in a single gzip-compressed TAR file."
+msgstr ""
+"Экспортируйте файл JSON, содержащий калибровку осей, оцифрованные данные "
+"и измерения. Этот файл JSON можно загрузить позже, чтобы продолжить "
+"работу. Также можно скачать объединённый «файл проекта», который включает"
+" этот JSON и изображение в одном TAR-файле."
+
+#: templates/_popups.html:216
+msgid "Project name:"
+msgstr "Имя проекта:"
+
+#: templates/_popups.html:219
+msgid "Download JSON"
+msgstr "Скачать JSON"
+
+#: templates/_popups.html:220
+#, fuzzy
+msgid "Download Project File (.tar.gz)"
+msgstr "Скачать файл проекта (.tar)"
+
+#: templates/_popups.html:221
+msgid "Save to Server"
+msgstr "Сохранить на сервере"
+
+#: templates/_popups.html:224
+msgid ""
+"'Save to Server' saves the project file in the projects folder of the "
+"server that WebPlotDigitizer runs on."
+msgstr ""
+"«Сохранить на сервере» сохраняет файл проекта в папку проектов сервера, "
+"на котором работает WebPlotDigitizer."
+
+#: templates/_popups.html:230
+msgid "Open one of the projects in the projects folder of this server."
+msgstr "Откройте один из проектов из папки проектов этого сервера."
+
+#: templates/_popups.html:231 templates/_popups.html:243
+msgid "(Note: This will clear any unsaved data in the current plot.)"
+msgstr "(Примечание: это удалит все несохранённые данные в текущем графике.)"
+
+#: templates/_popups.html:233
+msgid "There are no projects on this server."
+msgstr "На этом сервере нет проектов."
+
+#: templates/_popups.html:241 templates/_strings.html:23
+msgid "Import JSON/Project"
+msgstr "Импорт JSON/проекта"
+
+#: templates/_popups.html:242
+#, fuzzy
+msgid "Load a previously exported JSON or project file (.tar or .tar.gz)"
+msgstr "Загрузите ранее экспортированный файл JSON или файл проекта (.tar)"
+
+#: templates/_popups.html:245
+msgid "JSON/Project File"
+msgstr "Файл JSON/проекта"
+
+#: templates/_popups.html:248
+msgid "Import"
+msgstr "Импорт"
+
+#: templates/_popups.html:255
+msgid "Keyboard Shortcuts"
+msgstr "Комбинации клавиш"
+
+#: templates/_popups.html:256
+msgid ""
+"Click to select a data point. The following keys can then be used to "
+"adjust the position"
+msgstr ""
+"Щёлкните, чтобы выбрать точку данных. Затем для изменения её положения "
+"можно использовать следующие клавиши"
+
+#: templates/_popups.html:260
+msgid "Cursor (Arrows)"
+msgstr "Курсор (стрелки)"
+
+#: templates/_popups.html:261
+msgid "Move up/down/right/left"
+msgstr "Перемещение вверх/вниз/вправо/влево"
+
+#: templates/_popups.html:264
+msgid "Shift + Cursor"
+msgstr "Shift + курсор"
+
+#: templates/_popups.html:265
+msgid "Faster rate of movement"
+msgstr "Более быстрое перемещение"
+
+#: templates/_popups.html:269
+msgid "Select next point"
+msgstr "Выбрать следующую точку"
+
+#: templates/_popups.html:273
+msgid "Select previous point"
+msgstr "Выбрать предыдущую точку"
+
+#: templates/_popups.html:276
+msgid "Del/Backspace"
+msgstr "Del/Backspace"
+
+#: templates/_popups.html:277
+msgid "Delete point"
+msgstr "Удалить точку"
+
+#: templates/_popups.html:281
+msgid "Edit label (Bar Chart)"
+msgstr "Редактировать метку (столбчатая диаграмма)"
+
+#: templates/_popups.html:286
+msgid "Override value (When adjusting "
+msgstr "Переопределить значение (при изменении "
+
+#: templates/_popups.html:288
+msgid "non-Bar Chart points"
+msgstr "точек, отличных от столбчатой диаграммы"
+
+#: templates/_popups.html:299
+msgid "Edit Label"
+msgstr "Редактировать метку"
+
+#: templates/_popups.html:301
+msgid "Label"
+msgstr "Метка"
+
+#: templates/_popups.html:301
+msgid "Data Point"
+msgstr "Точка данных"
+
+#: templates/_popups.html:311
+msgid "Override Point Values"
+msgstr "Переопределить значения точки"
+
+#: templates/_popups.html:319 templates/_sidebars.html:179
+msgid "Clear"
+msgstr "Очистить"
+
+#: templates/_popups.html:325
+msgid "Perspective Transformation"
+msgstr "Перспективное преобразование"
+
+#: templates/_popups.html:328
+msgid "Click on four corners of the region to be transformed as shown."
+msgstr "Щёлкните по четырём углам преобразуемой области, как показано."
+
+#: templates/_popups.html:338
+msgid "Edit Existing Calibration?"
+msgstr "Изменить существующую калибровку?"
+
+#: templates/_popups.html:340
+msgid "Do you wish to tweak existing axes calibration or select a new axes type?"
+msgstr "Хотите изменить существующую калибровку осей или выбрать новый тип осей?"
+
+#: templates/_popups.html:343
+msgid "Edit Calibration"
+msgstr "Изменить калибровку"
+
+#: templates/_popups.html:345
+msgid "Change Axes Type"
+msgstr "Изменить тип осей"
+
+#: templates/_popups.html:353
+msgid "Export All Datasets"
+msgstr "Экспортировать все наборы данных"
+
+#: templates/_popups.html:354
+msgid "Export data from all datasets"
+msgstr "Экспортировать данные из всех наборов данных"
+
+#: templates/_popups.html:373
+msgid "Separators apply to CSV files. Settings are shared with View Data."
+msgstr ""
+"Разделители применяются к файлам CSV. Настройки общие с окном "
+"«Просмотреть данные»."
+
+#: templates/_popups.html:383
+msgid "Export to Plotly"
+msgstr ""
+
+#: templates/_popups.html:390 templates/_toolbars.html:31
+#: templates/_tree.html:54
+msgid "Add Dataset"
+msgstr "Добавить набор данных"
+
+#: templates/_popups.html:391 templates/_popups.html:403
+#: templates/_popups.html:414 templates/_sidebars.html:302
+#: templates/_sidebars.html:339 templates/_sidebars.html:370
+#: templates/_sidebars.html:435 templates/_sidebars.html:467
+#: templates/_sidebars.html:528
+msgid "Name"
+msgstr "Имя"
+
+#: templates/_popups.html:391
+msgid "New Dataset"
+msgstr "Новый набор данных"
+
+#: templates/_popups.html:391
+msgid "Add Single Dataset"
+msgstr "Добавить один набор данных"
+
+#: templates/_popups.html:393
+msgid "Count"
+msgstr "Количество"
+
+#: templates/_popups.html:393
+msgid "Add Multiple Datasets"
+msgstr "Добавить несколько наборов данных"
+
+#: templates/_popups.html:400 templates/_tree.html:77
+msgid "Rename Dataset"
+msgstr "Переименовать набор данных"
+
+#: templates/_popups.html:405 templates/_popups.html:416
+#: templates/_tree.html:46
+msgid "Rename"
+msgstr "Переименовать"
+
+#: templates/_popups.html:411
+msgid "Rename Axes"
+msgstr "Переименовать оси"
+
+#: templates/_popups.html:414 templates/_strings.html:75
+#: templates/_tree.html:34 templates/_tree.html:44 templates/_tree.html:74
+#: templates/_tree.html:90 templates/_tree.html:107
+msgid "Axes"
+msgstr "Оси"
+
+#: templates/_popups.html:422 templates/_tree.html:29
+msgid "Image Info"
+msgstr "Информация об изображении"
+
+#: templates/_popups.html:425
+msgid "Dimensions:"
+msgstr "Размеры:"
+
+#: templates/_popups.html:425
+msgid "pixels"
+msgstr "пикселей"
+
+#: templates/_popups.html:426
+msgid "Pages:"
+msgstr "Страниц:"
+
+#: templates/_popups.html:426
+msgid "pages"
+msgstr "страниц"
+
+#: templates/_popups.html:435
+msgid ""
+"Relabel the current page number with an alphanumeric string. Optionally, "
+"relabel all page numbers in the image based on the current page (only "
+"supports integer values)."
+msgstr ""
+"Переименуйте номер текущей страницы буквенно-цифровой строкой. При "
+"желании можно перенумеровать все страницы изображения на основе текущей "
+"страницы (поддерживаются только целые числа)."
+
+#: templates/_popups.html:437
+msgid "New page label:"
+msgstr "Новая метка страницы:"
+
+#: templates/_popups.html:441
+msgid "Relabel all pages"
+msgstr "Перенумеровать все страницы"
+
+#: templates/_popups.html:445
+msgid "Relabel"
+msgstr "Переименовать"
+
+#: templates/_popups.html:446 templates/_sidebars.html:214
+msgid "Reset"
+msgstr "Сбросить"
+
+#: templates/_popups.html:447
+msgid "Reset All"
+msgstr "Сбросить всё"
+
+#: templates/_popups.html:455 templates/_sidebars.html:85
+msgid "Point Groups"
+msgstr "Группы точек"
+
+#: templates/_popups.html:460
+msgid ""
+"Point groups are groups of related data points such as standard error or "
+"confidence intervals."
+msgstr ""
+"Группы точек — это группы связанных точек данных, например, стандартная "
+"ошибка или доверительные интервалы."
+
+#: templates/_popups.html:464
+msgid ""
+"To define a point group, enter a name in the text input below. Create "
+"additional point groups as necessary."
+msgstr ""
+"Чтобы задать группу точек, введите имя в текстовом поле ниже. При "
+"необходимости создайте дополнительные группы точек."
+
+#: templates/_popups.html:468
+msgid ""
+"E.g. Assume we have 3 point groups defined: Median, Standard error +1, "
+"and Standard error -1. Points would be entered in the order shown in the "
+"image to the right. For each set of points, the median value would first "
+"be recorded, then the standard error +1, and finally the standard error "
+"-1. The process would repeat for the next set of points."
+msgstr ""
+"Например, предположим, что заданы 3 группы точек: Медиана, Стандартная "
+"ошибка +1 и Стандартная ошибка -1. Точки будут вводиться в порядке, "
+"показанном на изображении справа. Для каждого набора точек сначала "
+"записывается значение медианы, затем стандартная ошибка +1 и, наконец, "
+"стандартная ошибка -1. Процесс повторяется для следующего набора точек."
+
+#: templates/_popups.html:483 templates/_strings.html:116
+msgid "Group"
+msgstr "Группа"
+
+#: templates/_popups.html:486 templates/_strings.html:118
+msgid "Primary Group"
+msgstr "Основная группа"
+
+#: templates/_popups.html:494
+msgid "Add New Group"
+msgstr "Добавить новую группу"
+
+#: templates/_popups.html:497 templates/_popups.html:595
+msgid "Save"
+msgstr "Сохранить"
+
+#: templates/_popups.html:503
+msgid "Select Axes Type"
+msgstr "Выберите тип осей"
+
+#: templates/_popups.html:507
+msgid "2D XY Axes"
+msgstr "Оси 2D XY"
+
+#: templates/_popups.html:508
+msgid "Bar Chart"
+msgstr "Столбчатая диаграмма"
+
+#: templates/_popups.html:509
+msgid "Polar Diagram"
+msgstr "Полярная диаграмма"
+
+#: templates/_popups.html:510
+msgid "Ternary Diagram"
+msgstr "Тройная диаграмма"
+
+#: templates/_popups.html:511
+msgid "Map (Scale Bar)"
+msgstr "Карта (масштабная линейка)"
+
+#: templates/_popups.html:512 templates/_strings.html:80
+#: templates/_strings.html:103 templates/_tree.html:27
+msgid "Image"
+msgstr "Изображение"
+
+#: templates/_popups.html:513
+msgid "Circular Chart Recorder"
+msgstr "Круговой самописец"
+
+#: templates/_popups.html:521
+msgid ""
+"Click four known points on the axes in the <font color=\"red\">order "
+"shown in red</font>. Two on the X axis (X1, X2) and two on the Y axis "
+"(Y1, Y2)"
+msgstr ""
+"Щёлкните по четырём известным точкам на осях в <font "
+"color=\"red\">порядке, показанном красным</font>. Две на оси X (X1, X2) и"
+" две на оси Y (Y1, Y2)"
+
+#: templates/_popups.html:526
+msgid "Click on two known points (P1, P2) on the continuous axes along the bars"
+msgstr ""
+"Щёлкните по двум известным точкам (P1, P2) на непрерывной оси вдоль "
+"столбцов"
+
+#: templates/_popups.html:531
+msgid "Click on the center, followed by two known points."
+msgstr "Щёлкните по центру, затем по двум известным точкам."
+
+#: templates/_popups.html:536
+msgid "Click on the two ends of the scale bar on the map."
+msgstr "Щёлкните по двум концам масштабной линейки на карте."
+
+#: templates/_popups.html:541
+msgid "Click on the three corners in the order shown above."
+msgstr "Щёлкните по трём углам в порядке, показанном выше."
+
+#: templates/_popups.html:548
+msgid "Click 'Calibrate' to set up a 1:1 mapping from image pixels to data"
+msgstr ""
+"Нажмите «Калибровать», чтобы задать соответствие 1:1 между пикселями "
+"изображения и данными"
+
+#: templates/_popups.html:553
+msgid "Click on five points on the chart axes as shown:"
+msgstr "Щёлкните по пяти точкам на осях диаграммы, как показано:"
+
+#: templates/_popups.html:556
+msgid ""
+"First three points at different radial positions but the same known time "
+"(T0)."
+msgstr ""
+"Первые три точки в разных радиальных положениях, но в одно и то же "
+"известное время (T0)."
+
+#: templates/_popups.html:557
+msgid ""
+"Next two points on any times (T1, T2) but at the same radial position as "
+"R2."
+msgstr ""
+"Следующие две точки в любое время (T1, T2), но в том же радиальном "
+"положении, что и R2."
+
+#: templates/_popups.html:566 templates/_sidebars.html:304
+#: templates/_sidebars.html:341 templates/_sidebars.html:372
+#: templates/_sidebars.html:437 templates/_sidebars.html:469
+#: templates/_sidebars.html:530
+msgid "Calibrate"
+msgstr "Калибровать"
+
+#: templates/_popups.html:575
+msgid "Custom X Values"
+msgstr "Пользовательские значения X"
+
+#: templates/_popups.html:576
+msgid "Specify X values for data extraction, for example"
+msgstr "Укажите значения X для извлечения данных, например"
+
+#: templates/_popups.html:588
+msgid "English"
+msgstr "Английский"
+
+#: templates/_popups.html:589
+msgid "Simplified Chinese"
+msgstr "Упрощённый китайский"
+
+#: templates/_popups.html:593
+msgid "Note: You may need to hard-reload this page after saving changes"
+msgstr ""
+"Примечание: после сохранения изменений может потребоваться полная "
+"перезагрузка этой страницы"
+
+#: templates/_popups.html:593
+msgid "see how"
+msgstr "узнать как"
+
+#: templates/_sidebars.html:22
+msgid "Axes Calibration"
+msgstr "Калибровка осей"
+
+#: templates/_sidebars.html:23
+msgid ""
+"Click points to select and use cursor keys to adjust positions. Use "
+"Shift+Arrow for faster movement. Click complete when finished."
+msgstr ""
+"Щёлкайте по точкам для выбора и используйте клавиши-стрелки для изменения"
+" положения. Используйте Shift+стрелка для более быстрого перемещения. По "
+"завершении нажмите «Готово»."
+
+#: templates/_sidebars.html:24
+msgid "Complete!"
+msgstr "Готово!"
+
+#: templates/_sidebars.html:29
+msgid "Manual Extraction"
+msgstr "Ручное извлечение"
+
+#: templates/_sidebars.html:31
+msgid "Add Point"
+msgstr "Добавить точку"
+
+#: templates/_sidebars.html:32
+msgid "Adjust Point"
+msgstr "Изменить точку"
+
+#: templates/_sidebars.html:35
+msgid "Delete Point"
+msgstr "Удалить точку"
+
+#: templates/_sidebars.html:36
+msgid "Edit Labels"
+msgstr "Редактировать метки"
+
+#: templates/_sidebars.html:39
+msgid "Automatic Extraction"
+msgstr "Автоматическое извлечение"
+
+#: templates/_sidebars.html:40 templates/_sidebars.html:177
+msgid "Mask"
+msgstr "Маска"
+
+#: templates/_sidebars.html:40 templates/_sidebars.html:72
+#: templates/_sidebars.html:178
+msgid "Box"
+msgstr "Область"
+
+#: templates/_sidebars.html:40
+msgid "Pen"
+msgstr "Кисть"
+
+#: templates/_sidebars.html:40
+msgid "Erase"
+msgstr "Стереть"
+
+#: templates/_sidebars.html:40 templates/_sidebars.html:180
+msgid "View"
+msgstr "Просмотр"
+
+#: templates/_sidebars.html:42 templates/_sidebars.html:46
+msgid "Width"
+msgstr "Ширина"
+
+#: templates/_sidebars.html:43 templates/_strings.html:106
+msgid "Erase All"
+msgstr "Стереть всё"
+
+#: templates/_sidebars.html:49 templates/_sidebars.html:184
+msgid "Color"
+msgstr "Цвет"
+
+#: templates/_sidebars.html:50
+msgid "Pick a color from the image"
+msgstr "Выбрать цвет из изображения"
+
+#: templates/_sidebars.html:55
+msgid "Foreground"
+msgstr "Передний план"
+
+#: templates/_sidebars.html:56
+msgid "Background"
+msgstr "Фон"
+
+#: templates/_sidebars.html:60 templates/_strings.html:76
+#: templates/_tree.html:65 templates/_tree.html:88
+msgid "Distance"
+msgstr "Расстояние"
+
+#: templates/_sidebars.html:61
+msgid "Filter Colors"
+msgstr "Фильтр цветов"
+
+#: templates/_sidebars.html:64
+msgid "Algorithm"
+msgstr "Алгоритм"
+
+#: templates/_sidebars.html:70
+msgid "Template"
+msgstr "Шаблон"
+
+#: templates/_sidebars.html:71
+msgid "Point"
+msgstr "Точка"
+
+#: templates/_sidebars.html:77
+msgid "Set Custom X Values"
+msgstr "Задать пользовательские значения X"
+
+#: templates/_sidebars.html:86
+msgid "Current Tuple:"
+msgstr "Текущий кортеж:"
+
+#: templates/_sidebars.html:87
+msgid "Current Group:"
+msgstr "Текущая группа:"
+
+#: templates/_sidebars.html:89
+msgid "Prev Group"
+msgstr "Предыдущая группа"
+
+#: templates/_sidebars.html:90
+msgid "Next Group"
+msgstr "Следующая группа"
+
+#: templates/_sidebars.html:95
+msgid "Overrides"
+msgstr "Переопределения"
+
+#: templates/_sidebars.html:97
+msgid "Override Values"
+msgstr "Переопределить значения"
+
+#: templates/_sidebars.html:105
+msgid "RGB"
+msgstr "RGB"
+
+#: templates/_sidebars.html:114
+msgid "Dominant Colors"
+msgstr "Преобладающие цвета"
+
+#: templates/_sidebars.html:120
+msgid "Edit Image"
+msgstr "Редактировать изображение"
+
+#: templates/_sidebars.html:121
+msgid "H. Flip"
+msgstr "Отразить по гор."
+
+#: templates/_sidebars.html:121
+msgid "V. Flip"
+msgstr "Отразить по верт."
+
+#: templates/_sidebars.html:122 templates/_sidebars.html:239
+msgid "Crop"
+msgstr "Обрезать"
+
+#: templates/_sidebars.html:123
+msgid "Restore"
+msgstr "Восстановить"
+
+#: templates/_sidebars.html:124
+msgid "Save .PNG"
+msgstr "Сохранить в .PNG"
+
+#: templates/_sidebars.html:129
+msgid "Measure Distances"
+msgstr "Измерить расстояния"
+
+#: templates/_sidebars.html:131
+msgid "Add Pair"
+msgstr "Добавить пару"
+
+#: templates/_sidebars.html:132
+msgid "Delete Pair"
+msgstr "Удалить пару"
+
+#: templates/_sidebars.html:138
+msgid "Measure Angles"
+msgstr "Измерить углы"
+
+#: templates/_sidebars.html:140
+msgid "Add Angle"
+msgstr "Добавить угол"
+
+#: templates/_sidebars.html:141
+msgid "Delete Angle"
+msgstr "Удалить угол"
+
+#: templates/_sidebars.html:147
+msgid "Measure Area/Perimeter"
+msgstr "Измерить площадь/периметр"
+
+#: templates/_sidebars.html:148
+msgid "Add Polygon"
+msgstr "Добавить многоугольник"
+
+#: templates/_sidebars.html:149
+msgid "Delete Polygon"
+msgstr "Удалить многоугольник"
+
+#: templates/_sidebars.html:151
+msgid "Press Enter or Esc key to complete the polygon"
+msgstr "Нажмите Enter или Esc, чтобы завершить многоугольник"
+
+#: templates/_sidebars.html:157
+msgid "Measure Path"
+msgstr "Измерить путь"
+
+#: templates/_sidebars.html:159 templates/_sidebars.html:168
+msgid "Add Path"
+msgstr "Добавить путь"
+
+#: templates/_sidebars.html:160 templates/_sidebars.html:169
+msgid "Delete Path"
+msgstr "Удалить путь"
+
+#: templates/_sidebars.html:166
+msgid "Measure Closed Path"
+msgstr "Измерить замкнутый путь"
+
+#: templates/_sidebars.html:175
+msgid "Detect Grid"
+msgstr "Обнаружить сетку"
+
+#: templates/_sidebars.html:185
+msgid "Pick"
+msgstr "Выбрать"
+
+#: templates/_sidebars.html:187
+msgid "Test"
+msgstr "Проверить"
+
+#: templates/_sidebars.html:190
+msgid "Background Mode"
+msgstr "Режим фона"
+
+#: templates/_sidebars.html:194
+msgid "Horizontal"
+msgstr "Горизонтально"
+
+#: templates/_sidebars.html:198
+msgid "X%"
+msgstr "X%"
+
+#: templates/_sidebars.html:202
+msgid "Vertical"
+msgstr "Вертикально"
+
+#: templates/_sidebars.html:206
+msgid "Y%"
+msgstr "Y%"
+
+#: templates/_sidebars.html:212
+msgid "Detect"
+msgstr "Обнаружить"
+
+#: templates/_sidebars.html:223
+msgid "Load Image"
+msgstr "Загрузить изображение"
+
+#: templates/_sidebars.html:230
+msgid "Image Editing"
+msgstr "Редактирование изображения"
+
+#: templates/_sidebars.html:234
+msgid "Undo"
+msgstr "Отменить"
+
+#: templates/_sidebars.html:235
+msgid "Redo"
+msgstr "Повторить"
+
+#: templates/_sidebars.html:240
+msgid "Fix Perspective"
+msgstr "Исправить перспективу"
+
+#: templates/_sidebars.html:244
+msgid "Rotate"
+msgstr "Повернуть"
+
+#: templates/_sidebars.html:245
+msgid "?"
+msgstr "?"
+
+#: templates/_sidebars.html:248
+msgid ""
+"Click and drag to mark the crop region. Press Enter to complete cropping,"
+" Esc to cancel"
+msgstr ""
+"Щёлкните и перетащите, чтобы отметить область обрезки. Нажмите Enter, "
+"чтобы завершить обрезку, или Esc для отмены"
+
+#: templates/_sidebars.html:253
+msgid "XY Axes Calibration"
+msgstr "Калибровка осей XY"
+
+#: templates/_sidebars.html:254
+msgid "Specify four points: X1, X2 on X-axis and Y1, Y2 on Y-axis"
+msgstr "Укажите четыре точки: X1, X2 на оси X и Y1, Y2 на оси Y"
+
+#: templates/_sidebars.html:257
+msgid "X-Axis"
+msgstr "Ось X"
+
+#: templates/_sidebars.html:260 templates/_sidebars.html:282
+#: templates/_sidebars.html:319 templates/_sidebars.html:388
+msgid "Linear"
+msgstr "Линейная"
+
+#: templates/_sidebars.html:261 templates/_sidebars.html:283
+#: templates/_sidebars.html:320
+msgid "Log (any base)"
+msgstr "Логарифмическая (любое основание)"
+
+#: templates/_sidebars.html:262 templates/_sidebars.html:284
+#: templates/_sidebars.html:321
+msgid "Date/Time"
+msgstr "Дата/время"
+
+#: templates/_sidebars.html:279
+msgid "Y-Axis"
+msgstr "Ось Y"
+
+#: templates/_sidebars.html:298
+msgid "Skip rotation correction"
+msgstr "Пропустить коррекцию поворота"
+
+#: templates/_sidebars.html:308 templates/_sidebars.html:345
+#: templates/_sidebars.html:534
+msgid ""
+"Refer to the expected <a href=\"/docs/digitize/#input-format-for-"
+"calibration-values\" target=\"_blank\">input format for calibration "
+"values</a>, especially for dates and exponentials."
+msgstr ""
+"См. ожидаемый <a href=\"/docs/digitize/#input-format-for-calibration-"
+"values\" target=\"_blank\">формат ввода значений калибровки</a>, особенно"
+" для дат и экспоненциальных значений."
+
+#: templates/_sidebars.html:312
+msgid "Bar Chart Calibration"
+msgstr "Калибровка столбчатой диаграммы"
+
+#: templates/_sidebars.html:313
+msgid "Specify two points on the axes along the bars (P1, P2)"
+msgstr "Укажите две точки на осях вдоль столбцов (P1, P2)"
+
+#: templates/_sidebars.html:316 templates/_sidebars.html:362
+#: templates/_sidebars.html:385 templates/_sidebars.html:446
+msgid "Scale"
+msgstr "Шкала"
+
+#: templates/_sidebars.html:335
+msgid "Rotated axes (not exactly vertical or horizontal)"
+msgstr "Повёрнутые оси (не строго вертикальные или горизонтальные)"
+
+#: templates/_sidebars.html:349
+msgid "Map Calibration"
+msgstr "Калибровка карты"
+
+#: templates/_sidebars.html:350
+msgid "Specify two points on the scale bar/reference dimension (P1, P2)"
+msgstr "Укажите две точки на масштабной линейке/опорном размере (P1, P2)"
+
+#: templates/_sidebars.html:353
+msgid "Origin"
+msgstr "Начало координат"
+
+#: templates/_sidebars.html:356
+msgid "Bottom Left"
+msgstr "Снизу слева"
+
+#: templates/_sidebars.html:357
+msgid "Top Left"
+msgstr "Сверху слева"
+
+#: templates/_sidebars.html:366 templates/_sidebars.html:367
+msgid "Units"
+msgstr "Единицы"
+
+#: templates/_sidebars.html:377
+msgid "Polar Diagram Calibration"
+msgstr "Калибровка полярной диаграммы"
+
+#: templates/_sidebars.html:378
+msgid "Specify origin and two known points (P1, P2)"
+msgstr "Укажите начало координат и две известные точки (P1, P2)"
+
+#: templates/_sidebars.html:381
+msgid "Radial"
+msgstr "Радиальная"
+
+#: templates/_sidebars.html:389
+msgid "Log"
+msgstr "Логарифмическая"
+
+#: templates/_sidebars.html:405
+msgid "Angular"
+msgstr "Угловой"
+
+#: templates/_sidebars.html:409
+msgid "Unit"
+msgstr "Единица"
+
+#: templates/_sidebars.html:412
+msgid "Degrees"
+msgstr "Градусы"
+
+#: templates/_sidebars.html:413
+msgid "Radians"
+msgstr "Радианы"
+
+#: templates/_sidebars.html:418
+msgid "Orientation"
+msgstr "Ориентация"
+
+#: templates/_sidebars.html:421 templates/_sidebars.html:503
+msgid "Anti-Clockwise"
+msgstr "Против часовой стрелки"
+
+#: templates/_sidebars.html:422 templates/_sidebars.html:504
+msgid "Clockwise"
+msgstr "По часовой стрелке"
+
+#: templates/_sidebars.html:442
+msgid "Ternary Diagram Calibration"
+msgstr "Калибровка тройной диаграммы"
+
+#: templates/_sidebars.html:443
+msgid "Specify three points on corners of the ternary diagram (A, B, C)"
+msgstr "Укажите три точки в вершинах тройной диаграммы (A, B, C)"
+
+#: templates/_sidebars.html:449
+msgid "0 to 1"
+msgstr "От 0 до 1"
+
+#: templates/_sidebars.html:450
+msgid "0 to 100"
+msgstr "От 0 до 100"
+
+#: templates/_sidebars.html:455
+msgid "Normal"
+msgstr "Обычная"
+
+#: templates/_sidebars.html:461
+msgid "Reverse"
+msgstr "Обратная"
+
+#: templates/_sidebars.html:474
+msgid "Circular Chart Calibration"
+msgstr "Калибровка круговой диаграммы"
+
+#: templates/_sidebars.html:475
+msgid ""
+"Specify 5 points: 3 at different values, but same time. 2 at different "
+"times, but same value as R2"
+msgstr ""
+"Укажите 5 точек: 3 при разных значениях, но в одно и то же время. 2 в "
+"разное время, но с тем же значением, что и R2"
+
+#: templates/_sidebars.html:478
+msgid "Time"
+msgstr "Время"
+
+#: templates/_sidebars.html:482
+msgid "Chart Start Time (T_Start)"
+msgstr "Время начала диаграммы (T_Start)"
+
+#: templates/_sidebars.html:486
+msgid "Time (T_0)"
+msgstr "Время (T_0)"
+
+#: templates/_sidebars.html:490
+msgid "Rotation Time"
+msgstr "Время оборота"
+
+#: templates/_sidebars.html:493
+msgid "1 Week (7 days)"
+msgstr "1 неделя (7 дней)"
+
+#: templates/_sidebars.html:494
+msgid "1 Day (24 hours)"
+msgstr "1 день (24 часа)"
+
+#: templates/_sidebars.html:495
+msgid "1 Month"
+msgstr "1 месяц"
+
+#: templates/_sidebars.html:500
+msgid "Rotation Direction"
+msgstr "Направление вращения"
+
+#: templates/_sidebars.html:512
+msgid "Value Range"
+msgstr "Диапазон значений"
+
+#: templates/_strings.html:21
+msgid "Unstable version warning!"
+msgstr "Предупреждение о нестабильной версии!"
+
+#: templates/_strings.html:22
+msgid ""
+"You are using a beta version of WebPlotDigitizer. There may be some "
+"issues with the software that are expected."
+msgstr ""
+"Вы используете бета-версию WebPlotDigitizer. В программе возможны "
+"определённые известные проблемы."
+
+#: templates/_strings.html:24
+msgid "JSON/Project data has been loaded!"
+msgstr "Данные JSON/проекта загружены!"
+
+#: templates/_strings.html:25
+msgid "Invalid Inputs"
+msgstr "Недопустимые значения"
+
+#: templates/_strings.html:26
+msgid "Please enter valid values for calibration."
+msgstr "Введите корректные значения для калибровки."
+
+#: templates/_strings.html:27
+msgid "Invalid Log Scale Value"
+msgstr "Недопустимое значение логарифмической шкалы"
+
+#: templates/_strings.html:28
+msgid ""
+"Values on a log scale axis can not be zero as log(0) is undefined. Please"
+" enter a non-zero value."
+msgstr ""
+"Значения на оси с логарифмической шкалой не могут быть равны нулю, так "
+"как log(0) не определён. Введите ненулевое значение."
+
+#: templates/_strings.html:29
+msgid "Acquire Data"
+msgstr "Получить данные"
+
+#: templates/_strings.html:30
+msgid "Please calibrate the axes before acquiring data."
+msgstr "Прежде чем получать данные, откалибруйте оси."
+
+#: templates/_strings.html:31
+msgid "Clear data points?"
+msgstr "Очистить точки данных?"
+
+#: templates/_strings.html:32
+msgid "Clear all datasets?"
+msgstr "Очистить все наборы данных?"
+
+#: templates/_strings.html:33
+msgid ""
+"This will delete all data points and point group definitions from every "
+"dataset on this image. The datasets themselves are kept."
+msgstr ""
+"Будут удалены все точки данных и определения групп точек из всех наборов "
+"данных на этом изображении. Сами наборы данных сохранятся."
+
+#: templates/_strings.html:34
+msgid ""
+"This will delete all data points and point group definitions from this "
+"dataset"
+msgstr ""
+"Это удалит все точки данных и определения групп точек из этого набора "
+"данных"
+
+#: templates/_strings.html:36
+msgid ""
+"Your browser does not support webcam capture using HTML5 APIs. A recent "
+"version of Google Chrome is recommended."
+msgstr ""
+"Ваш браузер не поддерживает захват с веб-камеры через API HTML5. "
+"Рекомендуется использовать последнюю версию Google Chrome."
+
+#: templates/_strings.html:37
+msgid "Transformation Equations"
+msgstr "Уравнения преобразования"
+
+#: templates/_strings.html:38
+msgid ""
+"Transformation equations are available only after axes have been "
+"calibrated."
+msgstr "Уравнения преобразования доступны только после калибровки осей."
+
+#: templates/_strings.html:39
+msgid "Unsupported Feature!"
+msgstr "Неподдерживаемая функция!"
+
+#: templates/_strings.html:40
+msgid ""
+"This feature has not been implemented in the current version. This may be"
+" available in a future release."
+msgstr ""
+"Эта функция не реализована в текущей версии. Она может появиться в одном "
+"из будущих выпусков."
+
+#: templates/_strings.html:41
+msgid "Processing"
+msgstr "Обработка"
+
+#: templates/_strings.html:42
+msgid "ERROR: Invalid File!"
+msgstr "ОШИБКА: недопустимый файл!"
+
+#: templates/_strings.html:43
+msgid ""
+"Please load a valid image file. Common image formats such as JPG, PNG, "
+"BMP, GIF etc. should work. Word documents are not accepted."
+msgstr ""
+"Загрузите допустимый файл изображения. Должны подойти распространённые "
+"форматы, такие как JPG, PNG, BMP, GIF и др. Документы Word не "
+"поддерживаются."
+
+#: templates/_strings.html:44
+msgid ""
+"This file could not be opened. Your browser may not support this image "
+"format (for example, TIFF images only open in Safari). Please convert it "
+"to PNG or JPG and try again."
+msgstr ""
+"Не удалось открыть этот файл. Возможно, ваш браузер не поддерживает этот "
+"формат изображений (например, изображения TIFF открываются только в "
+"Safari). Преобразуйте файл в PNG или JPG и повторите попытку."
+
+#: templates/_strings.html:45
+msgid "Raw"
+msgstr "Исходный"
+
+#: templates/_strings.html:46
+msgid "Nearest Neighbor"
+msgstr "Ближайший сосед"
+
+#: templates/_strings.html:47
+msgid "Manage Datasets"
+msgstr "Управление наборами данных"
+
+#: templates/_strings.html:48
+msgid "Please calibrate the axes before managing datasets."
+msgstr "Прежде чем управлять наборами данных, откалибруйте оси."
+
+#: templates/_strings.html:49 templates/_tree.html:79
+msgid "Delete Dataset"
+msgstr "Удалить набор данных"
+
+#: templates/_strings.html:50
+msgid "Are you sure you want to delete this dataset?"
+msgstr "Вы уверены, что хотите удалить этот набор данных?"
+
+#: templates/_strings.html:51
+msgid "Delete Associated Datasets"
+msgstr "Удалить связанные наборы данных"
+
+#: templates/_strings.html:52
+msgid "Delete all datasets associated with this axes?"
+msgstr "Удалить все наборы данных, связанные с этими осями?"
+
+#: templates/_strings.html:53
+msgid "Delete Axes"
+msgstr "Удалить оси"
+
+#: templates/_strings.html:54
+msgid "Are you sure you want to delete this axes?"
+msgstr "Вы уверены, что хотите удалить эти оси?"
+
+#: templates/_strings.html:55
+msgid "Averaging Window"
+msgstr "Окно усреднения"
+
+#: templates/_strings.html:56
+msgid "X Step w/ Interpolation"
+msgstr "Шаг по X с интерполяцией"
+
+#: templates/_strings.html:57
+msgid "Custom Independents"
+msgstr "Пользовательские независимые переменные"
+
+#: templates/_strings.html:58
+msgid "X Step"
+msgstr "Шаг по X"
+
+#: templates/_strings.html:59
+msgid "Blob Detector"
+msgstr "Детектор пятен"
+
+#: templates/_strings.html:60
+msgid "Bar Extraction"
+msgstr "Извлечение столбцов"
+
+#: templates/_strings.html:61
+msgid "Histogram"
+msgstr "Гистограмма"
+
+#: templates/_strings.html:62
+msgid "Specify Plot (Foreground) Color"
+msgstr "Укажите цвет графика (переднего плана)"
+
+#: templates/_strings.html:63
+msgid "Specify Background Color"
+msgstr "Укажите цвет фона"
+
+#: templates/_strings.html:64
+msgid "Please add some data before exporting."
+msgstr "Прежде чем экспортировать, добавьте данные."
+
+#: templates/_strings.html:65
+msgid "Error: No datasets to export!"
+msgstr "Ошибка: нет наборов данных для экспорта!"
+
+#: templates/_strings.html:66
+msgid "Add Dataset Error!"
+msgstr "Ошибка добавления набора данных!"
+
+#: templates/_strings.html:67
+msgid "Rename Dataset Error!"
+msgstr "Ошибка переименования набора данных!"
+
+#: templates/_strings.html:68
+msgid "Dataset with this name already exists. Please pick a different name."
+msgstr "Набор данных с таким именем уже существует. Выберите другое имя."
+
+#: templates/_strings.html:69
+msgid "Rename Axes Error!"
+msgstr "Ошибка переименования осей!"
+
+#: templates/_strings.html:70
+msgid "Axes with this name already exists. Please pick a different name."
+msgstr "Оси с таким именем уже существуют. Выберите другое имя."
+
+#: templates/_strings.html:71
+msgid "Specify a valid number of datasets to add!"
+msgstr "Укажите допустимое количество наборов данных для добавления!"
+
+#: templates/_strings.html:73 templates/_tree.html:52
+msgid "Datasets"
+msgstr "Наборы данных"
+
+#: templates/_strings.html:74 templates/_tree.html:63
+msgid "Measurements"
+msgstr "Измерения"
+
+#: templates/_strings.html:77 templates/_tree.html:66 templates/_tree.html:97
+msgid "Angle"
+msgstr "Угол"
+
+#: templates/_strings.html:78 templates/_tree.html:67 templates/_tree.html:105
+msgid "Area/Perimeter"
+msgstr "Площадь/периметр"
+
+#: templates/_strings.html:79
+msgid "XY"
+msgstr "XY"
+
+#: templates/_strings.html:81
+msgid "Bar"
+msgstr "Столбец"
+
+#: templates/_strings.html:82
+msgid "Polar"
+msgstr "Полярная"
+
+#: templates/_strings.html:83
+msgid "Ternary"
+msgstr "Тройная"
+
+#: templates/_strings.html:84
+msgid "Map"
+msgstr "Карта"
+
+#: templates/_strings.html:85
+msgid "Circular Chart"
+msgstr "Круговая диаграмма"
+
+#: templates/_strings.html:86
+msgid "Project"
+msgstr "Проект"
+
+#: templates/_strings.html:87
+msgid "Distance Measurements"
+msgstr "Измерения расстояний"
+
+#: templates/_strings.html:88
+msgid "Angle Measurements"
+msgstr "Измерения углов"
+
+#: templates/_strings.html:89
+msgid "Area Measurements"
+msgstr "Измерения площади"
+
+#: templates/_strings.html:90
+msgid "Uncalibrated Dataset!"
+msgstr "Некалиброванный набор данных!"
+
+#: templates/_strings.html:91
+msgid "Assign an axes calibration to this dataset!"
+msgstr "Назначьте этому набору данных калибровку осей!"
+
+#: templates/_strings.html:92
+msgid "Invalid Project!"
+msgstr "Недопустимый проект!"
+
+#: templates/_strings.html:93
+msgid "Not a valid project file format!"
+msgstr "Недопустимый формат файла проекта!"
+
+#: templates/_strings.html:94
+msgid "Could not load this project from the server:"
+msgstr "Не удалось загрузить этот проект с сервера:"
+
+#: templates/_strings.html:95
+msgid "not found"
+msgstr "не найден"
+
+#: templates/_strings.html:96
+msgid "Project Saved"
+msgstr "Проект сохранён"
+
+#: templates/_strings.html:97
+msgid "The project was saved on the server:"
+msgstr "Проект сохранён на сервере:"
+
+#: templates/_strings.html:98
+msgid "Project Not Saved"
+msgstr "Проект не сохранён"
+
+#: templates/_strings.html:99
+msgid ""
+"The project could not be saved on the server. You can still download it "
+"with 'Download Project File'."
+msgstr ""
+"Не удалось сохранить проект на сервере. Его по-прежнему можно скачать с "
+"помощью «Скачать файл проекта»."
+
+#: templates/_strings.html:100
+msgid "Project Exists"
+msgstr "Проект уже существует"
+
+#: templates/_strings.html:101
+msgid "A project with this name is already on the server. Replace it?"
+msgstr "Проект с таким именем уже есть на сервере. Заменить его?"
+
+#: templates/_strings.html:102
+msgid "Replace"
+msgstr "Заменить"
+
+#: templates/_strings.html:104
+msgid "of"
+msgstr "из"
+
+#: templates/_strings.html:105
+msgid "Page"
+msgstr "Страница"
+
+#: templates/_strings.html:107
+msgid "Erase the whole mask? This can't be undone."
+msgstr "Стереть всю маску? Это действие нельзя отменить."
+
+#: templates/_strings.html:110
+msgid "Yes"
+msgstr "Да"
+
+#: templates/_strings.html:111
+msgid "No"
+msgstr "Нет"
+
+#: templates/_strings.html:112
+msgid "Delete Point Tuple"
+msgstr "Удалить кортеж точек"
+
+#: templates/_strings.html:113
+msgid "Delete all points in the tuple?"
+msgstr "Удалить все точки в этом кортеже?"
+
+#: templates/_strings.html:114 templates/_strings.html:117
+msgid "Delete Group"
+msgstr "Удалить группу"
+
+#: templates/_strings.html:115
+msgid "Delete all points in deleted groups?"
+msgstr "Удалить все точки в удалённых группах?"
+
+#: templates/_strings.html:119
+msgid "new tuple"
+msgstr "новый кортеж"
+
+#: templates/_strings.html:120
+msgid "Template Matching"
+msgstr "Сопоставление с шаблоном"
+
+#: templates/_toolbars.html:22
+msgid "Load Image/PDF"
+msgstr "Загрузить изображение/PDF"
+
+#: templates/_toolbars.html:25
+msgid "Save Project"
+msgstr "Сохранить проект"
+
+#: templates/_toolbars.html:28
+msgid "Add Axes Calibration"
+msgstr "Добавить калибровку осей"
+
+#: templates/_toolbars.html:39
+msgid "View Keyboard Shortcuts"
+msgstr "Показать комбинации клавиш"
+
+#: templates/_tree.html:36
+msgid "Add Calibration"
+msgstr "Добавить калибровку"
+
+#: templates/_tree.html:37
+msgid "Remove Grid"
+msgstr "Удалить сетку"
+
+#: templates/_tree.html:38
+msgid "Import Calibration"
+msgstr "Импортировать калибровку"
+
+#: templates/_tree.html:39
+msgid "Export Calibration"
+msgstr "Экспортировать калибровку"
+
+#: templates/_tree.html:47
+msgid "Delete"
+msgstr "Удалить"
+
+#: templates/_tree.html:55
+msgid "Export All Data"
+msgstr "Экспортировать все данные"
+
+#: templates/_tree.html:58
+msgid "Clear All Data"
+msgstr "Очистить все данные"
+
+#: templates/_tree.html:75
+msgid "Display Color"
+msgstr "Цвет отображения"
+
+#: templates/_tree.html:78
+#, fuzzy
+msgid "Duplicate Dataset"
+msgstr "Удалить набор данных"
+
+#: templates/_tree.html:80
+msgid "Edit Point Groups"
+msgstr "Редактировать группы точек"
+
+#: templates/_tree.html:81 templates/_tree.html:92 templates/_tree.html:100
+#: templates/_tree.html:109
+msgid "View Data"
+msgstr "Просмотреть данные"
+
+#: templates/_tree.html:82
+msgid "Clear Data"
+msgstr "Очистить данные"
+
+#: templates/_tree.html:83
+msgid "Data Points"
+msgstr "Точки данных"
+
+#: templates/_tree.html:91 templates/_tree.html:99 templates/_tree.html:108
+msgid "Clear All"
+msgstr "Очистить всё"
+
+#~ msgid "Download .CSV"
+#~ msgstr "Скачать .CSV"
+
+#~ msgid "Export to Plotly"
+#~ msgstr "Экспорт в Plotly"
+
+#~ msgid "Plotly*"
+#~ msgstr "График в Plotly*"
+
+#~ msgid "Plotly"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "The AI Assist (server side backend) "
+#~ "is proprietary software owned by "
+#~ "Automeris LLC."
+#~ msgstr ""
+#~ "ИИ-помощник (серверная часть) — проприетарное"
+#~ " программное обеспечение, принадлежащее Automeris"
+#~ " LLC."
+
+#~ msgid "AI Assist (Experimental)"
+#~ msgstr "ИИ-помощник (экспериментальный)"
+
+#~ msgid ""
+#~ "AI assist is an experimental feature "
+#~ "that uses state-of-the-art "
+#~ "multimodal AI models on your image "
+#~ "to auto detect axes information and "
+#~ "datasets. This feature is under active"
+#~ " development and more capabilities will "
+#~ "be added soon."
+#~ msgstr ""
+#~ "ИИ-помощник — это экспериментальная функция,"
+#~ " использующая современные мультимодальные модели"
+#~ " ИИ для автоматического определения "
+#~ "информации об осях и наборах данных "
+#~ "на вашем изображении. Эта функция "
+#~ "активно разрабатывается, и в ближайшее "
+#~ "время будут добавлены новые возможности."
+
+#~ msgid "Click run to attempt auto-generating Axes and Datasets for your image."
+#~ msgstr ""
+#~ "Нажмите «Выполнить», чтобы попытаться "
+#~ "автоматически создать оси и наборы "
+#~ "данных для вашего изображения."
+
+#~ msgid "Quota used:"
+#~ msgstr "Использовано квоты:"
+
+#~ msgid "AI Assist"
+#~ msgstr "ИИ-помощник"
+
+#~ msgid "AI Assist failed! Please try again later."
+#~ msgstr "Сбой ИИ-помощника! Попробуйте позже."
+
+#~ msgid "Autogenerate Calibration and Datasets (Experimental)"
+#~ msgstr "Автоматически создать калибровку и наборы данных (экспериментально)"
+
+#~ msgid "Licenses:"
+#~ msgstr "Лицензии:"
+

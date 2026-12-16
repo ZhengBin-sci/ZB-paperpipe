@@ -1,0 +1,1916 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-16 16:24+0800\n"
+"PO-Revision-Date: 2026-07-26 23:59-0700\n"
+"Last-Translator: \n"
+"Language: fr_FR\n"
+"Language-Team: fr_FR <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: templates/_base.html:27
+msgid "Web based tool to extract numerical data from plots and graph images."
+msgstr ""
+"Outil basé sur le Web pour extraire des données numériques à partir des "
+"graphes et des images graphiques."
+
+#: templates/_base.html:48
+msgid "Loading application, please wait..."
+msgstr "Chargement de l'application, veuillez patienter..."
+
+#: templates/_base.html:51
+msgid ""
+"Problems loading? Make sure you have a recent version of Google Chrome, "
+"Firefox, Safari or Microsoft Edge installed."
+msgstr ""
+"Problèmes de chargement? Assurez-vous d'avoir installé une version "
+"récente de Google Chrome, Firefox, Safari ou Microsoft Edge."
+
+#: templates/_base.html:78
+msgid "Rotate 90° counter-clockwise"
+msgstr "Pivoter de 90° dans le sens antihoraire"
+
+#: templates/_base.html:81
+msgid "Rotate 90° clockwise"
+msgstr "Pivoter de 90° dans le sens horaire"
+
+#: templates/_base.html:84
+msgid "Zoom In (Ctrl/Cmd+Scroll)"
+msgstr "Zoom avant (Ctrl/Cmd+Molette)"
+
+#: templates/_base.html:85
+msgid "Zoom Out (Ctrl/Cmd+Scroll)"
+msgstr "Zoom arrière (Ctrl/Cmd+Molette)"
+
+#: templates/_base.html:86
+msgid "View actual size"
+msgstr "Afficher la taille réelle"
+
+#: templates/_base.html:87
+msgid "Fit image to screen"
+msgstr "Ajuster l'image à l'écran"
+
+#: templates/_base.html:87
+msgid "Fit"
+msgstr "Adapter"
+
+#: templates/_base.html:88
+msgid "Toggle extended crosshair"
+msgstr "Activer/désactiver le réticule étendu"
+
+#: templates/_base.html:125
+msgid ""
+"Tip: nudge the selected point with the arrow keys (Shift: faster, zoom "
+"in: finer)"
+msgstr ""
+"Astuce : déplacez le point sélectionné avec les flèches du clavier (Maj :"
+" plus vite, zoom avant : plus fin)"
+
+#: templates/_base.html:129
+msgid "Change zoom settings"
+msgstr "Modifier les paramètres de zoom"
+
+#: templates/_menubar.html:21
+msgid "File"
+msgstr "Fichier"
+
+#: templates/_menubar.html:24
+msgid "Load Image(s)/PDF(s)"
+msgstr "Charger image(s)/PDF(s)"
+
+#: templates/_menubar.html:25
+msgid "Load Project From Disk"
+msgstr "Charger le projet depuis le disque"
+
+#: templates/_menubar.html:27 templates/_popups.html:229
+msgid "Load Project From Server"
+msgstr "Charger un projet depuis le serveur"
+
+#: templates/_menubar.html:29
+msgid "Save Project To Disk"
+msgstr "Enregistrer le projet sur le disque"
+
+#: templates/_menubar.html:31
+msgid "Quit"
+msgstr "Quitter"
+
+#: templates/_menubar.html:38
+msgid "Help"
+msgstr "Aide"
+
+#: templates/_menubar.html:41
+msgid "About WebPlotDigitizer"
+msgstr "À propos de WebPlotDigitizer"
+
+#: templates/_menubar.html:43 templates/_menubar.html:45
+#: templates/_sidebars.html:224
+msgid "User Manual"
+msgstr "Manuel d'utilisateur"
+
+#: templates/_menubar.html:46
+msgid "Report Issues"
+msgstr "Rapport des Problèmes"
+
+#: templates/_menubar.html:54 templates/_popups.html:586
+msgid "Language"
+msgstr "Langue"
+
+#: templates/_menubar.html:71
+msgid "Your Account"
+msgstr "Votre compte"
+
+#: templates/_menubar.html:75
+msgid "Account"
+msgstr "Compte"
+
+#: templates/_menubar.html:76 templates/_popups.html:584
+msgid "Preferences"
+msgstr "Préférences"
+
+#: templates/_menubar.html:77
+msgid "Sign out"
+msgstr "Se déconnecter"
+
+#: templates/_navbar.html:22
+msgid "Image:"
+msgstr "Image :"
+
+#: templates/_navbar.html:25
+msgid "Page:"
+msgstr "Page :"
+
+#: templates/_navbar.html:27
+msgid "Previous"
+msgstr "Précédent"
+
+#: templates/_navbar.html:28
+msgid "Next"
+msgstr "Suivant"
+
+#: templates/_navbar.html:29 templates/_popups.html:434
+msgid "Page Labels"
+msgstr "Étiquettes de page"
+
+#: templates/_popups.html:26
+msgid "Processing..."
+msgstr "Traitement en cours..."
+
+#: templates/_popups.html:31
+msgid "Load Image File(s)"
+msgstr "Charger le(s) fichier(s) image"
+
+#: templates/_popups.html:32
+msgid "Select image files or PDF documents"
+msgstr "Sélectionnez des fichiers image ou des documents PDF"
+
+#: templates/_popups.html:38
+msgid "You can also drag and drop or paste images"
+msgstr "Vous pouvez également glisser-déposer ou coller des images"
+
+#: templates/_popups.html:41
+msgid "Load"
+msgstr "Charger"
+
+#: templates/_popups.html:43 templates/_popups.html:82
+#: templates/_popups.html:93 templates/_popups.html:101
+#: templates/_popups.html:222 templates/_popups.html:235
+#: templates/_popups.html:249 templates/_popups.html:305
+#: templates/_popups.html:318 templates/_popups.html:332
+#: templates/_popups.html:347 templates/_popups.html:384
+#: templates/_popups.html:395 templates/_popups.html:405
+#: templates/_popups.html:416 templates/_popups.html:448
+#: templates/_popups.html:498 templates/_popups.html:569
+#: templates/_popups.html:595 templates/_strings.html:109
+msgid "Cancel"
+msgstr "Annuler"
+
+#: templates/_popups.html:49
+msgid "Magnified View Settings"
+msgstr "Paramètres d'affichage agrandi"
+
+#: templates/_popups.html:55
+msgid "Magnification"
+msgstr "Grossissement"
+
+#: templates/_popups.html:58
+msgid "Times"
+msgstr "Temps"
+
+#: templates/_popups.html:63
+msgid "Crosshair Color"
+msgstr "Couleur Crosshair"
+
+#: templates/_popups.html:68
+msgid "Black"
+msgstr "Noire"
+
+#: templates/_popups.html:69
+msgid "Red"
+msgstr "Rouge"
+
+#: templates/_popups.html:70
+msgid "Yellow"
+msgstr "Jaune"
+
+#: templates/_popups.html:76
+msgid "Show pixel tick marks"
+msgstr "Afficher les graduations des pixels"
+
+#: templates/_popups.html:82
+msgid "Apply"
+msgstr "Appliquer"
+
+#: templates/_popups.html:87
+msgid "Run Script"
+msgstr "Exécuter le script"
+
+#: templates/_popups.html:88
+msgid ""
+"Load a Javascript file to further extend the capabilities of "
+"WebPlotDigitizer."
+msgstr ""
+"Chargez un fichier Javascript pour étendre davantage les capacités de "
+"WebPlotDigitizer."
+
+#: templates/_popups.html:89
+msgid "For examples, visit the"
+msgstr "Par exemples, visitez le"
+
+#: templates/_popups.html:89
+msgid "WebPlotDigitizer repository"
+msgstr "dépôt WebPlotDigitizer"
+
+#: templates/_popups.html:93 templates/_sidebars.html:81
+msgid "Run"
+msgstr "Exécuter"
+
+#: templates/_popups.html:98 templates/_strings.html:35
+msgid "Webcam Capture"
+msgstr "Capture de webcam"
+
+#: templates/_popups.html:101
+msgid "Capture"
+msgstr "Capturer"
+
+#: templates/_popups.html:110 templates/_popups.html:304
+#: templates/_popups.html:317 templates/_popups.html:331
+#: templates/_popups.html:428 templates/_popups.html:580
+#: templates/_strings.html:108
+msgid "OK"
+msgstr "Ok"
+
+#: templates/_popups.html:127
+msgid "Acquired Data"
+msgstr "Données acquises"
+
+#: templates/_popups.html:133 templates/_popups.html:403
+#: templates/_strings.html:72 templates/_tree.html:72
+msgid "Dataset"
+msgstr "Ensemble de Données"
+
+#: templates/_popups.html:135
+msgid "Variables"
+msgstr "Variables"
+
+#: templates/_popups.html:138
+msgid "Copy to Clipboard"
+msgstr "Copier dans le presse-papier"
+
+#: templates/_popups.html:140 templates/_popups.html:377
+msgid "CSV"
+msgstr ""
+
+#: templates/_popups.html:141 templates/_popups.html:378
+msgid "MATLAB (.mat)"
+msgstr ""
+
+#: templates/_popups.html:142 templates/_popups.html:379
+msgid "Excel (.xlsx)"
+msgstr ""
+
+#: templates/_popups.html:143 templates/_popups.html:380
+msgid "Python (.py)"
+msgstr ""
+
+#: templates/_popups.html:145 templates/_popups.html:382
+#, fuzzy
+msgid "Download"
+msgstr "Télécharger JSON"
+
+#: templates/_popups.html:146
+msgid "Graph in Plotly*"
+msgstr ""
+
+#: templates/_popups.html:147 templates/_popups.html:208
+#: templates/_popups.html:294
+msgid "Close"
+msgstr "Fermer"
+
+#: templates/_popups.html:149
+msgid ""
+"*Plotly is a secure data analysis and graphing site with data sharing and"
+" access controls."
+msgstr ""
+"Plotly est un site sécurisé d'analyse de données et de graphiques avec "
+"partage de données et contrôles d'accès."
+
+#: templates/_popups.html:150
+msgid ""
+"Visit <a href=\"https://chart-studio.plotly.com\" "
+"target=\"plotlyWebsite\">https://chart-studio.plotly.com</a> for details."
+msgstr ""
+"Visitez <a href=\"https://chart-studio.plotly.com\" "
+"target=\"plotlyWebsite\"> https://chart-studio.plotly.com </a> pour plus "
+"de détails."
+
+#: templates/_popups.html:154
+msgid "Sort"
+msgstr "Trier"
+
+#: templates/_popups.html:155
+msgid "Sort by"
+msgstr "Trier par"
+
+#: templates/_popups.html:156
+msgid "Order"
+msgstr "Odre"
+
+#: templates/_popups.html:158
+msgid "Ascending"
+msgstr "Ascendant"
+
+#: templates/_popups.html:159
+msgid "Descending"
+msgstr "Descendant"
+
+#: templates/_popups.html:163 templates/_popups.html:187
+msgid "Format"
+msgstr "Format"
+
+#: templates/_popups.html:166
+msgid "Date Formatting"
+msgstr "Formatage de la date"
+
+#: templates/_popups.html:170 templates/_popups.html:356
+msgid "Number Formatting"
+msgstr "Formatage des nombres"
+
+#: templates/_popups.html:171 templates/_popups.html:357
+msgid "Digits"
+msgstr "Chiffres"
+
+#: templates/_popups.html:173 templates/_popups.html:359
+msgid "Ignore"
+msgstr "Ignorer"
+
+#: templates/_popups.html:174 templates/_popups.html:360
+msgid "Fixed"
+msgstr "Fixe"
+
+#: templates/_popups.html:175 templates/_popups.html:361
+msgid "Precision"
+msgstr "Précision"
+
+#: templates/_popups.html:176 templates/_popups.html:362
+msgid "Exponential"
+msgstr "Exponentielle"
+
+#: templates/_popups.html:179 templates/_popups.html:365
+#, fuzzy
+msgid "Decimal Separator"
+msgstr "Séparateur de colonne"
+
+#: templates/_popups.html:181 templates/_popups.html:367
+msgid "Auto (browser language)"
+msgstr "Automatique (langue du navigateur)"
+
+#: templates/_popups.html:182 templates/_popups.html:368
+msgid "Point (1.5)"
+msgstr "Point (1.5)"
+
+#: templates/_popups.html:183 templates/_popups.html:369
+msgid "Comma (1,5)"
+msgstr "Virgule (1,5)"
+
+#: templates/_popups.html:186 templates/_popups.html:372
+msgid "Column Separator"
+msgstr "Séparateur de colonne"
+
+#: templates/_popups.html:195
+msgid "WebPlotDigitizer - Extract Data From Charts"
+msgstr "WebPlotDigitizer - Extraire des données de graphiques"
+
+#: templates/_popups.html:204
+msgid "Support WPD"
+msgstr "Soutenir WPD"
+
+#: templates/_popups.html:206
+msgid ""
+"WebPlotDigitizer is distributed under the <a "
+"href=\"https://www.gnu.org/licenses/agpl-3.0.en.html\" "
+"target=\"_blank\">GNU Affero General Public License Version 3.0</a>."
+msgstr ""
+"WebPlotDigitizer est distribué sous la <a "
+"href=\"https://www.gnu.org/licenses/agpl-3.0.en.html\" "
+"target=\"_blank\">licence publique générale GNU Affero version 3.0</a>."
+
+#: templates/_popups.html:213
+msgid "Export JSON or Project File"
+msgstr "Exporter JSON ou fichier de projet"
+
+#: templates/_popups.html:214
+#, fuzzy
+msgid ""
+"Export a JSON file containing the axes calibrations, digitized data and "
+"measurements. This JSON file can be loaded to resume work at a later "
+"time. You can also download a combined 'project file' which includes this"
+" JSON and also the image in a single gzip-compressed TAR file."
+msgstr ""
+"Exporter un fichier JSON contenant les calibrages des axes, des données "
+"numérisées et des mesures. Ce fichier JSON peut être chargé pour "
+"reprendre le travail ultérieurement. Vous pouvez également télécharger un"
+" 'fichier de projet' combiné qui inclut ce fichier JSON et également "
+"l'image dans un seul fichier TAR."
+
+#: templates/_popups.html:216
+msgid "Project name:"
+msgstr "Nom du projet :"
+
+#: templates/_popups.html:219
+msgid "Download JSON"
+msgstr "Télécharger JSON"
+
+#: templates/_popups.html:220
+#, fuzzy
+msgid "Download Project File (.tar.gz)"
+msgstr "Télécharger le fichier projet (.tar)"
+
+#: templates/_popups.html:221
+msgid "Save to Server"
+msgstr "Enregistrer sur le serveur"
+
+#: templates/_popups.html:224
+msgid ""
+"'Save to Server' saves the project file in the projects folder of the "
+"server that WebPlotDigitizer runs on."
+msgstr ""
+"« Enregistrer sur le serveur » enregistre le fichier projet dans le "
+"dossier des projets du serveur sur lequel WebPlotDigitizer fonctionne."
+
+#: templates/_popups.html:230
+msgid "Open one of the projects in the projects folder of this server."
+msgstr "Ouvrez l'un des projets du dossier des projets de ce serveur."
+
+#: templates/_popups.html:231 templates/_popups.html:243
+msgid "(Note: This will clear any unsaved data in the current plot.)"
+msgstr ""
+"(Remarque: Cela effacera toutes les données non enregistrées dans le "
+"terrain actuel.)"
+
+#: templates/_popups.html:233
+msgid "There are no projects on this server."
+msgstr "Il n'y a aucun projet sur ce serveur."
+
+#: templates/_popups.html:241 templates/_strings.html:23
+msgid "Import JSON/Project"
+msgstr "Importer JSON / Projet"
+
+#: templates/_popups.html:242
+#, fuzzy
+msgid "Load a previously exported JSON or project file (.tar or .tar.gz)"
+msgstr "Chargez un JSON précédemment exporté ou fichier de projet (.tar)"
+
+#: templates/_popups.html:245
+msgid "JSON/Project File"
+msgstr "JSON / Fichier de projet"
+
+#: templates/_popups.html:248
+msgid "Import"
+msgstr "Importer"
+
+#: templates/_popups.html:255
+msgid "Keyboard Shortcuts"
+msgstr "Raccourcis clavier"
+
+#: templates/_popups.html:256
+msgid ""
+"Click to select a data point. The following keys can then be used to "
+"adjust the position"
+msgstr ""
+"Cliquez pour sélectionner un point de données. Les touches suivantes "
+"permettent ensuite d'ajuster sa position"
+
+#: templates/_popups.html:260
+msgid "Cursor (Arrows)"
+msgstr "Curseur (flèches)"
+
+#: templates/_popups.html:261
+msgid "Move up/down/right/left"
+msgstr "Monter / descendre / droite / gauche"
+
+#: templates/_popups.html:264
+msgid "Shift + Cursor"
+msgstr "Maj + Curseur"
+
+#: templates/_popups.html:265
+msgid "Faster rate of movement"
+msgstr "Vitesse de mouvement plus rapide"
+
+#: templates/_popups.html:269
+msgid "Select next point"
+msgstr "Sélectionnez le point suivant"
+
+#: templates/_popups.html:273
+msgid "Select previous point"
+msgstr "Sélectionnez le point précédent"
+
+#: templates/_popups.html:276
+msgid "Del/Backspace"
+msgstr "Del/Backspace"
+
+#: templates/_popups.html:277
+msgid "Delete point"
+msgstr "Suprimer le point"
+
+#: templates/_popups.html:281
+msgid "Edit label (Bar Chart)"
+msgstr "Modifier le label (diagramme à barres)"
+
+#: templates/_popups.html:286
+msgid "Override value (When adjusting "
+msgstr "Remplacer la valeur (lors de l'ajustement des "
+
+#: templates/_popups.html:288
+msgid "non-Bar Chart points"
+msgstr "points hors diagramme à barres"
+
+#: templates/_popups.html:299
+msgid "Edit Label"
+msgstr "Modifier le label"
+
+#: templates/_popups.html:301
+msgid "Label"
+msgstr "Étiquette"
+
+#: templates/_popups.html:301
+msgid "Data Point"
+msgstr "Point de données"
+
+#: templates/_popups.html:311
+msgid "Override Point Values"
+msgstr "Remplacer les valeurs des points"
+
+#: templates/_popups.html:319 templates/_sidebars.html:179
+msgid "Clear"
+msgstr "Effacer"
+
+#: templates/_popups.html:325
+msgid "Perspective Transformation"
+msgstr "Transformation de perspective"
+
+#: templates/_popups.html:328
+msgid "Click on four corners of the region to be transformed as shown."
+msgstr "Cliquez sur les quatre coins de la région à transformer comme indiqué."
+
+#: templates/_popups.html:338
+msgid "Edit Existing Calibration?"
+msgstr "Modifier le calibrage?"
+
+#: templates/_popups.html:340
+msgid "Do you wish to tweak existing axes calibration or select a new axes type?"
+msgstr ""
+"Est-ce que vous souhaitez modifier le calibrage des axes existants ou "
+"sélectionnez un nouveau type d'axes?"
+
+#: templates/_popups.html:343
+msgid "Edit Calibration"
+msgstr "Modifier le calibrage"
+
+#: templates/_popups.html:345
+msgid "Change Axes Type"
+msgstr "Changer le type d'axes"
+
+#: templates/_popups.html:353
+msgid "Export All Datasets"
+msgstr "Exporter tous les Datasets"
+
+#: templates/_popups.html:354
+msgid "Export data from all datasets"
+msgstr "Exporter les données de tous les jeux de données"
+
+#: templates/_popups.html:373
+msgid "Separators apply to CSV files. Settings are shared with View Data."
+msgstr ""
+"Les séparateurs s'appliquent aux fichiers CSV. Les paramètres sont "
+"partagés avec « Voir les Données »."
+
+#: templates/_popups.html:383
+msgid "Export to Plotly"
+msgstr ""
+
+#: templates/_popups.html:390 templates/_toolbars.html:31
+#: templates/_tree.html:54
+msgid "Add Dataset"
+msgstr "Ajouter Dataset"
+
+#: templates/_popups.html:391 templates/_popups.html:403
+#: templates/_popups.html:414 templates/_sidebars.html:302
+#: templates/_sidebars.html:339 templates/_sidebars.html:370
+#: templates/_sidebars.html:435 templates/_sidebars.html:467
+#: templates/_sidebars.html:528
+msgid "Name"
+msgstr "Nom"
+
+#: templates/_popups.html:391
+msgid "New Dataset"
+msgstr "Nouveau jeu de données"
+
+#: templates/_popups.html:391
+msgid "Add Single Dataset"
+msgstr "Ajouter un Dataset"
+
+#: templates/_popups.html:393
+msgid "Count"
+msgstr "Compte"
+
+#: templates/_popups.html:393
+msgid "Add Multiple Datasets"
+msgstr "Ajouter plusieurs Datasets"
+
+#: templates/_popups.html:400 templates/_tree.html:77
+msgid "Rename Dataset"
+msgstr "Renommer Dataset"
+
+#: templates/_popups.html:405 templates/_popups.html:416
+#: templates/_tree.html:46
+msgid "Rename"
+msgstr "Renommer"
+
+#: templates/_popups.html:411
+msgid "Rename Axes"
+msgstr "Renommer les axes"
+
+#: templates/_popups.html:414 templates/_strings.html:75
+#: templates/_tree.html:34 templates/_tree.html:44 templates/_tree.html:74
+#: templates/_tree.html:90 templates/_tree.html:107
+msgid "Axes"
+msgstr "Axes"
+
+#: templates/_popups.html:422 templates/_tree.html:29
+msgid "Image Info"
+msgstr "Informations sur l'image"
+
+#: templates/_popups.html:425
+msgid "Dimensions:"
+msgstr "Dimensions :"
+
+#: templates/_popups.html:425
+msgid "pixels"
+msgstr "pixels"
+
+#: templates/_popups.html:426
+msgid "Pages:"
+msgstr "Pages :"
+
+#: templates/_popups.html:426
+msgid "pages"
+msgstr "pages"
+
+#: templates/_popups.html:435
+msgid ""
+"Relabel the current page number with an alphanumeric string. Optionally, "
+"relabel all page numbers in the image based on the current page (only "
+"supports integer values)."
+msgstr ""
+"Renommer le numéro de la page actuelle avec une chaîne alphanumérique. "
+"Vous pouvez également renommer tous les numéros de page de l'image à "
+"partir de la page actuelle (valeurs entières uniquement)."
+
+#: templates/_popups.html:437
+msgid "New page label:"
+msgstr "Nouvelle étiquette de page :"
+
+#: templates/_popups.html:441
+msgid "Relabel all pages"
+msgstr "Renommer toutes les pages"
+
+#: templates/_popups.html:445
+msgid "Relabel"
+msgstr "Renommer"
+
+#: templates/_popups.html:446 templates/_sidebars.html:214
+msgid "Reset"
+msgstr "Réinitialiser"
+
+#: templates/_popups.html:447
+msgid "Reset All"
+msgstr "Tout réinitialiser"
+
+#: templates/_popups.html:455 templates/_sidebars.html:85
+msgid "Point Groups"
+msgstr "Groupes de points"
+
+#: templates/_popups.html:460
+msgid ""
+"Point groups are groups of related data points such as standard error or "
+"confidence intervals."
+msgstr ""
+"Les groupes de points sont des ensembles de points de données liés, tels "
+"que l'erreur standard ou les intervalles de confiance."
+
+#: templates/_popups.html:464
+msgid ""
+"To define a point group, enter a name in the text input below. Create "
+"additional point groups as necessary."
+msgstr ""
+"Pour définir un groupe de points, saisissez un nom dans le champ de texte"
+" ci-dessous. Créez d'autres groupes de points si nécessaire."
+
+#: templates/_popups.html:468
+msgid ""
+"E.g. Assume we have 3 point groups defined: Median, Standard error +1, "
+"and Standard error -1. Points would be entered in the order shown in the "
+"image to the right. For each set of points, the median value would first "
+"be recorded, then the standard error +1, and finally the standard error "
+"-1. The process would repeat for the next set of points."
+msgstr ""
+"Par exemple, supposons que 3 groupes de points soient définis : Médiane, "
+"Erreur standard +1 et Erreur standard -1. Les points seraient saisis dans"
+" l'ordre indiqué sur l'image à droite. Pour chaque série de points, la "
+"valeur médiane serait d'abord enregistrée, puis l'erreur standard +1, et "
+"enfin l'erreur standard -1. Le processus se répéterait pour la série de "
+"points suivante."
+
+#: templates/_popups.html:483 templates/_strings.html:116
+msgid "Group"
+msgstr "Groupe"
+
+#: templates/_popups.html:486 templates/_strings.html:118
+msgid "Primary Group"
+msgstr "Groupe principal"
+
+#: templates/_popups.html:494
+msgid "Add New Group"
+msgstr "Ajouter un nouveau groupe"
+
+#: templates/_popups.html:497 templates/_popups.html:595
+msgid "Save"
+msgstr "Enregistrer"
+
+#: templates/_popups.html:503
+msgid "Select Axes Type"
+msgstr "Sélectionner le type d'axes"
+
+#: templates/_popups.html:507
+msgid "2D XY Axes"
+msgstr "Axes XY 2D"
+
+#: templates/_popups.html:508
+msgid "Bar Chart"
+msgstr "Diagramme à barres"
+
+#: templates/_popups.html:509
+msgid "Polar Diagram"
+msgstr "Diagramme polaire"
+
+#: templates/_popups.html:510
+msgid "Ternary Diagram"
+msgstr "Diagramme ternaire"
+
+#: templates/_popups.html:511
+msgid "Map (Scale Bar)"
+msgstr "Carte (échelle graphique)"
+
+#: templates/_popups.html:512 templates/_strings.html:80
+#: templates/_strings.html:103 templates/_tree.html:27
+msgid "Image"
+msgstr "Image"
+
+#: templates/_popups.html:513
+msgid "Circular Chart Recorder"
+msgstr "Enregistreur circulaire"
+
+#: templates/_popups.html:521
+msgid ""
+"Click four known points on the axes in the <font color=\"red\">order "
+"shown in red</font>. Two on the X axis (X1, X2) and two on the Y axis "
+"(Y1, Y2)"
+msgstr ""
+"Cliquez sur quatre points connus sur les axes dans l'<font "
+"color=\"red\">ordre indiqué en rouge</font>. Deux sur l'axe X (X1, X2) et"
+" deux sur l'axe Y (Y1, Y2)"
+
+#: templates/_popups.html:526
+msgid "Click on two known points (P1, P2) on the continuous axes along the bars"
+msgstr ""
+"Cliquez sur deux points connus (P1, P2) sur les axes continus le long des"
+" barres"
+
+#: templates/_popups.html:531
+msgid "Click on the center, followed by two known points."
+msgstr "Cliquez sur le centre, suivi de deux points connus."
+
+#: templates/_popups.html:536
+msgid "Click on the two ends of the scale bar on the map."
+msgstr "Cliquez sur les deux extrémités de la barre d'échelle sur la carte."
+
+#: templates/_popups.html:541
+msgid "Click on the three corners in the order shown above."
+msgstr "Cliquez sur les trois coins dans l'ordre indiqué ci-dessus."
+
+#: templates/_popups.html:548
+msgid "Click 'Calibrate' to set up a 1:1 mapping from image pixels to data"
+msgstr ""
+"Cliquez sur « Calibrer » pour établir une correspondance 1:1 entre les "
+"pixels de l'image et les données"
+
+#: templates/_popups.html:553
+msgid "Click on five points on the chart axes as shown:"
+msgstr "Cliquez sur cinq points des axes du graphique comme indiqué :"
+
+#: templates/_popups.html:556
+msgid ""
+"First three points at different radial positions but the same known time "
+"(T0)."
+msgstr ""
+"Les trois premiers points à des positions radiales différentes mais au "
+"même instant connu (T0)."
+
+#: templates/_popups.html:557
+msgid ""
+"Next two points on any times (T1, T2) but at the same radial position as "
+"R2."
+msgstr ""
+"Les deux points suivants à des instants quelconques (T1, T2) mais à la "
+"même position radiale que R2."
+
+#: templates/_popups.html:566 templates/_sidebars.html:304
+#: templates/_sidebars.html:341 templates/_sidebars.html:372
+#: templates/_sidebars.html:437 templates/_sidebars.html:469
+#: templates/_sidebars.html:530
+msgid "Calibrate"
+msgstr "Calibrer"
+
+#: templates/_popups.html:575
+msgid "Custom X Values"
+msgstr "Valeurs X personnalisées"
+
+#: templates/_popups.html:576
+msgid "Specify X values for data extraction, for example"
+msgstr "Spécifiez les valeurs X pour l'extraction des données, par exemple"
+
+#: templates/_popups.html:588
+msgid "English"
+msgstr "Anglais"
+
+#: templates/_popups.html:589
+msgid "Simplified Chinese"
+msgstr "Chinois simplifié"
+
+#: templates/_popups.html:593
+msgid "Note: You may need to hard-reload this page after saving changes"
+msgstr ""
+"Remarque : il peut être nécessaire de recharger complètement cette page "
+"après avoir enregistré les modifications"
+
+#: templates/_popups.html:593
+msgid "see how"
+msgstr "voir comment"
+
+#: templates/_sidebars.html:22
+msgid "Axes Calibration"
+msgstr "Calibration des axes"
+
+#: templates/_sidebars.html:23
+msgid ""
+"Click points to select and use cursor keys to adjust positions. Use "
+"Shift+Arrow for faster movement. Click complete when finished."
+msgstr ""
+"Cliquez sur les points pour les sélectionner, puis utilisez les touches "
+"du curseur pour ajuster leur position. Utilisez Maj + Flèche pour un "
+"déplacement plus rapide. Cliquez sur Terminé une fois le travail achevé."
+
+#: templates/_sidebars.html:24
+msgid "Complete!"
+msgstr "Terminé!"
+
+#: templates/_sidebars.html:29
+msgid "Manual Extraction"
+msgstr "Extraction manuelle"
+
+#: templates/_sidebars.html:31
+msgid "Add Point"
+msgstr "Ajouter un Point"
+
+#: templates/_sidebars.html:32
+msgid "Adjust Point"
+msgstr "Ajuster le Point"
+
+#: templates/_sidebars.html:35
+msgid "Delete Point"
+msgstr "Supprimer le Point"
+
+#: templates/_sidebars.html:36
+msgid "Edit Labels"
+msgstr "Modifier les Labels"
+
+#: templates/_sidebars.html:39
+msgid "Automatic Extraction"
+msgstr "Extraction automatique"
+
+#: templates/_sidebars.html:40 templates/_sidebars.html:177
+msgid "Mask"
+msgstr "Masque"
+
+#: templates/_sidebars.html:40 templates/_sidebars.html:72
+#: templates/_sidebars.html:178
+msgid "Box"
+msgstr "Boîte"
+
+#: templates/_sidebars.html:40
+msgid "Pen"
+msgstr "Stylo"
+
+#: templates/_sidebars.html:40
+msgid "Erase"
+msgstr "Effacer"
+
+#: templates/_sidebars.html:40 templates/_sidebars.html:180
+msgid "View"
+msgstr "Visualiser"
+
+#: templates/_sidebars.html:42 templates/_sidebars.html:46
+msgid "Width"
+msgstr "Largeur"
+
+#: templates/_sidebars.html:43 templates/_strings.html:106
+msgid "Erase All"
+msgstr "Tout Effacer"
+
+#: templates/_sidebars.html:49 templates/_sidebars.html:184
+msgid "Color"
+msgstr "Couleur"
+
+#: templates/_sidebars.html:50
+msgid "Pick a color from the image"
+msgstr "Choisir une couleur dans l'image"
+
+#: templates/_sidebars.html:55
+msgid "Foreground"
+msgstr "Premier plan"
+
+#: templates/_sidebars.html:56
+msgid "Background"
+msgstr "Arrière-plan"
+
+#: templates/_sidebars.html:60 templates/_strings.html:76
+#: templates/_tree.html:65 templates/_tree.html:88
+msgid "Distance"
+msgstr "Distance"
+
+#: templates/_sidebars.html:61
+msgid "Filter Colors"
+msgstr "Filtre des couleurs"
+
+#: templates/_sidebars.html:64
+msgid "Algorithm"
+msgstr "Algorithme"
+
+#: templates/_sidebars.html:70
+msgid "Template"
+msgstr "Modèle"
+
+#: templates/_sidebars.html:71
+msgid "Point"
+msgstr "Point"
+
+#: templates/_sidebars.html:77
+msgid "Set Custom X Values"
+msgstr "Définir des valeurs X personnalisées"
+
+#: templates/_sidebars.html:86
+msgid "Current Tuple:"
+msgstr "N-uplet actuel :"
+
+#: templates/_sidebars.html:87
+msgid "Current Group:"
+msgstr "Groupe actuel :"
+
+#: templates/_sidebars.html:89
+msgid "Prev Group"
+msgstr "Groupe précédent"
+
+#: templates/_sidebars.html:90
+msgid "Next Group"
+msgstr "Groupe suivant"
+
+#: templates/_sidebars.html:95
+msgid "Overrides"
+msgstr "Remplacements"
+
+#: templates/_sidebars.html:97
+msgid "Override Values"
+msgstr "Remplacer les valeurs"
+
+#: templates/_sidebars.html:105
+msgid "RGB"
+msgstr "RVB"
+
+#: templates/_sidebars.html:114
+msgid "Dominant Colors"
+msgstr "Couleur dominate"
+
+#: templates/_sidebars.html:120
+msgid "Edit Image"
+msgstr "Modifier l'image"
+
+#: templates/_sidebars.html:121
+msgid "H. Flip"
+msgstr "Retourner H."
+
+#: templates/_sidebars.html:121
+msgid "V. Flip"
+msgstr "Retourner V."
+
+#: templates/_sidebars.html:122 templates/_sidebars.html:239
+msgid "Crop"
+msgstr "Rogner"
+
+#: templates/_sidebars.html:123
+msgid "Restore"
+msgstr "Restaurer"
+
+#: templates/_sidebars.html:124
+msgid "Save .PNG"
+msgstr "Enregistrer en .PNG"
+
+#: templates/_sidebars.html:129
+msgid "Measure Distances"
+msgstr "Mesurer les Distances"
+
+#: templates/_sidebars.html:131
+msgid "Add Pair"
+msgstr "Ajouter le Paire"
+
+#: templates/_sidebars.html:132
+msgid "Delete Pair"
+msgstr "Supprimer le Paire"
+
+#: templates/_sidebars.html:138
+msgid "Measure Angles"
+msgstr "Angles de Mesure"
+
+#: templates/_sidebars.html:140
+msgid "Add Angle"
+msgstr "Ajouter L'angle"
+
+#: templates/_sidebars.html:141
+msgid "Delete Angle"
+msgstr "Supprimer L’angle"
+
+#: templates/_sidebars.html:147
+msgid "Measure Area/Perimeter"
+msgstr "Mesurer surface/périmètre"
+
+#: templates/_sidebars.html:148
+msgid "Add Polygon"
+msgstr "Ajouter un polygone"
+
+#: templates/_sidebars.html:149
+msgid "Delete Polygon"
+msgstr "Supprimer le polygone"
+
+#: templates/_sidebars.html:151
+msgid "Press Enter or Esc key to complete the polygon"
+msgstr "Appuyez sur Entrée ou Échap pour terminer le polygone"
+
+#: templates/_sidebars.html:157
+msgid "Measure Path"
+msgstr "Mesurer le Chemin"
+
+#: templates/_sidebars.html:159 templates/_sidebars.html:168
+msgid "Add Path"
+msgstr "Ajouter le Chemin"
+
+#: templates/_sidebars.html:160 templates/_sidebars.html:169
+msgid "Delete Path"
+msgstr "Supprimer le Chemin"
+
+#: templates/_sidebars.html:166
+msgid "Measure Closed Path"
+msgstr "Mesurer le chemin fermé"
+
+#: templates/_sidebars.html:175
+msgid "Detect Grid"
+msgstr "Détecter la Grille"
+
+#: templates/_sidebars.html:185
+msgid "Pick"
+msgstr "Choisir"
+
+#: templates/_sidebars.html:187
+msgid "Test"
+msgstr "Tester"
+
+#: templates/_sidebars.html:190
+msgid "Background Mode"
+msgstr "Mode Arrière-plan"
+
+#: templates/_sidebars.html:194
+msgid "Horizontal"
+msgstr "Horizontal"
+
+#: templates/_sidebars.html:198
+msgid "X%"
+msgstr "X%"
+
+#: templates/_sidebars.html:202
+msgid "Vertical"
+msgstr "Vertical"
+
+#: templates/_sidebars.html:206
+msgid "Y%"
+msgstr "Y%"
+
+#: templates/_sidebars.html:212
+msgid "Detect"
+msgstr "Détecter"
+
+#: templates/_sidebars.html:223
+msgid "Load Image"
+msgstr "Charger l'image"
+
+#: templates/_sidebars.html:230
+msgid "Image Editing"
+msgstr "Édition d'image"
+
+#: templates/_sidebars.html:234
+msgid "Undo"
+msgstr "Annuler"
+
+#: templates/_sidebars.html:235
+msgid "Redo"
+msgstr "Rétablir"
+
+#: templates/_sidebars.html:240
+msgid "Fix Perspective"
+msgstr "Corriger la perspective"
+
+#: templates/_sidebars.html:244
+msgid "Rotate"
+msgstr "Pivoter"
+
+#: templates/_sidebars.html:245
+msgid "?"
+msgstr "?"
+
+#: templates/_sidebars.html:248
+msgid ""
+"Click and drag to mark the crop region. Press Enter to complete cropping,"
+" Esc to cancel"
+msgstr ""
+"Cliquez et faites glisser pour délimiter la zone à rogner. Appuyez sur "
+"Entrée pour terminer le rognage, ou Échap pour annuler"
+
+#: templates/_sidebars.html:253
+msgid "XY Axes Calibration"
+msgstr "Calibration des axes XY"
+
+#: templates/_sidebars.html:254
+msgid "Specify four points: X1, X2 on X-axis and Y1, Y2 on Y-axis"
+msgstr "Spécifiez quatre points : X1, X2 sur l'axe X et Y1, Y2 sur l'axe Y"
+
+#: templates/_sidebars.html:257
+msgid "X-Axis"
+msgstr "Axe X"
+
+#: templates/_sidebars.html:260 templates/_sidebars.html:282
+#: templates/_sidebars.html:319 templates/_sidebars.html:388
+msgid "Linear"
+msgstr "Linéaire"
+
+#: templates/_sidebars.html:261 templates/_sidebars.html:283
+#: templates/_sidebars.html:320
+msgid "Log (any base)"
+msgstr "Logarithmique (base quelconque)"
+
+#: templates/_sidebars.html:262 templates/_sidebars.html:284
+#: templates/_sidebars.html:321
+msgid "Date/Time"
+msgstr "Date/Heure"
+
+#: templates/_sidebars.html:279
+msgid "Y-Axis"
+msgstr "Axe Y"
+
+#: templates/_sidebars.html:298
+msgid "Skip rotation correction"
+msgstr "Ignorer la correction de rotation"
+
+#: templates/_sidebars.html:308 templates/_sidebars.html:345
+#: templates/_sidebars.html:534
+msgid ""
+"Refer to the expected <a href=\"/docs/digitize/#input-format-for-"
+"calibration-values\" target=\"_blank\">input format for calibration "
+"values</a>, especially for dates and exponentials."
+msgstr ""
+"Reportez-vous au <a href=\"/docs/digitize/#input-format-for-calibration-"
+"values\" target=\"_blank\">format d'entrée attendu pour les valeurs de "
+"calibration</a>, notamment pour les dates et les exposants."
+
+#: templates/_sidebars.html:312
+msgid "Bar Chart Calibration"
+msgstr "Calibration du diagramme à barres"
+
+#: templates/_sidebars.html:313
+msgid "Specify two points on the axes along the bars (P1, P2)"
+msgstr "Spécifiez deux points sur les axes le long des barres (P1, P2)"
+
+#: templates/_sidebars.html:316 templates/_sidebars.html:362
+#: templates/_sidebars.html:385 templates/_sidebars.html:446
+msgid "Scale"
+msgstr "Échelle"
+
+#: templates/_sidebars.html:335
+msgid "Rotated axes (not exactly vertical or horizontal)"
+msgstr "Axes inclinés (ni exactement verticaux ni horizontaux)"
+
+#: templates/_sidebars.html:349
+msgid "Map Calibration"
+msgstr "Calibration de la carte"
+
+#: templates/_sidebars.html:350
+msgid "Specify two points on the scale bar/reference dimension (P1, P2)"
+msgstr ""
+"Spécifiez deux points sur l'échelle graphique/la dimension de référence "
+"(P1, P2)"
+
+#: templates/_sidebars.html:353
+msgid "Origin"
+msgstr "Origine"
+
+#: templates/_sidebars.html:356
+msgid "Bottom Left"
+msgstr "En bas à gauche"
+
+#: templates/_sidebars.html:357
+msgid "Top Left"
+msgstr "En haut à gauche"
+
+#: templates/_sidebars.html:366 templates/_sidebars.html:367
+msgid "Units"
+msgstr "Unités"
+
+#: templates/_sidebars.html:377
+msgid "Polar Diagram Calibration"
+msgstr "Calibration du diagramme polaire"
+
+#: templates/_sidebars.html:378
+msgid "Specify origin and two known points (P1, P2)"
+msgstr "Spécifiez l'origine et deux points connus (P1, P2)"
+
+#: templates/_sidebars.html:381
+msgid "Radial"
+msgstr "Radial"
+
+#: templates/_sidebars.html:389
+msgid "Log"
+msgstr "Logarithmique"
+
+#: templates/_sidebars.html:405
+msgid "Angular"
+msgstr "Angulaire"
+
+#: templates/_sidebars.html:409
+msgid "Unit"
+msgstr "Unité"
+
+#: templates/_sidebars.html:412
+msgid "Degrees"
+msgstr "Degrés"
+
+#: templates/_sidebars.html:413
+msgid "Radians"
+msgstr "Radians"
+
+#: templates/_sidebars.html:418
+msgid "Orientation"
+msgstr "Orientation"
+
+#: templates/_sidebars.html:421 templates/_sidebars.html:503
+msgid "Anti-Clockwise"
+msgstr "Anti-horaire"
+
+#: templates/_sidebars.html:422 templates/_sidebars.html:504
+msgid "Clockwise"
+msgstr "Sens horaire"
+
+#: templates/_sidebars.html:442
+msgid "Ternary Diagram Calibration"
+msgstr "Calibration du diagramme ternaire"
+
+#: templates/_sidebars.html:443
+msgid "Specify three points on corners of the ternary diagram (A, B, C)"
+msgstr "Spécifiez trois points aux sommets du diagramme ternaire (A, B, C)"
+
+#: templates/_sidebars.html:449
+msgid "0 to 1"
+msgstr "0 à 1"
+
+#: templates/_sidebars.html:450
+msgid "0 to 100"
+msgstr "0 à 100"
+
+#: templates/_sidebars.html:455
+msgid "Normal"
+msgstr "Normal"
+
+#: templates/_sidebars.html:461
+msgid "Reverse"
+msgstr "Inversé"
+
+#: templates/_sidebars.html:474
+msgid "Circular Chart Calibration"
+msgstr "Calibration du diagramme circulaire"
+
+#: templates/_sidebars.html:475
+msgid ""
+"Specify 5 points: 3 at different values, but same time. 2 at different "
+"times, but same value as R2"
+msgstr ""
+"Spécifiez 5 points : 3 à des valeurs différentes mais au même instant. 2 "
+"à des instants différents mais à la même valeur que R2"
+
+#: templates/_sidebars.html:478
+msgid "Time"
+msgstr "Temps"
+
+#: templates/_sidebars.html:482
+msgid "Chart Start Time (T_Start)"
+msgstr "Heure de début du graphique (T_Start)"
+
+#: templates/_sidebars.html:486
+msgid "Time (T_0)"
+msgstr "Temps (T_0)"
+
+#: templates/_sidebars.html:490
+msgid "Rotation Time"
+msgstr "Durée de rotation"
+
+#: templates/_sidebars.html:493
+msgid "1 Week (7 days)"
+msgstr "1 semaine (7 jours)"
+
+#: templates/_sidebars.html:494
+msgid "1 Day (24 hours)"
+msgstr "1 jour (24 heures)"
+
+#: templates/_sidebars.html:495
+msgid "1 Month"
+msgstr "1 mois"
+
+#: templates/_sidebars.html:500
+msgid "Rotation Direction"
+msgstr "Sens de rotation"
+
+#: templates/_sidebars.html:512
+msgid "Value Range"
+msgstr "Plage de valeurs"
+
+#: templates/_strings.html:21
+msgid "Unstable version warning!"
+msgstr "Attention version instable!"
+
+#: templates/_strings.html:22
+msgid ""
+"You are using a beta version of WebPlotDigitizer. There may be some "
+"issues with the software that are expected."
+msgstr ""
+"Vous utilisez une version bêta de WebPlotDigitizer. Il peut y avoir "
+"quelques problèmes avec le logiciel qui sont attendus."
+
+#: templates/_strings.html:24
+msgid "JSON/Project data has been loaded!"
+msgstr "JSON / Les données du projet ont été chargées!"
+
+#: templates/_strings.html:25
+msgid "Invalid Inputs"
+msgstr "Entrées Non Valides"
+
+#: templates/_strings.html:26
+msgid "Please enter valid values for calibration."
+msgstr "Veuillez entrer des valeurs valides pour l'étalonnage."
+
+#: templates/_strings.html:27
+msgid "Invalid Log Scale Value"
+msgstr "Valeur D'échelle Logarithmique Non Valide"
+
+#: templates/_strings.html:28
+msgid ""
+"Values on a log scale axis can not be zero as log(0) is undefined. Please"
+" enter a non-zero value."
+msgstr ""
+"Les valeurs sur un axe d'échelle logarithmique ne peut pas être zéro "
+"comme le log (0) est indéfini. Veuillez entrer une valeur non nulle."
+
+#: templates/_strings.html:29
+msgid "Acquire Data"
+msgstr "Acquérir les Données"
+
+#: templates/_strings.html:30
+msgid "Please calibrate the axes before acquiring data."
+msgstr "Veuillez étalonner les axes avant d'acquérir les données."
+
+#: templates/_strings.html:31
+msgid "Clear data points?"
+msgstr "Effacer les points de données?"
+
+#: templates/_strings.html:32
+msgid "Clear all datasets?"
+msgstr "Vider tous les jeux de données ?"
+
+#: templates/_strings.html:33
+msgid ""
+"This will delete all data points and point group definitions from every "
+"dataset on this image. The datasets themselves are kept."
+msgstr ""
+"Cela supprimera tous les points et toutes les définitions de groupes de "
+"points de chaque jeu de données de cette image. Les jeux de données eux-"
+"mêmes sont conservés."
+
+#: templates/_strings.html:34
+msgid ""
+"This will delete all data points and point group definitions from this "
+"dataset"
+msgstr ""
+"Cela supprimera tous les points de données et les définitions de groupes "
+"de points de ce jeu de données"
+
+#: templates/_strings.html:36
+msgid ""
+"Your browser does not support webcam capture using HTML5 APIs. A recent "
+"version of Google Chrome is recommended."
+msgstr ""
+"Votre navigateur ne prend pas en charge la capture de la webcam utilisant"
+" HTML5 APIs. Une version récente de Google Chrome est recommandée."
+
+#: templates/_strings.html:37
+msgid "Transformation Equations"
+msgstr "Équations de Transformation"
+
+#: templates/_strings.html:38
+msgid ""
+"Transformation equations are available only after axes have been "
+"calibrated."
+msgstr ""
+"Les équations de transformation ne sont disponibles qu’après l'étalonnage"
+" des axes."
+
+#: templates/_strings.html:39
+msgid "Unsupported Feature!"
+msgstr "Fonctionnalité Non Prise en Charge!"
+
+#: templates/_strings.html:40
+msgid ""
+"This feature has not been implemented in the current version. This may be"
+" available in a future release."
+msgstr ""
+"Cette fonctionnalité n’a pas été implémentée dans la version actuelle. "
+"Cela peut être disponible dans une version ultérieure."
+
+#: templates/_strings.html:41
+msgid "Processing"
+msgstr "Traitement en cours"
+
+#: templates/_strings.html:42
+msgid "ERROR: Invalid File!"
+msgstr "ERREUR: Fichier Non valide!"
+
+#: templates/_strings.html:43
+msgid ""
+"Please load a valid image file. Common image formats such as JPG, PNG, "
+"BMP, GIF etc. should work. Word documents are not accepted."
+msgstr ""
+"Veuillez charger un fichier image valide. Les formats d'image courants "
+"tels que JPG, PNG, BMP, GIF, etc. devraient fonctionner. Les documents "
+"Word ne sont pas acceptés."
+
+#: templates/_strings.html:44
+msgid ""
+"This file could not be opened. Your browser may not support this image "
+"format (for example, TIFF images only open in Safari). Please convert it "
+"to PNG or JPG and try again."
+msgstr ""
+"Impossible d'ouvrir ce fichier. Votre navigateur ne prend peut-être pas "
+"en charge ce format d'image (par exemple, les images TIFF ne s'ouvrent "
+"que dans Safari). Veuillez le convertir en PNG ou JPG et réessayer."
+
+#: templates/_strings.html:45
+msgid "Raw"
+msgstr "Brut"
+
+#: templates/_strings.html:46
+msgid "Nearest Neighbor"
+msgstr "Voisin le plus proche"
+
+#: templates/_strings.html:47
+msgid "Manage Datasets"
+msgstr "Gérer Datasets"
+
+#: templates/_strings.html:48
+msgid "Please calibrate the axes before managing datasets."
+msgstr "Veuillez étalonner les axes avant de gérer les dataset."
+
+#: templates/_strings.html:49 templates/_tree.html:79
+msgid "Delete Dataset"
+msgstr "Supprimer le Dataset"
+
+#: templates/_strings.html:50
+msgid "Are you sure you want to delete this dataset?"
+msgstr "Êtes-vous sûr de vouloir supprimer ce DataSet?"
+
+#: templates/_strings.html:51
+msgid "Delete Associated Datasets"
+msgstr "Supprimer les jeux de données associés"
+
+#: templates/_strings.html:52
+msgid "Delete all datasets associated with this axes?"
+msgstr "Supprimer tous les jeux de données associés à ces axes ?"
+
+#: templates/_strings.html:53
+msgid "Delete Axes"
+msgstr "Supprimer les axes"
+
+#: templates/_strings.html:54
+msgid "Are you sure you want to delete this axes?"
+msgstr "Êtes-vous sûr de vouloir supprimer cet axe?"
+
+#: templates/_strings.html:55
+msgid "Averaging Window"
+msgstr "Moyennage de Fenêtre"
+
+#: templates/_strings.html:56
+msgid "X Step w/ Interpolation"
+msgstr "Étape X avec/Interpolation"
+
+#: templates/_strings.html:57
+msgid "Custom Independents"
+msgstr "Variables indépendantes personnalisées"
+
+#: templates/_strings.html:58
+msgid "X Step"
+msgstr "Étape X"
+
+#: templates/_strings.html:59
+msgid "Blob Detector"
+msgstr "Détecteur de Blob"
+
+#: templates/_strings.html:60
+msgid "Bar Extraction"
+msgstr "Extraction de barre"
+
+#: templates/_strings.html:61
+msgid "Histogram"
+msgstr "Histogramme"
+
+#: templates/_strings.html:62
+msgid "Specify Plot (Foreground) Color"
+msgstr "Spécifier la Couleur du Graphe (Avant-plan)"
+
+#: templates/_strings.html:63
+msgid "Specify Background Color"
+msgstr "Spécifier la Couleur D’arrière-plan"
+
+#: templates/_strings.html:64
+msgid "Please add some data before exporting."
+msgstr "Veuillez ajouter quelques données avant d'exporter."
+
+#: templates/_strings.html:65
+msgid "Error: No datasets to export!"
+msgstr "Erreur: aucun DataSet à exporter!"
+
+#: templates/_strings.html:66
+msgid "Add Dataset Error!"
+msgstr "Ajouter une erreur de DataSet!"
+
+#: templates/_strings.html:67
+msgid "Rename Dataset Error!"
+msgstr "Renommez l'erreur DataSet!"
+
+#: templates/_strings.html:68
+msgid "Dataset with this name already exists. Please pick a different name."
+msgstr "DataSet avec ce nom existe déjà. Veuillez choisir un autre nom."
+
+#: templates/_strings.html:69
+msgid "Rename Axes Error!"
+msgstr "Renommez l'erreur des axes!"
+
+#: templates/_strings.html:70
+msgid "Axes with this name already exists. Please pick a different name."
+msgstr "Axes avec ce nom existe déjà. Veuillez choisir un autre nom."
+
+#: templates/_strings.html:71
+msgid "Specify a valid number of datasets to add!"
+msgstr "Spécifiez un nombre valide de datasets à ajouter!"
+
+#: templates/_strings.html:73 templates/_tree.html:52
+msgid "Datasets"
+msgstr "Jeux de données"
+
+#: templates/_strings.html:74 templates/_tree.html:63
+msgid "Measurements"
+msgstr "Mesures"
+
+#: templates/_strings.html:77 templates/_tree.html:66 templates/_tree.html:97
+msgid "Angle"
+msgstr "Angle"
+
+#: templates/_strings.html:78 templates/_tree.html:67 templates/_tree.html:105
+msgid "Area/Perimeter"
+msgstr "Surface/Périmètre"
+
+#: templates/_strings.html:79
+msgid "XY"
+msgstr "XY"
+
+#: templates/_strings.html:81
+msgid "Bar"
+msgstr "Barre"
+
+#: templates/_strings.html:82
+msgid "Polar"
+msgstr "Polaire"
+
+#: templates/_strings.html:83
+msgid "Ternary"
+msgstr "Ternaire"
+
+#: templates/_strings.html:84
+msgid "Map"
+msgstr "Carte"
+
+#: templates/_strings.html:85
+msgid "Circular Chart"
+msgstr "Diagramme circulaire"
+
+#: templates/_strings.html:86
+msgid "Project"
+msgstr "Projet"
+
+#: templates/_strings.html:87
+msgid "Distance Measurements"
+msgstr "Mesures de distance"
+
+#: templates/_strings.html:88
+msgid "Angle Measurements"
+msgstr "Mesures d'angle"
+
+#: templates/_strings.html:89
+msgid "Area Measurements"
+msgstr "Mesures de surface"
+
+#: templates/_strings.html:90
+msgid "Uncalibrated Dataset!"
+msgstr "DataSet non calibré!"
+
+#: templates/_strings.html:91
+msgid "Assign an axes calibration to this dataset!"
+msgstr "Assignez un étalonnage d'axes à ce DataSet!"
+
+#: templates/_strings.html:92
+msgid "Invalid Project!"
+msgstr "Projet invalide !"
+
+#: templates/_strings.html:93
+msgid "Not a valid project file format!"
+msgstr "Format de fichier de projet invalide !"
+
+#: templates/_strings.html:94
+msgid "Could not load this project from the server:"
+msgstr "Impossible de charger ce projet depuis le serveur :"
+
+#: templates/_strings.html:95
+msgid "not found"
+msgstr "introuvable"
+
+#: templates/_strings.html:96
+msgid "Project Saved"
+msgstr "Projet enregistré"
+
+#: templates/_strings.html:97
+msgid "The project was saved on the server:"
+msgstr "Le projet a été enregistré sur le serveur :"
+
+#: templates/_strings.html:98
+msgid "Project Not Saved"
+msgstr "Projet non enregistré"
+
+#: templates/_strings.html:99
+msgid ""
+"The project could not be saved on the server. You can still download it "
+"with 'Download Project File'."
+msgstr ""
+"Le projet n'a pas pu être enregistré sur le serveur. Vous pouvez toujours"
+" le télécharger avec « Télécharger le fichier projet »."
+
+#: templates/_strings.html:100
+msgid "Project Exists"
+msgstr "Le projet existe déjà"
+
+#: templates/_strings.html:101
+msgid "A project with this name is already on the server. Replace it?"
+msgstr "Un projet portant ce nom existe déjà sur le serveur. Le remplacer ?"
+
+#: templates/_strings.html:102
+msgid "Replace"
+msgstr "Remplacer"
+
+#: templates/_strings.html:104
+msgid "of"
+msgstr "sur"
+
+#: templates/_strings.html:105
+msgid "Page"
+msgstr "Page"
+
+#: templates/_strings.html:107
+msgid "Erase the whole mask? This can't be undone."
+msgstr "Effacer tout le masque ? Cette action est irréversible."
+
+#: templates/_strings.html:110
+msgid "Yes"
+msgstr "Oui"
+
+#: templates/_strings.html:111
+msgid "No"
+msgstr "Non"
+
+#: templates/_strings.html:112
+msgid "Delete Point Tuple"
+msgstr "Supprimer le n-uplet de points"
+
+#: templates/_strings.html:113
+msgid "Delete all points in the tuple?"
+msgstr "Supprimer tous les points de ce n-uplet ?"
+
+#: templates/_strings.html:114 templates/_strings.html:117
+msgid "Delete Group"
+msgstr "Supprimer le groupe"
+
+#: templates/_strings.html:115
+msgid "Delete all points in deleted groups?"
+msgstr "Supprimer tous les points des groupes supprimés ?"
+
+#: templates/_strings.html:119
+msgid "new tuple"
+msgstr "nouveau n-uplet"
+
+#: templates/_strings.html:120
+msgid "Template Matching"
+msgstr "Correspondance de modèles"
+
+#: templates/_toolbars.html:22
+msgid "Load Image/PDF"
+msgstr "Charger une image/un PDF"
+
+#: templates/_toolbars.html:25
+msgid "Save Project"
+msgstr "Enregistrer le projet"
+
+#: templates/_toolbars.html:28
+msgid "Add Axes Calibration"
+msgstr "Ajouter une calibration d'axes"
+
+#: templates/_toolbars.html:39
+msgid "View Keyboard Shortcuts"
+msgstr "Voir les Raccourcis du Clavier"
+
+#: templates/_tree.html:36
+msgid "Add Calibration"
+msgstr "Ajouter le calibrage"
+
+#: templates/_tree.html:37
+msgid "Remove Grid"
+msgstr "Supprimer la Grille"
+
+#: templates/_tree.html:38
+msgid "Import Calibration"
+msgstr "Importer le calibrage"
+
+#: templates/_tree.html:39
+msgid "Export Calibration"
+msgstr "Export calibrage"
+
+#: templates/_tree.html:47
+msgid "Delete"
+msgstr "Supprimer"
+
+#: templates/_tree.html:55
+msgid "Export All Data"
+msgstr "Exporter toutes les données"
+
+#: templates/_tree.html:58
+msgid "Clear All Data"
+msgstr "Effacer toutes les données"
+
+#: templates/_tree.html:75
+msgid "Display Color"
+msgstr "Couleur d'affichage"
+
+#: templates/_tree.html:78
+#, fuzzy
+msgid "Duplicate Dataset"
+msgstr "Supprimer le Dataset"
+
+#: templates/_tree.html:80
+msgid "Edit Point Groups"
+msgstr "Modifier les groupes de points"
+
+#: templates/_tree.html:81 templates/_tree.html:92 templates/_tree.html:100
+#: templates/_tree.html:109
+msgid "View Data"
+msgstr "Voir les Données"
+
+#: templates/_tree.html:82
+msgid "Clear Data"
+msgstr "Effacer les données"
+
+#: templates/_tree.html:83
+msgid "Data Points"
+msgstr "Points de Données"
+
+#: templates/_tree.html:91 templates/_tree.html:99 templates/_tree.html:108
+msgid "Clear All"
+msgstr "Effacer Tout"
+
+#~ msgid "Download .CSV"
+#~ msgstr "Télécharger .CSV"
+
+#~ msgid "Export to Plotly"
+#~ msgstr "Exporter vers Plotly"
+
+#~ msgid "Plotly*"
+#~ msgstr "Graphique dans Plotly *"
+
+#~ msgid "Plotly"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "The AI Assist (server side backend) "
+#~ "is proprietary software owned by "
+#~ "Automeris LLC."
+#~ msgstr ""
+#~ "L'assistant IA (backend côté serveur) "
+#~ "est un logiciel propriétaire appartenant "
+#~ "à Automeris LLC."
+
+#~ msgid "AI Assist (Experimental)"
+#~ msgstr "Assistant IA (expérimental)"
+
+#~ msgid ""
+#~ "AI assist is an experimental feature "
+#~ "that uses state-of-the-art "
+#~ "multimodal AI models on your image "
+#~ "to auto detect axes information and "
+#~ "datasets. This feature is under active"
+#~ " development and more capabilities will "
+#~ "be added soon."
+#~ msgstr ""
+#~ "L'assistant IA est une fonctionnalité "
+#~ "expérimentale qui utilise des modèles "
+#~ "d'IA multimodaux de pointe sur votre "
+#~ "image afin de détecter automatiquement "
+#~ "les informations d'axes et les jeux "
+#~ "de données. Cette fonctionnalité est en"
+#~ " développement actif et de nouvelles "
+#~ "capacités seront bientôt ajoutées."
+
+#~ msgid "Click run to attempt auto-generating Axes and Datasets for your image."
+#~ msgstr ""
+#~ "Cliquez sur Exécuter pour tenter de "
+#~ "générer automatiquement les axes et les"
+#~ " jeux de données de votre image."
+
+#~ msgid "Quota used:"
+#~ msgstr "Quota utilisé :"
+
+#~ msgid "AI Assist"
+#~ msgstr "Assistant IA"
+
+#~ msgid "AI Assist failed! Please try again later."
+#~ msgstr "Échec de l'assistant IA ! Veuillez réessayer plus tard."
+
+#~ msgid "Autogenerate Calibration and Datasets (Experimental)"
+#~ msgstr ""
+#~ "Générer automatiquement la calibration et "
+#~ "les jeux de données (expérimental)"
+
+#~ msgid "Licenses:"
+#~ msgstr "Licences :"
+

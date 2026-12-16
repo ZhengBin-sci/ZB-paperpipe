@@ -1,0 +1,1615 @@
+
+
+<!DOCTYPE html>
+<!--
+    WebPlotDigitizer - web based chart data extraction software (and more)
+
+    Copyright (C) 2026 Ankit Rohatgi
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU Affero General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU Affero General Public License for more details.
+
+    You should have received a copy of the GNU Affero General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>
+-->
+<html>
+
+
+
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="Description" content="DSHPlot v0.10 - Web-basiertes Werkzeug zum Extrahieren von numerischen Daten aus Aufzeichnungen und Bildern." />
+    <meta name="Keywords" content="Plot, Digitizer, WebPlotDigitizer, Ankit Rohatgi, Extract Data, Convert Plots, XY, Polar, Ternary, Map, HTML5" />
+    <meta name="Author" content="Ankit Rohatgi" />
+    <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="pragma" content="no-cache" />
+    <meta http-equiv="expires" content="-1" />
+    <title>DSHPlot v0.10</title>
+    <link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="styles/styles.css" type="text/css" media="screen" />
+    <link rel="stylesheet" href="styles/widgets.css" type="text/css" media="screen" />
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+    
+<!-- Individual, uncompressed javascript files -->
+<script src="javascript/controllers/appData.js"></script>
+<script src="javascript/controllers/autoDetection.js"></script>
+<script src="javascript/controllers/axesCalibration.js"></script>
+<script src="javascript/controllers/browserInfo.js"></script>
+<script src="javascript/controllers/colorPicker.js"></script>
+<script src="javascript/controllers/datasetManagement.js"></script>
+<script src="javascript/controllers/fileManager.js"></script>
+<script src="javascript/controllers/gridDetection.js"></script>
+<script src="javascript/controllers/i18n.js"></script>
+<script src="javascript/controllers/imageEditing.js"></script>
+<script src="javascript/controllers/imageManager.js"></script>
+<script src="javascript/controllers/manualDetection.js"></script>
+<script src="javascript/controllers/measurements.js"></script>
+<script src="javascript/controllers/pageManager.js"></script>
+<script src="javascript/controllers/undoManager.js"></script>
+<script src="javascript/controllers/utils.js"></script>
+<script src="javascript/core/autoDetection.js"></script>
+<script src="javascript/core/axes/bar.js"></script>
+<script src="javascript/core/axes/circularChartRecorder.js"></script>
+<script src="javascript/core/axes/image.js"></script>
+<script src="javascript/core/axes/map.js"></script>
+<script src="javascript/core/axes/polar.js"></script>
+<script src="javascript/core/axes/ternary.js"></script>
+<script src="javascript/core/axes/xy.js"></script>
+<script src="javascript/core/calibration.js"></script>
+<script src="javascript/core/color.js"></script>
+<script src="javascript/core/colorAnalysis.js"></script>
+<script src="javascript/core/connectedPoints.js"></script>
+<script src="javascript/core/curve_detection/averagingWindow.js"></script>
+<script src="javascript/core/curve_detection/averagingWindowCore.js"></script>
+<script src="javascript/core/curve_detection/averagingWindowWithStepSize.js"></script>
+<script src="javascript/core/curve_detection/barExtraction.js"></script>
+<script src="javascript/core/curve_detection/blobdetector.js"></script>
+<script src="javascript/core/curve_detection/customIndependents.js"></script>
+<script src="javascript/core/curve_detection/xStepWithInterpolation.js"></script>
+<script src="javascript/core/dataProviders.js"></script>
+<script src="javascript/core/numberFormat.js"></script>
+<script src="javascript/core/dataset.js"></script>
+<script src="javascript/core/dateConversion.js"></script>
+<script src="javascript/core/gridDetectionCore.js"></script>
+<script src="javascript/core/inputParser.js"></script>
+<script src="javascript/core/mathFunctions.js"></script>
+<script src="javascript/core/plotData.js"></script>
+<script src="javascript/core/point_detection/templateMatcherAlgo.js"></script>
+<script src="javascript/core/rle.js"></script>
+<script src="javascript/main.js"></script>
+<script src="javascript/services/args.js"></script>
+<script src="javascript/services/cloud.js"></script>
+<script src="javascript/services/serverProjects.js"></script>
+<script src="javascript/services/compression.js"></script>
+<script src="javascript/services/dataExport.js"></script>
+<script src="javascript/services/download.js"></script>
+<script src="javascript/services/events.js"></script>
+<script src="javascript/services/log.js"></script>
+<script src="javascript/services/matWriter.js"></script>
+<script src="javascript/services/plotly.js"></script>
+<script src="javascript/services/prefs.js"></script>
+<script src="javascript/services/saveResume.js"></script>
+<script src="javascript/services/scriptInjection.js"></script>
+<script src="javascript/services/tableExport.js"></script>
+<script src="javascript/services/xlsxWriter.js"></script>
+<script src="javascript/services/zipWriter.js"></script>
+<script src="javascript/tools/base/boundingBoxTool.js"></script>
+<script src="javascript/tools/algoInputTools.js"></script>
+<script src="javascript/tools/axesCalibrationTools.js"></script>
+<script src="javascript/tools/colorPickerTools.js"></script>
+<script src="javascript/tools/graphicsHelper.js"></script>
+<script src="javascript/tools/gridDetectionTools.js"></script>
+<script src="javascript/tools/imageEditingTools.js"></script>
+<script src="javascript/tools/imageOps.js"></script>
+<script src="javascript/tools/keyCodes.js"></script>
+<script src="javascript/tools/manualDetectionTools.js"></script>
+<script src="javascript/tools/maskTools.js"></script>
+<script src="javascript/tools/measurementTools.js"></script>
+<script src="javascript/widgets/calibrateAxesDialog.js"></script>
+<script src="javascript/widgets/dataTable.js"></script>
+<script src="javascript/widgets/graphicsWidget.js"></script>
+<script src="javascript/widgets/layoutManager.js"></script>
+<script src="javascript/widgets/pointGroups.js"></script>
+<script src="javascript/widgets/popups.js"></script>
+<script src="javascript/widgets/sidebars.js"></script>
+<script src="javascript/widgets/toolbars.js"></script>
+<script src="javascript/widgets/tree.js"></script>
+<script src="javascript/widgets/webcam.js"></script>
+<script src="javascript/widgets/tooltip.js"></script>
+<script src="javascript/widgets/zoom.js"></script>
+
+
+    <!-- thirdparty -->
+    <script type="module" src="node_modules/pdfjs-dist/build/pdf.min.mjs"></script>
+    <script src="node_modules/tarballjs/tarball.js"></script>
+</head>
+
+<body>
+
+    <div id="loadingCurtain" style="position: absolute; top: 0px; left: 0px; z-index: 100; width: 100%; height: 100%; background-color: white;">
+        Bitte warten, Anwendung wird geladen...
+        <br />
+        <br />
+        Probleme beim Laden? Bitte stellen Sie sicher, dass eine akutelle Verion von Google Chrome, Firefox, Safari oder Microsoft Edge installiert ist.
+    </div>
+
+    <div id="wpd-tooltip"></div>
+
+    <div id="allContainer">
+        <!-- toolbar + graphics -->
+        <div id="mainContainer">
+            <div id="topContainer">
+                <div style="display: inline-block; width: 170px; text-align: center; padding-top: 9px;">
+
+                    <img src="images/icon/icon.svg" width="18" height="18" style="vertical-align: middle; filter: brightness(0) invert(1);" />
+
+                    <a href="#" onclick="wpd.popup.show('helpWindow'); return false;" title="Acknowledgements" style="text-decoration: none; color: white; vertical-align: middle; font-size: 13px;">Acknowledge</a>
+                </div>
+                <div id="menuButtonsContainer">
+
+<div class="wpd-menu">
+    <div class="wpd-menu-header">Datei</div>
+    <div class="wpd-menu-dropdown">
+        <ul>
+            <li onclick="wpd.popup.show('loadNewImage');">Bild(er)/PDF(s) laden</li>
+            <li onclick="wpd.saveResume.load();">Projekt von Festplatte laden</li>
+            
+            <li onclick="wpd.serverProjects.showList();">Projekt vom Server laden</li>
+            
+            <li onclick="wpd.saveResume.save();">Projekt auf Festplatte speichern</li>
+            
+        </ul>
+    </div>
+</div>
+
+<div class="wpd-menu">
+    <div class="wpd-menu-header">Hilfe</div>
+    <div class="wpd-menu-dropdown">
+        <ul>
+            <li id="wpd-helpmenu-about" onclick="wpd.popup.show('helpWindow');">Über WebPlotDigitizer</li>
+            
+            <li id="wpd-helpmenu-manual" onclick="window.open('/docs/', '_blank');">Benutzerhandbuch</li>
+            <li id="wpd-helpmenu-issues" onclick="window.open('https://github.com/automeris-io/WebPlotDigitizer/issues', '_blank');">Probleme melden</li>
+            
+        </ul>
+    </div>
+</div>
+
+
+<div class="wpd-menu">
+    <div class="wpd-menu-header"><span title="Sprache"><i class="bi bi-translate"></i></span></div>
+    <div class="wpd-menu-dropdown">
+        <ul>
+            <li onclick="wpd.switchLanguage('en_US');">English</li>
+            <li onclick="wpd.switchLanguage('zh_CN');">简体中文</li>
+            <li onclick="wpd.switchLanguage('fr_FR');">Français</li>
+            <li onclick="wpd.switchLanguage('de_DE');">Deutsch</li>
+            <li onclick="wpd.switchLanguage('ru');">Русский</li>
+            <li onclick="wpd.switchLanguage('ja');">日本語</li>
+        </ul>
+    </div>
+</div>
+
+
+</div>
+
+
+                <div id="topToolbarContainer">
+                    <!-- controls that show on top -->
+                    <div style="position:relative;">
+                        <!-- Extra toolbars go here -->
+                        
+
+<div id="quick-actions-toolbar" class="toolbar permanent-toolbar">
+    <p>
+        <button onclick="wpd.popup.show('loadNewImage');" class="toolbar-button has-tooltip" data-tooltip="Bild/PDF laden">
+            <i class="bi-image"></i> <span class="toolbar-button-label"></span>
+        </button>
+        <button onclick="wpd.saveResume.save();" class="toolbar-button has-tooltip" data-tooltip="Projekt speichern">
+            <i class="bi-save"></i> <span class="toolbar-button-label"></span>
+        </button>
+        <button onclick="wpd.calibrateAxesDialog.open();" class="toolbar-button has-tooltip" data-tooltip="Achsenkalibrierung hinzufügen">
+            <i class="bi-plus-square"></i> <span class="toolbar-button-label"></span>
+        </button>
+        <button onclick="wpd.dataSeriesManagement.showAddDataset();" class="toolbar-button has-tooltip" data-tooltip="Datensatz hinzufügen">
+            <i class="bi-database-add"></i> <span class="toolbar-button-label"></span>
+        </button>
+    </p>
+</div>
+
+<!-- Adjust Points Toolbar -->
+<div id="adjustDataPointsToolbar" class="toolbar">
+    <p><input type="button" value="Tastaturbefehle anzeigen" onclick="wpd.popup.show('adjust-data-points-keyboard-shortcuts-window');" /></p>
+</div>
+                    </div>
+                </div>
+
+                <div style="display: inline-block; text-align: right; padding-top: 9px; padding-right: 14px; white-space: nowrap; flex: 0 0 auto;">
+                    <button type="button" onclick="wpd.graphicsWidget.rotateCounterClockwise();" class="toolbar-button has-tooltip" data-tooltip="90° gegen den Uhrzeigersinn drehen">
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                    </button>
+                    <button type="button" onclick="wpd.graphicsWidget.rotateClockwise();" class="toolbar-button has-tooltip" data-tooltip="90° im Uhrzeigersinn drehen">
+                        <i class="bi bi-arrow-clockwise"></i>
+                    </button>
+                    <button type="button" onclick="wpd.graphicsWidget.zoomIn();" class="toolbar-button has-tooltip" data-tooltip="Vergrößern (Strg/Cmd+Scrollen)">+</button>
+                    <button type="button" onclick="wpd.graphicsWidget.zoomOut();" class="toolbar-button has-tooltip" data-tooltip="Verkleinern (Strg/Cmd+Scrollen)">-</button>
+                    <button type="button" onclick="wpd.graphicsWidget.zoom100perc();" class="toolbar-button has-tooltip" data-tooltip="Originalgröße anzeigen">100%</button>
+                    <button type="button" onclick="wpd.graphicsWidget.zoomFit();" class="toolbar-button has-tooltip" data-tooltip="Bild an Bildschirm anpassen">passen</button>
+                    <button onclick="wpd.graphicsWidget.toggleExtendedCrosshairBtn();" class="toolbar-button has-tooltip" style="background-image: url('images/crosshair.png'); background-repeat: no-repeat; background-position: center;" id="extended-crosshair-btn" data-tooltip="Erweitertes Fadenkreuz umschalten">&nbsp;</button>
+                </div>
+
+            </div>
+
+            <div style="display: flex;">
+                <div id="left-side-container" style="width:200px; flex: 0 0 169px;">
+                    <!-- tree control -->
+                    
+
+<div style="display: flex; flex-direction: column; width: 168px; max-height:100%;">
+    <div id="tree-container" style="flex: 1; overflow-y: auto; outline:none;" tabindex="1">
+        <!-- tree -->
+    </div>
+
+    <!-- tree widgets -->
+    <div id="image-item-tree-widget" class="tree-widget" style="flex: 0 0 100px;">
+        <p class="sidebar-title">Bild</p>
+        <center>
+            <p><input type="button" value="Bildinformationen" style="width:150px;" onclick="wpd.imageEditing.showImageInfo();" /></p>
+        </center>
+    </div>
+
+    <div id="axes-group-tree-widget" class="tree-widget" style="flex: 0 0 100px;">
+        <p class="sidebar-title">Achsen</p>
+        <center>
+            <p><input type="button" value="Kalibrierung hinzufügen" style="width:150px;" onclick="wpd.alignAxes.addCalibration();" /></p>
+            <p><input type="button" value="Gitter entfernen" style="width:150px;" onclick="wpd.gridDetection.start();" /></p>
+            <!-- <p><input type="button" value="Kalibrierung importieren" style="width:150px;"/></p> -->
+            <!-- <p><input type="button" value="Kalibrierung exportieren" style="width:150px;"/></p> -->
+        </center>
+    </div>
+
+    <div id="axes-item-tree-widget" class="tree-widget" style="flex: 0 0 100px;">
+        <p class="sidebar-title">Achsen</p>
+        <center>
+            <p><input type="button" value="Umbenennen" style="width:150px;" onclick="wpd.alignAxes.showRenameAxes();" /></p>
+            <p><input type="button" value="Löschen" style="width:150px;" onclick="wpd.alignAxes.deleteCalibration();" /></p>
+        </center>
+    </div>
+
+    <div id="dataset-group-tree-widget" class="tree-widget" style="flex: 0 0 130px;">
+        <p class="sidebar-title">Datensätze</p>
+        <center>
+            <p><input type="button" value="Datensatz hinzufügen" style="width:150px;" onclick="wpd.dataSeriesManagement.showAddDataset();" /></p>
+            <p><input type="button" value="Alle Daten exportieren" style="width:150px;" onclick="wpd.dataExport.show();" /></p>
+        </center>
+        <center>
+            <p><input type="button" value="Alle Daten löschen" style="width:150px;" onclick="wpd.dataSeriesManagement.clearAllDatasets();" /></p>
+        </center>
+    </div>
+
+    <div id="measurement-group-tree-widget" class="tree-widget" style="flex: 0 0 100px;">
+        <p class="sidebar-title">Maße</p>
+        <center>
+            <p><input type="button" value="Entfernung" style="width:150px;" onclick="wpd.tree.addMeasurement(wpd.measurementModes.distance);" /></p>
+            <p><input type="button" value="Winkel" style="width:150px;" onclick="wpd.tree.addMeasurement(wpd.measurementModes.angle);" /></p>
+            <p><input type="button" value="Fläche/Umfang" style="width:150px;" onclick="wpd.tree.addMeasurement(wpd.measurementModes.area);" /></p>
+        </center>
+    </div>
+
+    <div id="dataset-item-tree-widget" class="tree-widget" style="flex: 0 0 100px;">
+        <p class="sidebar-title">Datensatz</p>
+        <center>
+            <p>Achsen: <select id="dataset-item-axes-select" style="min-width:100px; max-width:150px;" onchange="wpd.dataSeriesManagement.changeAxes(this.value);"></select></p>
+            <p><input type="button" value="Anzeigefarbe" style="width: 150px;" id="dataset-display-color-picker-button" onclick="wpd.dataSeriesManagement.startColorPicker();" /></p>
+            <div id="dataset-display-color-picker-container"></div>
+        <p><input type="button" value="Datensatz umbenennen" style="width:150px;" onclick="wpd.dataSeriesManagement.showRenameDataset();" /></p>
+        <p><input type="button" value="Duplicate Dataset" style="width:150px;" onclick="wpd.dataSeriesManagement.duplicateDataset();" /></p>
+        <p><input type="button" value="Datensatz löschen" style="width:150px;" onclick="wpd.dataSeriesManagement.deleteDataset();" /></p>
+            <p><input type="button" value="Punktgruppen bearbeiten" id="dataset-edit-point-groups-button" style="width: 150px;" onclick="wpd.pointGroups.showSettingsPopup();" /></p>
+            <p><input type="button" value="Daten anzeigen" style="width:150px;" onclick="wpd.dataTable.showTable();" /></p>
+            <p><input type="button" value="Daten löschen" style="width:150px;" onclick="wpd.acquireData.clearAll();" /></p>
+            <p>Datenpunkte: <span class="data-point-counter">0</span></p>
+        </center>
+    </div>
+
+    <div id="distance-item-tree-widget" class="tree-widget" style="flex: 0 0 100px;">
+        <p class="sidebar-title">Entfernung</p>
+        <center>
+            <p>Achsen: <select id="distance-item-axes-select" style="min-width:100px; max-width:150px;" onchange="wpd.measurement.changeAxes(this.value);"></select></p>
+            <p><input type="button" value="Alle löschen" style="width:150px;" onclick="wpd.measurement.clearAll();" /></p>
+            <p><input type="button" value="Daten anzeigen" style="width:150px;" onclick="wpd.dataTable.showDistanceData();" /></p>
+        </center>
+    </div>
+
+    <div id="angle-item-tree-widget" class="tree-widget" style="flex: 0 0 100px;">
+        <p class="sidebar-title">Winkel</p>
+        <center>
+            <p><input type="button" value="Alle löschen" style="width:150px;" onclick="wpd.measurement.clearAll();" /></p>
+            <p><input type="button" value="Daten anzeigen" style="width:150px;" onclick="wpd.dataTable.showAngleData();" /></p>
+        </center>
+    </div>
+
+    <div id="area-item-tree-widget" class="tree-widget" style="flex: 0 0 100px;">
+        <p class="sidebar-title">Fläche/Umfang</p>
+        <center>
+            <p>Achsen: <select id="area-item-axes-select" style="min-width:100px; max-width:150px;" onchange="wpd.measurement.changeAxes(this.value);"></select></p>
+            <p><input type="button" value="Alle löschen" style="width:150px;" onclick="wpd.measurement.clearAll();" /></p>
+            <p><input type="button" value="Daten anzeigen" style="width:150px;" onclick="wpd.dataTable.showAreaData();" /></p>
+        </center>
+    </div>
+
+</div>
+                </div>
+
+                <div id="graphicsContainer" style="flex: 1;">
+                    <!-- the main canvas goes here -->
+                    <div id="canvasDiv" style="position:relative;">
+                        <canvas id="mainCanvas" class="canvasLayers" style="z-index:1;"></canvas>
+                        <canvas id="dataCanvas" class="canvasLayers" style="z-index:2;"></canvas>
+                        <canvas id="drawCanvas" class="canvasLayers" style="z-index:3;"></canvas>
+                        <canvas id="hoverCanvas" class="canvasLayers" style="z-index:4;"></canvas>
+                        <canvas id="topCanvas" class="canvasLayers" style="z-index:5;"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div id="bottomContainer">
+                <div id="bottomNavbarContainer">
+
+<!-- Image and Page navigation bar -->
+<div id="imageAndPageNavbar">
+    <span class="files" hidden>Bild: </span>
+    <div class="files" hidden><select id="image-file-select" style="width:100%;" onchange="wpd.appData.getFileManager().switch(this.value);"></select></div>
+    <div id="navSeparator" hidden></div>
+    <span class="paged" hidden>Seite: </span>
+    <div class="paged" hidden><select id="image-page-nav-select" style="width:100%;" onchange="wpd.appData.getPageManager().switch(this.value);"></select></div>
+    <div class="paged" hidden><input type="button" value="Zurück" style="width:100px;" onclick="wpd.appData.getPageManager().previous();" /></div>
+    <div class="paged" hidden><input type="button" value="Weiter" style="width:100px;" onclick="wpd.appData.getPageManager().next();" /></div>
+    <div class="paged" hidden><input type="button" value="Seitenbeschriftungen" style="width:100px;" onclick="wpd.popup.show('image-page-relabel-popup');" /></div>
+</div></div>
+            </div>
+        </div>
+
+        <!-- sidebar + zoom -->
+        <div id="sidebarContainer">
+            <!-- zoom window goes here -->
+            <div style="position:relative;" id="zoomDiv">
+                <canvas id="zoomCanvas" class="zoomLayers" width=250 height=250 style="position:relative; top: 0px; left: 0px; z-index:1;"></canvas>
+                <canvas id="zoomCrossHair" class="zoomLayers" width=250 height=250 style="position:absolute; top: 0px; left: 0px; z-index:2; background:transparent;"></canvas>
+                <div id="cursorPosition" style="position:relative;">
+                    [<span id="mousePosition"></span>]
+                </div>
+                <div id="zoom-hint">Tipp: Den ausgewählten Punkt mit den Pfeiltasten verschieben (Umschalt: schneller, Hineinzoomen: feiner)</div>
+            </div>
+
+            <div id="zoom-settings-container">
+                <button id="zoom-settings-button" class="has-tooltip" onclick="wpd.zoomView.showSettingsWindow();" data-tooltip="Zoom-Einstellungen ändern">
+                    <i class="bi bi-gear-fill"></i>
+                </button>
+            </div>
+
+            <div style="position:relative;" id="sidebarControlsContainer">
+                <!-- side bars go here -->
+                
+
+<!-- axes calibration -->
+<div id="axes-calibration-sidebar" class="sidebar">
+    <p class="sidebar-title">Achsenkalibrierung</p>
+    <p>Klicken Sie auf Punkte um sie auswählen und nutzen Sie die Cursor-Tasten um Positionen anpassen. Verwenden Sie Shift + Pfeil für schnellere Bewegung. Klicken Sie auf abgeschlossen, wenn Sie fertig sind.</p>
+    <p align="center"><input type="button" value="Komplett!" style="width: 120px;" onclick="wpd.alignAxes.getCornerValues();" /></p>
+</div>
+
+<!-- acquire data -->
+<div id="acquireDataSidebar" class="sidebar">
+    <p class="sidebar-title">Manuelle Extraktion</p>
+    <p>
+        <input type="button" value="Punkt hinzufügen (A)" onclick="wpd.acquireData.manualSelection();" style="width:115px;" id="manual-select-button">
+        <input type="button" value="Punkt anpassen (S)" onClick="wpd.acquireData.adjustPoints();" style="width: 115px;" id="manual-adjust-button">
+    </p>
+    <p>
+        <input type="button" value="Punkt löschen (D)" onclick="wpd.acquireData.deletePoint();" style="width: 115px;" id="delete-point-button">
+        <input type="button" value="Beschriftungen bearbeiten (E)" id="edit-data-labels" onclick="wpd.acquireData.editLabels();" style="display: none; width: 115px;">
+    </p>
+    <br />
+    <p class="sidebar-title">Automatische Extraktion</p>
+    <p>Maske <input type="button" value="Box" style="width:50px;" onclick="wpd.dataMask.markBox();" id="box-mask"><input type="button" value="Stift" style="width:45px;" onClick="wpd.dataMask.markPen();" id="pen-mask"><input type="button" value="Löschen" style="width:50px;" onClick="wpd.dataMask.eraseMarks();" id="erase-mask"><input type="button" value="Ansicht" style="width:40px;" onclick="wpd.dataMask.viewMask();" id="view-mask" /></p>
+    <div id="mask-erase-container" class="sidebar-extras">
+        <p align="center">Breite <input type="range" id="eraseThickness" min="1" max="150" value="20" style="width:100px;" oninput="document.getElementById('eraseThicknessValue').value = this.value;"> <input type="number" id="eraseThicknessValue" min="1" max="150" value="20" style="width:50px;" oninput="wpd.dataMask.setStrokeWidth('eraseThickness', this.value);"></p>
+        <p align="center"><input type="button" id="clearMaskBtn" value="Alle löschen" style="width:80px;" onclick="wpd.dataMask.confirmClearMask();" /></p>
+    </div>
+    <div id="mask-paint-container" class="sidebar-extras">
+        <p align="center">Breite <input type="range" id="paintThickness" min="1" max="150" value="20" style="width:100px;" oninput="document.getElementById('paintThicknessValue').value = this.value;"> <input type="number" id="paintThicknessValue" min="1" max="150" value="20" style="width:50px;" oninput="wpd.dataMask.setStrokeWidth('paintThickness', this.value);"></p>
+    </div>
+    <hr />
+    <p>Farbe
+        <button id="color-button" onclick="wpd.colorPicker.startPicker();" style="width: 25px;" class="has-tooltip" data-tooltip="Eine Farbe aus dem Bild auswählen">
+            <i class="bi bi-eyedropper"></i>
+        </button>
+
+        <select id="color-detection-mode-select" onchange="wpd.colorPicker.changeDetectionMode();">
+            <option value="fg">Vordergrund</option>
+            <option value="bg">Hintergrund</option>
+        </select>
+    </p>
+    <div id="dataset-color-picker-container"></div>
+    <p>Entfernung <input type="text" size="3" id="color-distance-value" onchange="wpd.colorPicker.changeColorDistance();" />
+        <input type="button" value="Filterfarben" onclick="wpd.colorPicker.testColorDetection();" style="width: 90px;">
+    </p>
+    <hr />
+    <p>Algorithmus
+        <select id="auto-extract-algo-name" onchange="wpd.algoManager.applyAlgoSelection();"></select>
+    </p>
+    <div id="algo-parameter-container" style="margin-left: 10px; margin-top: 5px;"></div>
+    <div id="template-matcher-controls" class="algo-controls">
+        <p>
+            Vorlage
+            <button id="template-selection-point-btn" onclick="wpd.algoManager.selectTemplate('point');">Punkt</button>
+            <button id="template-selection-box-btn" onclick="wpd.algoManager.selectTemplate('box');">Box</button>
+        </p>
+    </div>
+    <div id="custom-indeps-controls" class="algo-controls">
+        <p>
+            <button onclick="wpd.algoManager.getCustomXValues();">Benutzerdefinierte X-Werte festlegen</button>
+        </p>
+    </div>
+    <p style="margin-top: 5px;">
+        <input type="button" value="Starten" id="algo-run-btn" style="width:40px;" onclick="wpd.algoManager.run();" />
+    </p>
+    <div id="point-groups-controls" hidden>
+        <br />
+        <p class="sidebar-title">Punktgruppen</p>
+        <p>Aktuelles Tupel: <span id="current-point-tuple-index" style="font-weight: bold;"></span></p>
+        <p>Aktuelle Gruppe: <span id="current-point-group-name" style="font-weight: bold;"></span></p>
+        <p>
+            <input type="button" value="Vorherige Gruppe (,)" onclick="wpd.pointGroups.previousGroup();" style="width: 115px;">
+            <input type="button" value="Nächste Gruppe (.)" onclick="wpd.pointGroups.nextGroup();" style="width: 115px;">
+        </p>
+    </div>
+    <div id="value-overrides-controls" hidden>
+        <br />
+        <p class="sidebar-title">Überschreibungen</p>
+        <p>
+            <input type="button" value="Werte überschreiben (R)" id="override-data-values" style="width: 140px;">
+            <span id="overridden-data-indicator" hidden>&#8682;</span>
+        </p>
+    </div>
+</div>
+
+<!-- color picker -->
+<div id="color-picker-widget" class="sidebar-extras">
+    <p>RGB: </p>
+    <div style="float: right; position: absolute; top: 2px; right: 2px;">
+        <button onclick="wpd.colorSelectionWidget.closePicker();">X</button>
+    </div>
+    <p>
+        <input type="text" size="3" value="255" id="color-picker-red" onchange="wpd.colorSelectionWidget.setColor();" />,
+        <input type="text" size="3" value="255" id="color-picker-green" onchange="wpd.colorSelectionWidget.setColor();" />,
+        <input type="text" size="3" value="255" id="color-picker-blue" onchange="wpd.colorSelectionWidget.setColor();" />
+    </p>
+    <p>Dominante Farben:</p>
+    <div id="color-picker-dominant-colors"></div>
+</div>
+
+<!-- edit image -->
+<div id="editImageToolbar" class="sidebar">
+    <p align="center"><b>Bild bearbeiten</b></p>
+    <p align="center"><input type="button" value="H. Spiegeln" style="width: 75px;" onclick="hflip();"><input type="button" value="V. Spiegeln" style="width: 75px;" onClick="vflip();"></p>
+    <p align="center"><input type="button" value="Zuschneiden" style="width: 150px;" onclick="cropPlot();"></p>
+    <p align="center"><input type="button" value="Wiederherstellen" style="width: 150px;" onclick="restoreOriginalImage();"></p>
+    <p align="center"><input type="button" value="Als .PNG speichern" style="width: 150px;" onclick="savePNG();"></p>
+</div>
+
+<!-- distance measurement -->
+<div id="measure-distances-sidebar" class="sidebar">
+    <p class="sidebar-title">Distanzen messen</p>
+    <p>
+        <input type="button" value="Paar hinzufügen (A)" style="width: 115px;" id="add-pair-button" onclick="wpd.measurement.addItem();" />
+        <input type="button" value="Paar löschen (D)" style="width: 115px;" id="delete-pair-button" onclick="wpd.measurement.deleteItem();" />
+    </p>
+</div>
+
+<!-- angle measurement -->
+<div id="measure-angles-sidebar" class="sidebar">
+    <p class="sidebar-title">Winkel messen</p>
+    <p>
+        <input type="button" value="Winkel hinzufügen (A)" style="width: 115px;" id="add-angle-button" onclick="wpd.measurement.addItem();" />
+        <input type="button" value="Winkel löschen (D)" style="width: 115px;" id="delete-angle-button" onclick="wpd.measurement.deleteItem();" />
+    </p>
+</div>
+
+<!-- distance measurement -->
+<div id="measure-area-sidebar" class="sidebar">
+    <p class="sidebar-title">Fläche/Umfang messen</p>
+    <p align="center"><input type="button" value="Polygon hinzufügen (A)" style="width: 145px;" id="add-polygon-button" onclick="wpd.measurement.addItem();" /></p>
+    <p align="center"><input type="button" value="Polygon löschen (D)" style="width: 145px;" id="delete-polygon-button" onclick="wpd.measurement.deleteItem();" /></p>
+    <br />
+    <p><span id="add-polygon-info">Drücken Sie Enter oder Esc, um das Polygon abzuschließen</span></p>
+</div>
+
+
+<!-- open path measurement -->
+<div id="measure-open-path-sidebar" class="sidebar">
+    <p class="sidebar-title">Pfad ausmessen</p>
+    <p>
+        <input type="button" value="Pfad hinzufügen (A)" style="width: 115px;" id="add-open-path-button" onclick="wpd.measurement.addItem();" />
+        <input type="button" value="Pfad löschen (D)" style="width: 115px;" id="delete-open-path-button" onclick="wpd.measurement.deleteItem();" />
+    </p>
+</div>
+
+<!-- closed path measurement -->
+<div id="measure-closed-path-sidebar" class="sidebar">
+    <p class="sidebar-title">Geschlossene Strecke messen</p>
+    <p>
+        <input type="button" value="Pfad hinzufügen (A)" style="width: 115px;" id="add-closed-path-button" onclick="wpd.measurement.addItem();" />
+        <input type="button" value="Pfad löschen (D)" style="width: 115px;" id="delete-closed-path-button" onclick="wpd.measurement.deleteItem();" />
+    </p>
+</div>
+
+<!-- grid detection -->
+<div id="grid-detection-sidebar" class="sidebar">
+    <p class="sidebar-title">Erkennungsraster</p>
+    <p>
+        Maske
+        <input type="button" value="Box" style="width: 60px;" id="grid-mask-box" onclick="wpd.gridDetection.markBox();" />
+        <input type="button" value="Löschen" style="width: 60px;" id="grid-mask-clear" onclick="wpd.gridDetection.clearMask();" />
+        <input type="button" value="Ansicht" style="width: 60px;" id="grid-mask-view" onclick="wpd.gridDetection.viewMask();" />
+    </p>
+    <hr />
+    <p>
+        Farbe
+        <input type="button" value="Wählen" style="width: 60px;" id="grid-color-picker-button" onclick="wpd.gridDetection.startColorPicker();" />
+        <input type="text" value="10" style="width: 60px;" id="grid-color-distance" onchange="wpd.gridDetection.changeColorDistance();" />
+        <input type="button" value="Test" style="width: 60px;" id="grid-color-test" onclick="wpd.gridDetection.testColor();" />
+    </p>
+    <div id="grid-color-picker-container"></div>
+    <p align="center"><input type="checkbox" id="grid-background-mode" checked onchange="wpd.gridDetection.changeBackgroundMode();" /> Hintergrund-Modus</p>
+    <hr />
+    <table>
+        <tr>
+            <td align="right">Horizontal </td>
+            <td><input type="checkbox" id="grid-horiz-enable" checked /></td>
+        </tr>
+        <tr>
+            <td align="right">X% </td>
+            <td>&nbsp; <input type="text" value="80" id="grid-horiz-perc" style="width: 40px;" /></td>
+        </tr>
+        <tr>
+            <td align="right">Vertikal </td>
+            <td><input type="checkbox" id="grid-vert-enable" checked /></td>
+        </tr>
+        <tr>
+            <td align="right">Y% </td>
+            <td>&nbsp; <input type="text" value="80" id="grid-vert-perc" style="width: 40px;" /></td>
+        </tr>
+    </table>
+    <hr />
+    <p align="center">
+        <input type="button" value="Erkennen" style="width: 100px;" onclick="wpd.gridDetection.run();" />
+        &nbsp;
+        <input type="button" value="Zurücksetzen" style="width: 100px;" onclick="wpd.gridDetection.reset();" />
+    </p>
+</div>
+
+<!-- startup sidebar -->
+<div id="start-sidebar" class="sidebar">
+    <p class="sidebar-title">DSHPlot v0.10</p>
+    <br />
+    <center>
+        <p><input type="button" value="Bild laden" style="width: 180px;" onclick="wpd.popup.show('loadNewImage');" /></p>
+        <p><input type="button" value="Benutzerhandbuch" style="width: 180px;" onclick="window.open('/docs/','_blank');" /></p>
+    </center>
+</div>
+
+<!-- image editing sidebar -->
+<div id="image-editing-sidebar" class="sidebar">
+    <p class="sidebar-title">Bildbearbeitung</p>
+    <br />
+    <center>
+        <p align="center">
+            <input type="button" value="Rückgängig" style="width: 120px;" onclick="wpd.imageEditing.undo()" id="image-editing-undo" />
+            <input type="button" value="Wiederholen" style="width: 120px;" onclick="wpd.imageEditing.redo()" id="image-editing-redo" />
+        </p>
+        <br />
+        <p align="center">
+            <input type="button" value="Zuschneiden" style="width: 120px;" onclick="wpd.imageEditing.startImageCrop()" id="image-editing-crop" />
+            <!-- <input type="button" value="Perspektive korrigieren" style="width: 120px;" onclick="wpd.imageEditing.startPerspective()" id="image-editing-perspective" /> -->
+        </p>
+        <!--
+        <p align="center">
+            <input type="button" value="Drehen" style="width: 120px;" onclick="" id="image-editing-rotate" />
+            <input type="button" value="?" style="width: 120px;" onclick="" id="image-editing-misc" />
+        </p>
+        -->
+        <p><span id="image-editing-crop-info">Klicken und ziehen Sie, um den Zuschneidebereich zu markieren. Drücken Sie Enter, um den Zuschnitt abzuschließen, oder Esc zum Abbrechen</span></p>
+    </center>
+</div>
+
+<div id="xy-axes-sidebar" class="sidebar">
+    <p class="sidebar-title">XY-Achsenkalibrierung</p>
+    <p>Geben Sie vier Punkte an: X1, X2 auf der X-Achse und Y1, Y2 auf der Y-Achse</p>
+    <table style="padding: 10px;">
+        <tr>
+            <td style="text-align: right;">X-Achse</td>
+            <td style="padding-left: 10px;">
+                <select style="width:120px;" id="xy-axes-xscale">
+                    <option value="linear">Linear</option>
+                    <option value="log">Logarithmisch (beliebige Basis)</option>
+                    <option value="date">Datum/Uhrzeit</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">X1</td>
+            <td style="padding-left: 10px;"><input type="text" value="0" style="width:120px;" id="xy-axes-x1" /></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">X2</td>
+            <td style="padding-left: 10px;"><input type="text" value="1" style="width:120px;" id="xy-axes-x2" /></td>
+        </tr>
+        <tr>
+            <td>&nbsp;</td>
+            <td>&nbsp;</td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">Y-Achse</td>
+            <td style="padding-left: 10px;">
+                <select style="width:120px;" id="xy-axes-yscale">
+                    <option value="linear">Linear</option>
+                    <option value="log">Logarithmisch (beliebige Basis)</option>
+                    <option value="date">Datum/Uhrzeit</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">Y1</td>
+            <td style="padding-left: 10px;"><input type="text" value="0" style="width:120px;" id="xy-axes-y1" /></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">Y2</td>
+            <td style="padding-left: 10px;"><input type="text" value="1" style="width:120px;" id="xy-axes-y2" /></td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <p><label><input type="checkbox" id="xy-axes-skip-rotation"> Rotationskorrektur überspringen</label></p>
+            </td>
+        </tr>
+    </table>
+    <p>Name: <input type="text" style="width:140px;" id="xy-axes-name" /></p>
+    <p align="center">
+        <button id="xy-axes-calibrate" onclick="wpd.alignAxes.align();">Kalibrieren</button>
+    </p>
+    <p>&nbsp;</p>
+    <hr>
+    <p class="footnote">Refer to the expected <a href="/docs/#input-format-for-calibration-values" target="_blank">input format for calibration values</a>, especially for dates and exponentials.</p>
+</div>
+
+<div id="bar-axes-sidebar" class="sidebar">
+    <p class="sidebar-title">Balkendiagramm-Kalibration</p>
+    <p>Geben Sie zwei Punkte auf den Achsen entlang der Balken an (P1, P2)</p>
+    <table style="padding: 10px;">
+        <tr>
+            <td style="text-align: right;">Skala</td>
+            <td style="padding-left: 10px;">
+                <select style="width:120px;" id="bar-axes-scale">
+                    <option value="linear">Linear</option>
+                    <option value="log">Logarithmisch (beliebige Basis)</option>
+                    <option value="date">Datum/Uhrzeit</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">P1</td>
+            <td style="padding-left: 10px;"><input type="text" value="0" style="width:120px;" id="bar-axes-p1" /></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">P2</td>
+            <td style="padding-left: 10px;"><input type="text" value="1" style="width:120px;" id="bar-axes-p2" /></td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <p><label><input type="checkbox" id="bar-axes-rotated"> Gedrehte Achsen (nicht exakt vertikal oder horizontal)</label></p>
+            </td>
+        </tr>
+    </table>
+    <p>Name: <input type="text" style="width:140px;" id="bar-axes-name" /></p>
+    <p align="center">
+        <button id="bar-axes-calibrate" onclick="wpd.alignAxes.align();">Kalibrieren</button>
+    </p>
+    <p>&nbsp;</p>
+    <hr>
+    <p class="footnote">Refer to the expected <a href="/docs/#input-format-for-calibration-values" target="_blank">input format for calibration values</a>, especially for dates and exponentials.</p>
+</div>
+
+<div id="map-axes-sidebar" class="sidebar">
+    <p class="sidebar-title">Kartenkalibrierung</p>
+    <p>Geben Sie zwei Punkte auf der Maßstabsleiste/Referenzdimension an (P1, P2)</p>
+    <table style="padding: 10px;">
+        <tr>
+            <td style="text-align: right;">Ursprung</td>
+            <td style="padding-left: 10px;">
+                <select style="width:120px;" id="map-axes-origin">
+                    <option value="bottom-left">Unten links</option>
+                    <option value="top-left">Oben links</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">Skala</td>
+            <td style="padding-left: 10px;"><input type="text" value="1" style="width:120px;" id="map-axes-scale" /></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">Einheiten</td>
+            <td style="padding-left: 10px;"><input type="text" value="Einheiten" style="width:120px;" id="map-axes-units" /></td>
+        </tr>
+    </table>
+    <p>Name: <input type="text" style="width:140px;" id="map-axes-name" /></p>
+    <p align="center">
+        <button id="map-axes-calibrate" onclick="wpd.alignAxes.align();">Kalibrieren</button>
+    </p>
+</div>
+
+<div id="polar-axes-sidebar" class="sidebar">
+    <p class="sidebar-title">Kalibrierung des Polardiagramms</p>
+    <p>Geben Sie den Ursprung und zwei bekannte Punkte an (P1, P2)</p>
+    <table style="padding: 10px;">
+        <tr>
+            <td>Radial</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">Skala</td>
+            <td style="padding-left: 10px;">
+                <select style="width:120px;" id="polar-axes-scale">
+                    <option value="linear">Linear</option>
+                    <option value="log">Logarithmisch</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">R1</td>
+            <td style="padding-left: 10px;"><input type="text" value="1" style="width:120px;" id="polar-axes-r1" /></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">R2</td>
+            <td style="padding-left: 10px;"><input type="text" value="1" style="width:120px;" id="polar-axes-r2" /></td>
+        </tr>
+        <tr>
+            <td colspan="2">&nbsp;</td>
+        </tr>
+        <tr>
+            <td>Winkel</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">Einheit</td>
+            <td style="padding-left: 10px;">
+                <select style="width:120px;" id="polar-axes-angular-units">
+                    <option value="degrees">Grad</option>
+                    <option value="radians">Radianten</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">Ausrichtung</td>
+            <td style="padding-left: 10px;">
+                <select style="width:120px;" id="polar-axes-angular-orientation">
+                    <option value="anticlockwise">Gegen den Uhrzeigersinn</option>
+                    <option value="clockwise">Im Uhrzeigersinn</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">Θ1</td>
+            <td style="padding-left: 10px;"><input type="text" value="1" style="width:120px;" id="polar-axes-theta1" /></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">Θ2</td>
+            <td style="padding-left: 10px;"><input type="text" value="2" style="width:120px;" id="polar-axes-theta2" /></td>
+        </tr>
+    </table>
+    <p>Name: <input type="text" style="width:140px;" id="polar-axes-name" /></p>
+    <p align="center">
+        <button id="polar-axes-calibrate" onclick="wpd.alignAxes.align();">Kalibrieren</button>
+    </p>
+</div>
+
+<div id="ternary-axes-sidebar" class="sidebar">
+    <p class="sidebar-title">Kalibrierung des Dreiecksdiagramms</p>
+    <p>Geben Sie drei Punkte an den Ecken des Dreiecksdiagramms an (A, B, C)</p>
+    <table style="padding: 10px;">
+        <tr>
+            <td style="text-align: right;">Skala</td>
+            <td style="padding-left: 10px;">
+                <select style="width:120px;" id="ternary-axes-scale">
+                    <option value="scale1">0 bis 1</option>
+                    <option value="scale100">0 bis 100</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: right; vertical-align: center;"><label>Normal<input type="radio" id="ternary-axes-normal" name="ternary-axes-orientation" checked></label></td>
+            <td>
+                <img src="images/ternarynormal.png" width="150">
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: right; vertical-align: center;"><label>Umgekehrt<input type="radio" id="ternary-axes-reverse" name="ternary-axes-orientation"></label></td>
+            <td>
+                <img src="images/ternaryreverse.png" width="150">
+            </td>
+        </tr>
+    </table>
+    <p>Name: <input type="text" style="width:140px;" id="ternary-axes-name" /></p>
+    <p align="center">
+        <button id="ternary-axes-calibrate" onclick="wpd.alignAxes.align();">Kalibrieren</button>
+    </p>
+</div>
+
+<div id="ccr-axes-sidebar" class="sidebar">
+    <p class="sidebar-title">Kalibrierung des kreisförmigen Diagramms</p>
+    <p>Geben Sie 5 Punkte an: 3 bei unterschiedlichen Werten, aber gleicher Zeit. 2 bei unterschiedlichen Zeiten, aber gleichem Wert wie R2</p>
+    <table style="padding: 10px;">
+        <tr>
+            <td>Zeit</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">Diagramm-Startzeit (T_Start)</td>
+            <td style="padding-left: 10px;"><input type="text" value="0" style="width:120px;" id="ccr-tstart" /></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">Zeit (T_0)</td>
+            <td style="padding-left: 10px;"><input type="text" value="0" style="width:120px;" id="ccr-t0" /></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">Umlaufzeit</td>
+            <td style="padding-left: 10px;">
+                <select id="ccr-rotation-time">
+                    <option value="week">1 Woche (7 Tage)</option>
+                    <option value="day">1 Tag (24 Stunden)</option>
+                    <!-- <option value="month">1 Monat</option> -->
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">Drehrichtung</td>
+            <td style="padding-left: 10px;">
+                <select id="ccr-direction">
+                    <option value="anticlockwise">Gegen den Uhrzeigersinn</option>
+                    <option value="clockwise">Im Uhrzeigersinn</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2"></td>
+        </tr>
+        <tr>
+            <td>Wertebereich</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">R0</td>
+            <td style="padding-left: 10px;">
+                <input type="text" size="6" id="ccr-r0" value="0" />
+            </td>
+        </tr>
+        <tr>
+            <td style="text-align: right;">R2</td>
+            <td style="padding-left: 10px;">
+                <input type="text" size="6" id="ccr-r2" value="0" />
+            </td>
+        </tr>
+    </table>
+    <p>Name: <input type="text" style="width:140px;" id="ccr-axes-name" /></p>
+    <p align="center">
+        <button id="ccr-axes-calibrate" onclick="wpd.alignAxes.align();">Kalibrieren</button>
+    </p>
+    <p>&nbsp;</p>
+    <hr>
+    <p class="footnote">Refer to the expected <a href="/docs/#input-format-for-calibration-values" target="_blank">input format for calibration values</a>, especially for dates and exponentials.</p>
+</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- popup windows go here -->
+    
+
+<!-- Background curtain for popups -->
+<div id="shadow" style="width:100%; height:100%; background-color: rgba(0,0,0,0.3); position:absolute; top:0px; left:0px; z-index:50; visibility:hidden;">
+</div>
+
+<!-- busy note -->
+<div id="wait">
+    <p>Verarbeitung...</p>
+</div>
+
+<!-- Load Image -->
+<div id="loadNewImage" class="popup" style="width: 400px;">
+    <div class="popupheading">Bilddatei(en) laden</div>
+    <p align="center">Bilddateien oder PDF-Dokumente auswählen</p>
+    <p>&nbsp;</p>
+    <p align="center">
+        <input type="file" id="fileLoadBox" multiple onchange="wpd.imageManager.load();" />
+    </p>
+    <p>&nbsp;</p>
+    <p align="center">Sie können Bilder auch per Drag & Drop verschieben oder einfügen</p>
+    <p>&nbsp;</p>
+    <p align="center">
+        <input type="button" value="Laden" onclick="wpd.imageManager.load();" />
+        &nbsp;&nbsp;
+        <input type="button" value="Abbrechen" onclick="wpd.popup.close('loadNewImage');" />
+    </p>
+</div>
+
+<!-- Zoom Settings -->
+<div id="zoom-settings-popup" class="popup" style="width: 300px;">
+    <div class="popupheading">Vergrößerungseinstllungen</div>
+    <p>&nbsp;</p>
+    <center>
+        <table>
+            <tr>
+                <td>
+                    <p>Vergrößerung: </p>
+                </td>
+                <td>
+                    <p><input type="text" id="zoom-magnification-value" size="3" />Zeiten</p>
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    <p>Fadenkreuz-Farben: </p>
+                </td>
+                <td>
+                    <p>
+                        <select id="zoom-crosshair-color-value">
+                            <option value="black">Schwarz</option>
+                            <option value="red">Rot</option>
+                            <option value="yellow">Gelb</option>
+                        </select>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2">
+                    <p><label><input type="checkbox" id="zoom-crosshair-ticks-value" /> Pixel-Teilstriche anzeigen</label></p>
+                </td>
+            </tr>
+        </table>
+    </center>
+    <p>&nbsp;</p>
+    <p align="center"><input type="button" value="Anwenden" onclick="wpd.zoomView.applySettings();" /> <input type="button" value="Abbrechen" onclick="wpd.popup.close('zoom-settings-popup');" /></p>
+</div>
+
+<!-- Run Script -->
+<div id="runScriptPopup" class="popup" style="width: 500px;">
+    <div class="popupheading">Skript ausführen</div>
+    <p align="left">Lade eine Javascript-Datei um die Fährigkeiten von WebPlotDigitizer weiter zu ergänzen.</p>
+    <p align="left">Zum Beispiel, besuche die <a href="https://github.com/ankitrohatgi/WebPlotDigitizer/tree/master/script_examples" target="_blank">WebPlotDigitizer-Repository</a>.</p>
+    <p>&nbsp;</p>
+    <p align="center"><input type="file" id="runScriptFileInput" /></p>
+    <p>&nbsp;</p>
+    <p align="center"><input type="button" value="Starten" onclick="wpd.scriptInjector.load();" /> <input type="button" value="Abbrechen" onclick="wpd.scriptInjector.cancel();" /></p>
+</div>
+
+<!-- Webcam Capture -->
+<div id="webcamCapture" class="popup" style="width: 650px;">
+    <div class="popupheading">Webcam-Aufnahme</div>
+    <p>&nbsp;</p>
+    <p align="center"><video id="webcamVideo" autoplay="true" height="350"></video></p>
+    <p align="center"><input type="button" value="Aufnahme" onclick="wpd.webcamCapture.capture();" /> <input type="button" value="Abbrechen" onclick="wpd.webcamCapture.cancel();" /></p>
+</div>
+
+<!-- Generic Message Popup -->
+<div id="messagePopup" class="popup" style="width: 400px;">
+    <div id="message-popup-heading" class="popupheading"></div>
+    <p>&nbsp;</p>
+    <p align="center" id="message-popup-text"></p>
+    <p>&nbsp;</p>
+    <p align="center"><input type="button" value="OK" onclick="wpd.messagePopup.close()" /></p>
+</div>
+
+<!-- Generic Ok/Cancel Popup -->
+<div id="okCancelPopup" class="popup" style="width: 400px; z-index: 110;">
+    <div id="ok-cancel-popup-heading" class="popupheading"></div>
+    <p>&nbsp;</p>
+    <p align="center" id="ok-cancel-popup-text"></p>
+    <p>&nbsp;</p>
+    <p align="center">
+        <input id="ok-cancel-popup-ok-button" type="button" onclick="wpd.okCancelPopup.ok()" />
+        <input id="ok-cancel-popup-cancel-button" type="button" onclick="wpd.okCancelPopup.cancel()" />
+    </p>
+</div>
+
+<!-- View Data -->
+<div id="csvWindow" class="popup" style="width: 800px; height: 480px;">
+    <div class="popupheading">Erlangte Daten</div>
+    <table style="width:780px;">
+        <tr>
+            <td>
+                <!-- left panel -->
+                <span id="data-table-dataset-control">
+                    <p>Datensatz: <select id="data-table-dataset-list" onchange="wpd.dataTable.changeDataset();"></select></p>
+                </span>
+                <p align="center">Variablen: <span id="dataVariables"></span></p>
+                <p align="center"><textarea id="digitizedDataTable" style="width: 480px; height: 250px;"></textarea></p>
+                <p align="center">
+                    <input type="button" value="In Zwischenablage kopieren" onclick="wpd.dataTable.copyToClipboard();" />
+                    <select id="data-table-download-format">
+                        <option value="csv">CSV</option>
+                        <option value="mat">MATLAB (.mat)</option>
+                        <option value="xlsx">Excel (.xlsx)</option>
+                        <option value="python">Python (.py)</option>
+                    </select>
+                    <input type="button" value="Download" onclick="wpd.dataTable.download();" />
+                    <input type="button" value="Graph in Plotly*" onclick="wpd.dataTable.exportToPlotly();" />
+                    <input type="button" value="Schließen" onclick="wpd.popup.close('csvWindow');" />
+                </p>
+                <p align="center" class="footnote">*Plotly ist eine sichere Datenanalyse- und Grafik-Seite mit Zugangskontrolle.</p>
+                <p align="center" class="footnote">Besuche <a href="https://chart-studio.plotly.com" target="plotlyWebsite">https://chart-studio.plotly.com</a> für Details.</p>
+            </td>
+            <td valign="top" style="width:250px;">
+                <!-- data side controls -->
+                <p><b>Sortieren</b></p>
+                <p class="leftIndent">Sortieren nach: <select id="data-sort-variables" onchange="wpd.dataTable.reSort();"></select></p>
+                <p class="leftIndent">Reihenfolge:
+                    <select id="data-sort-order" onchange="wpd.dataTable.reSort();">
+                        <option value="ascending">Steigend</option>
+                        <option value="descending">Abfallend</option>
+                    </select>
+                </p>
+                <hr />
+                <p><b>Format</b></p>
+                <p class="leftIndent">
+                    <span id="data-date-formatting-container">
+                        Datenformatierung:
+                        <span id="data-date-formatting"></span>
+                    </span>
+                </p>
+                <p class="leftIndent">Nummernformatierung:</p>
+                <p>Stellen: <input type="text" value="5" size="2" id="data-number-format-digits" />
+                    <select id="data-number-format-style">
+                        <option value="ignore">Ignorieren</option>
+                        <option value="fixed">Repariert</option>
+                        <option value="precision">Präzision</option>
+                        <option value="exponential">Exponentiell</option>
+                    </select>
+                </p>
+                <p>Decimal Separator:
+                    <select id="data-number-format-decimal-separator">
+                        <option value="auto">Automatisch (Browsersprache)</option>
+                        <option value="point">Punkt (1.5)</option>
+                        <option value="comma">Komma (1,5)</option>
+                    </select>
+                </p>
+                <p>Spaltentrenner: <input type="text" value=", " size="2" id="data-number-format-separator" /></p>
+                <p align="right"><input type="button" value="Format" onclick="wpd.dataTable.reSort();" /></p>
+            </td>
+        </tr>
+    </table>
+</div>
+
+<!-- About WPD -->
+<div id="helpWindow" class="popup" style="width: 600px;">
+    <div class="popupheading">WebPlotDigitizer - Daten aus Diagrammen extrahieren</div>
+    <div style="margin:auto; width:100px; height:100px; display: block;">
+        <img src="images/icon/icon.svg" width="100" heigh="100" />
+    </div>
+    <p align="center">WebPlotDigitizer 5.4</p>
+    <p>&nbsp;</p>
+    <p align="center">Copyright 2026 Automeris LLC, California, USA &lt;plots@automeris.io&gt;</p>
+    <p align="center"><a href="https://automeris.io" target="_blank">https://automeris.io</a></p>
+    <p>&nbsp;</p>
+    <p align="center"><a href="https://ko-fi.com/L4L010CWIY" target="_blank" style="display: inline-block; padding: 6px 12px; border: 1px solid #bbb; border-radius: 4px; text-decoration: none; color: #333; background: #f7f7f7;"><i class="bi bi-cup-hot"></i> WPD unterstützen</a></p>
+    <p>&nbsp;</p>
+    <p>WebPlotDigitizer wird unter der <a href="https://www.gnu.org/licenses/agpl-3.0.en.html" target="_blank">GNU Affero General Public License Version 3.0</a> vertrieben.</p>
+    <p>&nbsp;</p>
+    <p align="center"><input type="button" value="Schließen" onclick="wpd.popup.close('helpWindow');"></p>
+</div>
+
+<!-- Export JSON -->
+<div id="export-json-window" class="popup" style="width:500px;">
+    <div class="popupheading">JSON oder Projektdatei exportieren</div>
+    <p>Export a JSON file containing the axes calibrations, digitized data and measurements. This JSON file can be loaded to resume work at a later time. You can also download a combined 'project file' which includes this JSON and also the image in a single gzip-compressed TAR file.</p>
+    <br />
+    <p align="center">Projektname: <input type="text" value="wpd_project" id="project-name-input" />.json/.tar.gz</p>
+    <br />
+    <p align="center">
+        <input type="button" value="JSON herunterladen" onclick="wpd.saveResume.downloadJSON();" />
+        <input type="button" value="Download Project File (.tar.gz)" onclick="wpd.saveResume.downloadProject();" />
+        <input type="button" id="save-to-server-button" value="Auf dem Server speichern" onclick="wpd.serverProjects.save();" style="display:none;" />
+        <input type="button" value="Abbrechen" onclick="wpd.popup.close('export-json-window');" />
+    </p>
+    <p id="save-to-server-note" style="display:none;">„Auf dem Server speichern“ speichert die Projektdatei im Projektordner des Servers, auf dem WebPlotDigitizer läuft.</p>
+</div>
+
+<!-- Projects on the server -->
+<div id="server-projects-window" class="popup" style="width:500px;">
+    <div class="popupheading">Projekt vom Server laden</div>
+    <p>Öffnen Sie eines der Projekte im Projektordner dieses Servers.</p>
+    <p>(Notiz: Dies wird ungespeicherte Daten im aktuellen Projekt löschen.)</p>
+    <ul id="server-projects-list" class="server-projects-list"></ul>
+    <p id="server-projects-empty" align="center" style="display:none;">Auf diesem Server gibt es keine Projekte.</p>
+    <p align="center">
+        <input type="button" value="Abbrechen" onclick="wpd.popup.close('server-projects-window');" />
+    </p>
+</div>
+
+<!-- Import JSON -->
+<div id="import-json-window" class="popup" style="width:500px;">
+    <div class="popupheading">JSON/Projekt importieren</div>
+    <p>Load a previously exported JSON or project file (.tar or .tar.gz) </p>
+    <p>(Notiz: Dies wird ungespeicherte Daten im aktuellen Projekt löschen.)</p>
+    <p>&nbsp;</p>
+    <p align="center">JSON/Projektdatei: <input type="file" id="import-json-file" onchange="wpd.saveResume.read();" /></p>
+    <p>&nbsp;</p>
+    <p align="center">
+        <input type="button" value="Importieren" onclick="wpd.saveResume.read();" />
+        <input type="button" value="Abbrechen" onclick="wpd.popup.close('import-json-window');" />
+    </p>
+</div>
+
+<!-- Adjust Data Points Keyboard Shortcuts -->
+<div id="adjust-data-points-keyboard-shortcuts-window" class="popup" style="width:500px;">
+    <div class="popupheading">Tastatürkürzel</div>
+    <p>Klicken Sie, um einen Datenpunkt auszuwählen. Mit den folgenden Tasten kann die Position anschließend angepasst werden:</p>
+    <center>
+        <table cellspacing="5" border="0">
+            <tr>
+                <td align="right">Cursor (Pfeiltasten) -</td>
+                <td>Bewege hoch/runter/rechts/links</td>
+            </tr>
+            <tr>
+                <td align="right">Shift + Cursor -</td>
+                <td>Schnellere Bewegung</td>
+            </tr>
+            <tr>
+                <td align="right">Q -</td>
+                <td>Nächsten Punkt wählen</td>
+            </tr>
+            <tr>
+                <td align="right">W -</td>
+                <td>Vorherigen Punkt wählen</td>
+            </tr>
+            <tr>
+                <td align="right">Löschen/Zurücksetzen -</td>
+                <td>Löschpunkt</td>
+            </tr>
+            <tr>
+                <td align="right">E -</td>
+                <td>Beschriftung bearbeiten (Balkendiagramm)</td>
+            </tr>
+            <tr>
+                <td align="right" style="vertical-align: top;">R -</td>
+                <td>
+                    Wert überschreiben (beim Anpassen von 
+                    <br />
+                    Punkten außerhalb von Balkendiagrammen
+                </td>
+            </tr>
+        </table>
+    </center>
+    <p>&nbsp;</p>
+    <p align="center"><input type="button" value="Schließen" onclick="wpd.popup.close('adjust-data-points-keyboard-shortcuts-window');" /></p>
+</div>
+
+<!-- Data point label editor -->
+<div id="data-point-label-editor" class="popup" style="width:280px;">
+    <div class="popupheading">Beschriftung bearbeiten</div>
+    <p>&nbsp;</p>
+    <p align="center">Beschriftung: <input type="text" value="Datenpunkt" id="data-point-label-field" onkeydown="wpd.dataPointLabelEditor.keydown(event);" /></p>
+    <p>&nbsp;</p>
+    <p align="center">
+        <input type="button" value="OK" onclick="wpd.dataPointLabelEditor.ok();" />
+        <input type="button" value="Abbrechen" onclick="wpd.dataPointLabelEditor.cancel();" />
+    </p>
+</div>
+
+<!-- Data point value editor -->
+<div id="data-point-value-override-editor" class="popup" style="width:280px;">
+    <div class="popupheading">Punktwerte überschreiben</div>
+    <p>&nbsp;</p>
+    <table style="margin-left: 35px;" id="data-point-value-override-editor-table"></table>
+    <p>&nbsp;</p>
+    <p align="center">
+        <input type="hidden" id="data-point-value-override-revert-flag" value="0" />
+        <input type="button" value="OK" onclick="wpd.dataPointValueOverrideEditor.ok();" />
+        <input type="button" value="Abbrechen" onclick="wpd.dataPointValueOverrideEditor.cancel();" />
+        <input type="button" value="Löschen" onclick="wpd.dataPointValueOverrideEditor.clear();" />
+    </p>
+</div>
+
+<!-- Perspective Transform Instructions -->
+<div id="perspective-info" class="popup" style="width:500px;">
+    <div class="popupheading">Perspektivtransformation</div>
+    <p align="center"><img src="images/perspective.png" width="350"></p>
+    <br />
+    <p align="center">Klicke auf vier Ecken der Region um sie wie angezeigt zu transformieren.</p>
+    <br />
+    <p align="center">
+        <input type="button" value="OK" onclick="wpd.perspective.pickCorners();" />
+        <input type="button" value="Abbrechen" onclick="wpd.popup.close('perspective-info');" />
+    </p>
+</div>
+
+<!-- Edit or Reset Calibration Dialog -->
+<div id="edit-or-reset-calibration-popup" class="popup" style="width:500px;">
+    <div class="popupheading">Bestehende Kalibrierung bearbeiten?</div>
+    <br />
+    <p align="center">Möchtest du eine bestehende Achsenkalibration bearbeiten oder einen neuen Achsentyp wählen?</p>
+    <br />
+    <p align="center">
+        <input type="button" value="Kalibration bearbeiten" onclick="wpd.alignAxes.reloadCalibrationForEditing();" />
+
+        <input type="button" value="Achsentyp ändern" onclick="wpd.popup.close('edit-or-reset-calibration-popup');wpd.calibrateAxesDialog.open();" />
+
+        <input type="button" value="Abbrechen" onclick="wpd.popup.close('edit-or-reset-calibration-popup');" />
+    </p>
+</div>
+
+<!-- Export all data dialog -->
+<div id="export-all-data-popup" class="popup" style="width:420px;">
+    <div class="popupheading">Alle Datensätze exportieren</div>
+    <p>Daten aus allen Datensätzen exportieren</p>
+    <br />
+    <p>Nummernformatierung:
+        Stellen <input type="text" value="5" size="2" id="export-all-number-format-digits" />
+        <select id="export-all-number-format-style">
+            <option value="ignore">Ignorieren</option>
+            <option value="fixed">Repariert</option>
+            <option value="precision">Präzision</option>
+            <option value="exponential">Exponentiell</option>
+        </select>
+    </p>
+    <p>Decimal Separator:
+        <select id="export-all-number-format-decimal-separator">
+            <option value="auto">Automatisch (Browsersprache)</option>
+            <option value="point">Punkt (1.5)</option>
+            <option value="comma">Komma (1,5)</option>
+        </select>
+    </p>
+    <p>Spaltentrenner: <input type="text" value=", " size="2" id="export-all-number-format-separator" /></p>
+    <p class="footnote">Trennzeichen gelten für CSV-Dateien. Die Einstellungen werden mit „Daten anzeigen“ geteilt.</p>
+    <br />
+    <p align="center">
+        <select id="export-all-data-format">
+            <option value="csv">CSV</option>
+            <option value="mat">MATLAB (.mat)</option>
+            <option value="xlsx">Excel (.xlsx)</option>
+            <option value="python">Python (.py)</option>
+        </select>
+        <input type="button" value="Download" onclick="wpd.dataExport.download();" />
+        <input type="button" value="Export to Plotly" onclick="wpd.dataExport.exportToPlotly();" />
+        <input type="button" value="Abbrechen" onclick="wpd.popup.close('export-all-data-popup');" />
+    </p>
+</div>
+
+<!-- Add dataset -->
+<div id="add-dataset-popup" class="popup" style="width:450px;">
+    <div class="popupheading">Datensatz hinzufügen</div>
+    <p>Name: <input type="text" id="add-single-dataset-name-input" value="Neuer Datensatz" /> <input type="button" value="Einzelnen Datensatz hinzufügen" onclick="wpd.dataSeriesManagement.addSingleDataset();" /></p>
+    <br />
+    <p>Zähler: <input type="text" id="add-multiple-datasets-count-input" value="1" /> <input type="button" value="Mehrere Datensätze hinzufügen" onclick="wpd.dataSeriesManagement.addMultipleDatasets();" /></p>
+    <br />
+    <p align="center"><input type="button" value="Abbrechen" onclick="wpd.popup.close('add-dataset-popup');" /></p>
+</div>
+
+<!-- Rename dataset -->
+<div id="rename-dataset-popup" class="popup" style="width:400px;">
+    <div class="popupheading">Datensatz umbenennen</div>
+    <center>
+        <br />
+        <p>Name: <input type="text" id="rename-dataset-name-input" value="Datensatz" onkeypress="wpd.dataSeriesManagement.renameKeypress(event);" /></p>
+        <br />
+        <p><input type="button" value="Umbenennen" onclick="wpd.dataSeriesManagement.renameDataset();" /> <input type="button" value="Abbrechen" onclick="wpd.popup.close('rename-dataset-popup');" /></p>
+    </center>
+</div>
+
+<!-- Rename axes -->
+<div id="rename-axes-popup" class="popup" style="width:400px;">
+    <div class="popupheading">Achsen umbenennen</div>
+    <center>
+        <br />
+        <p>Name: <input type="text" id="rename-axes-name-input" value="Achsen" onkeypress="wpd.alignAxes.renameKeypress(event);" /></p>
+        <br />
+        <p><input type="button" value="Umbenennen" onclick="wpd.alignAxes.renameAxes();" /> <input type="button" value="Abbrechen" onclick="wpd.popup.close('rename-axes-popup');" /></p>
+    </center>
+</div>
+
+<!-- Image info -->
+<div id="image-info-popup" class="popup" style="width:400px;">
+    <div class="popupheading">Bildinformationen</div>
+    <center>
+        <br />
+        <p>Abmessungen: <span id="image-info-dimensions"></span> Pixel</p>
+        <p class="paged" hidden>Seiten: <span id="image-info-pages"></span> Seiten</p>
+        <br />
+        <p><input type="button" value="OK" onclick="wpd.popup.close('image-info-popup');" /></p>
+    </center>
+</div>
+
+<!-- Page relabelling -->
+<div id="image-page-relabel-popup" class="popup" style="width:400px;">
+    <div class="popupheading">Seitenbeschriftungen</div>
+    <p>Aktuelle Seitennummer mit einer alphanumerischen Zeichenfolge neu beschriften. Optional können alle Seitennummern im Bild ausgehend von der aktuellen Seite neu beschriftet werden (unterstützt nur Ganzzahlen).</p>
+    <br />
+    <p>Neue Seitenbeschriftung: <input id="image-page-relabel-input" type="text" onkeyup="wpd.appData.getPageManager().validateLabel(this.value)" /></p>
+    <center>
+        <p style="color: lightgray;">
+            <input id="image-page-relabel-all-checkbox" type="checkbox" disabled />
+            <label for="image-page-relabel-all-checkbox">Alle Seiten neu beschriften</label>
+        </p>
+        <br />
+        <p>
+            <input id="image-page-relabel-set-button" type="button" value="Neu beschriften" onclick="wpd.appData.getPageManager().setLabel();" disabled />
+            <input id="image-page-relabel-delete-button" type="button" value="Zurücksetzen" onclick="wpd.appData.getPageManager().deleteLabel();" disabled />
+            <input id="image-page-relabel-delete-all-button" type="button" value="Alle zurücksetzen" onclick="wpd.appData.getPageManager().deleteLabel(true);" disabled />
+            <input id="image-page-relabel-cancel-button" type="button" value="Abbrechen" onclick="wpd.popup.close('image-page-relabel-popup');" />
+        </p>
+    </center>
+</div>
+
+<!-- Data point group settings -->
+<div id="point-group-settings-popup" class="popup" style="width: 600px;">
+    <div class="popupheading">Punktgruppen</div>
+    <table style="margin: 0 auto;">
+        <tr>
+            <td style="vertical-align: top;">
+                <p>
+                    Punktgruppen sind Gruppen zusammengehöriger Datenpunkte, wie z. B. Standardfehler oder Konfidenzintervalle.
+                </p>
+                <br />
+                <p>
+                    Um eine Punktgruppe zu definieren, geben Sie unten einen Namen ein. Erstellen Sie bei Bedarf weitere Punktgruppen.
+                </p>
+                <br />
+                <p>
+                    Beispiel: Angenommen, es sind 3 Punktgruppen definiert: Median, Standardfehler +1 und Standardfehler -1. Die Punkte würden in der im Bild rechts gezeigten Reihenfolge eingegeben. Für jede Punktreihe würde zuerst der Medianwert erfasst, dann der Standardfehler +1 und schließlich der Standardfehler -1. Der Vorgang würde sich für die nächste Punktreihe wiederholen.
+                </p>
+            </td>
+            <td>
+                <center>
+                    <img src="images/pointgroups.png" width="300px">
+                </center>
+            </td>
+        </tr>
+    </table>
+    <br />
+    <table style="margin: 0 auto;">
+        <tbody id="point-group-table">
+            <tr>
+                <td>
+                    Gruppe <span>0</span>:
+                </td>
+                <td>
+                    <input id="point-group-0" placeholder="Primäre Gruppe" type="text" />
+                </td>
+                <td>&nbsp;</td>
+            </tr>
+        </tbody>
+    </table>
+    <br />
+    <p style="text-align: center;">
+        <input id="point-group-add-button" type="button" value="Neue Gruppe hinzufügen" onclick="wpd.pointGroups.addSettingsRow(true);" />
+    </p>
+    <p style="text-align: center;">
+        <input id="point-group-save-button" type="button" value="Speichern" onclick="wpd.pointGroups.saveSettings();" />
+        <input id="point-group-cancel-button" type="button" value="Abbrechen" onclick="wpd.pointGroups.closeSettingsPopup();" />
+    </p>
+</div>
+
+<div id="calibrate-axes-options" class="popup" style="width: 600px;">
+    <div class="popupheading">Achsentyp auswählen</div>
+    <div style="display: flex;">
+        <div style="flex: 30%; border-right: thin lightgray solid;">
+            <ul class="selectable-list">
+                <li class="calibrate-axes-item" id="calibrate-axes-option-xy">2D XY-Achsen</li>
+                <li class="calibrate-axes-item" id="calibrate-axes-option-bar">Balkendiagramm</li>
+                <li class="calibrate-axes-item" id="calibrate-axes-option-polar">Polardiagramm</li>
+                <li class="calibrate-axes-item" id="calibrate-axes-option-ternary">Dreiecksdiagramm</li>
+                <li class="calibrate-axes-item" id="calibrate-axes-option-map">Karte (Maßstabsleiste)</li>
+                <li class="calibrate-axes-item" id="calibrate-axes-option-image">Bild</li>
+                <li class="calibrate-axes-item" id="calibrate-axes-option-circular-chart-recorder">Kreisförmiger Diagrammschreiber</li>
+            </ul>
+        </div>
+
+        <div style="flex: 70%; height: 360px;">
+            <!-- XY -->
+            <div class="calibrate-axes-option-info" id="calibrate-axes-info-xy">
+                <p align="center"><img src="images/xyaxes.png" width="220" /></p>
+                <p align="center">Klicke vier bekannte Punkte auf den Achsen in folgender <font color="red">in rot angezeigter</font> Reihenfolge an: Zwei Punkte auf der X-Achse (X1, X2), zwei auf der Y-Achse (Y1, Y2)..</p>
+            </div>
+            <!-- BAR -->
+            <div class="calibrate-axes-option-info" id="calibrate-axes-info-bar">
+                <p align="center"><img src="images/baraxes.png" width="250" /></p>
+                <p align="center">Klicke zwei bekannte Punkte (P1, P2) auf den parallel zu den Balken verlaufenden Achsen an.</p>
+            </div>
+            <!-- POLAR -->
+            <div class="calibrate-axes-option-info" id="calibrate-axes-info-polar">
+                <p align="center"><img src="images/polaraxes.png" width="280" style="margin-top: 30px;" /></p>
+                <p align="center">Klicke in die Mitte, anschließend auf zwei bekannte Punkte.</p>
+            </div>
+            <!-- MAP -->
+            <div class="calibrate-axes-option-info" id="calibrate-axes-info-map">
+                <p align="center"><img src="images/map.png" /></p>
+                <p align="center">Klicke die Endpunkte der Skala auf der Karte an.</p>
+            </div>
+            <!-- TERNARY -->
+            <div class="calibrate-axes-option-info" id="calibrate-axes-info-ternary">
+                <p align="center"><img src="images/ternaryaxes.png" width="280" style="margin-top: 30px;" /></p>
+                <p align="center">Klicke die drei Achsen in der oben gezeigten Reihenfolge an.</p>
+            </div>
+            <!-- IMAGE -->
+            <div class="calibrate-axes-option-info" id="calibrate-axes-info-image">
+                <p align="center">
+                    <i class="bi bi-card-image" style="font-size: 220px; color: lightgray;"></i>
+                </p>
+                <p>Klicken Sie auf „Kalibrieren“, um eine 1:1-Zuordnung von Bildpixeln zu Daten einzurichten</p>
+            </div>
+            <!-- CIRCULAR CHART RECORDER -->
+            <div class="calibrate-axes-option-info" id="calibrate-axes-info-circular-chart-recorder">
+                <p align="center"><img src="images/circular_chart_recorder_axes.png" width="230" /></p>
+                <p align="left">Klicken Sie wie gezeigt auf fünf Punkte auf den Diagrammachsen:</p>
+                <p align="left">
+                <ul>
+                    <li>Die ersten drei Punkte an unterschiedlichen radialen Positionen, aber zur gleichen bekannten Zeit (T0).</li>
+                    <li>Die nächsten zwei Punkte zu beliebigen Zeiten (T1, T2), aber an derselben radialen Position wie R2.</li>
+                </ul>
+                </p>
+            </div>
+        </div>
+
+    </div>
+    <div>
+        <p style="text-align: center;">
+            <input type="button" value="Kalibrieren" onclick="wpd.calibrateAxesDialog.calibrate();" />
+            &nbsp;
+            &nbsp;
+            <input type="button" value="Abbrechen" onclick="wpd.calibrateAxesDialog.cancel();" />
+        </p>
+    </div>
+</div>
+
+<div id="custom-indeps-dialog" class="popup" style="width:400px;">
+    <div class="popupheading">Benutzerdefinierte X-Werte</div>
+    <p>X-Werte für die Datenextraktion angeben, zum Beispiel
+    <pre>[1, 2, 3]</pre>
+    </p>
+    <textarea rows="10" cols="40" id="custom-indeps-x-input"></textarea>
+    <p align="center"><button onclick="wpd.algoManager.setCustomXValues();">OK</button></p>
+</div>
+
+<div id="user-prefs-dialog" class="popup" style="width:500px;">
+    <div class="popupheading">Einstellungen</div>
+    <p align="center">
+        Sprache: &nbsp;
+        <select id="user-prefs-language">
+            <option value="english">Englisch</option>
+            <option value="chinese">Vereinfachtes Chinesisch</option>
+        </select>
+    </p>
+    <p>&nbsp;</p>
+    <p>Hinweis: Nach dem Speichern der Änderungen müssen Sie diese Seite möglicherweise vollständig neu laden (<a href="https://filecamp.com/support/problem-solving/hard-refresh/" target="_blank">wie das geht</a>).</p>
+    <p>&nbsp;</p>
+    <p align="center"><button onclick="wpd.savePrefs();">Speichern</button> &nbsp; <button onclick="wpd.cancelPrefs();">Abbrechen</button></p>
+</div>
+
+<!-- Unit testing -->
+
+
+    <!-- strings for translation -->
+    
+
+<div class="i18n-string" id="i18n-string-wpd">WebPlotDigitizer</div>
+<div class="i18n-string" id="i18n-string-unstable-version-warning">Achtung, instabile Version!</div>
+<div class="i18n-string" id="i18n-string-unstable-version-warning-text">Sie verwenden eine Betaversion von WebPlotDigitizer. Möglicherweise gibt es einige Probleme mit der Software, die erwartet werden müssen.</div>
+<div class="i18n-string" id="i18n-string-import-json">JSON/Projekt importieren</div>
+<div class="i18n-string" id="i18n-string-json-data-loaded">JSON/Projektdatei wurde geladen!</div>
+<div class="i18n-string" id="i18n-string-calibration-invalid-inputs">Ungültige Eingaben</div>
+<div class="i18n-string" id="i18n-string-calibration-enter-valid">Bitte geben Sie gültige Werte für die Kalibrierung an.</div>
+<div class="i18n-string" id="i18n-string-calibration-invalid-log-inputs">Ungültiger Log-Skalenwert</div>
+<div class="i18n-string" id="i18n-string-calibration-enter-valid-log">Werte auf einer Log-Skala-Achse können nicht Null sein, da log(0) nicht definiert ist. Bitte geben Sie einen Wert ungleich Null ein.</div>
+<div class="i18n-string" id="i18n-string-acquire-data">Erfassung von Daten</div>
+<div class="i18n-string" id="i18n-string-acquire-data-calibration">Bitte kalibrieren Sie die Achsen vor dem Erfassen von Daten.</div>
+<div class="i18n-string" id="i18n-string-clear-data-points">Datenpunkte löschen?</div>
+<div class="i18n-string" id="i18n-string-clear-all-datasets">Alle Datensätze leeren?</div>
+<div class="i18n-string" id="i18n-string-clear-all-datasets-text">Dadurch werden alle Datenpunkte und Punktgruppendefinitionen aus allen Datensätzen dieses Bildes gelöscht. Die Datensätze selbst bleiben erhalten.</div>
+<div class="i18n-string" id="i18n-string-clear-data-points-text">Dadurch werden alle Datenpunkte und Punktgruppendefinitionen aus diesem Datensatz gelöscht</div>
+<div class="i18n-string" id="i18n-string-webcam-capture">Webcam-Aufnahme</div>
+<div class="i18n-string" id="i18n-string-webcam-capture-text">Ihr Browser unterstützt keine Webcam-Aufnahme mit HTML5-APIs. Eine aktuelle Version von Google Chrome wird empfohlen.</div>
+<div class="i18n-string" id="i18n-string-transformation-eqns">Transformationsgleichungen</div>
+<div class="i18n-string" id="i18n-string-transformation-eqns-text">Transformationsgleichungen stehen erst nach Achsenkalibration zur Verfügung.</div>
+<div class="i18n-string" id="i18n-string-unsupported">Nicht unterstützte Funktion!</div>
+<div class="i18n-string" id="i18n-string-unsupported-text">Diese Funktion wurde in der aktuellen Version nicht implementiert. Es kann in einer zukünftigen Version verfügbar sein.</div>
+<div class="i18n-string" id="i18n-string-processing">Verarbeitung</div>
+<div class="i18n-string" id="i18n-string-invalid-file">FEHLER: Ungültige Datei!</div>
+<div class="i18n-string" id="i18n-string-invalid-file-text">Bitte laden Sie eine gültige Bilddatei. Gängige Bildformate wie JPG, PNG, BMP, GIF usw. sollten funktionieren. Word-Dokumente werden nicht akzeptiert.</div>
+<div class="i18n-string" id="i18n-string-image-decode-error-text">Diese Datei konnte nicht geöffnet werden. Ihr Browser unterstützt dieses Bildformat möglicherweise nicht (TIFF-Bilder lassen sich z. B. nur in Safari öffnen). Bitte konvertieren Sie die Datei in PNG oder JPG und versuchen Sie es erneut.</div>
+<div class="i18n-string" id="i18n-string-raw">Roh</div>
+<div class="i18n-string" id="i18n-string-nearest-neighbor">Nächster Nachbar</div>
+<div class="i18n-string" id="i18n-string-manage-datasets">Verwalten von Datensätzen</div>
+<div class="i18n-string" id="i18n-string-manage-datasets-text">Bitte kalibrieren Sie die Achsen, bevor Sie Datensätze verwalten.</div>
+<div class="i18n-string" id="i18n-string-delete-dataset">Datensatz löschen</div>
+<div class="i18n-string" id="i18n-string-delete-dataset-text">Sind Sie sicher, dass Sie diesen Datensatz löschen möchten?</div>
+<div class="i18n-string" id="i18n-string-delete-associated-datasets">Zugehörige Datensätze löschen</div>
+<div class="i18n-string" id="i18n-string-delete-associated-datasets-text">Alle mit diesen Achsen verknüpften Datensätze löschen?</div>
+<div class="i18n-string" id="i18n-string-delete-axes">Achsen löschen</div>
+<div class="i18n-string" id="i18n-string-delete-axes-text">Sind Sie sicher, dass Sie diese Achsen löschen möchten?</div>
+<div class="i18n-string" id="i18n-string-averaging-window">Durchschnitts-Fenster</div>
+<div class="i18n-string" id="i18n-string-x-step-with-interpolation">X Schritt mit Interpolation</div>
+<div class="i18n-string" id="i18n-string-custom-independents">Benutzerdefinierte Unabhängige</div>
+<div class="i18n-string" id="i18n-string-x-step">X Schritt</div>
+<div class="i18n-string" id="i18n-string-blob-detector">Blob-Detektor</div>
+<div class="i18n-string" id="i18n-string-bar-extraction">Balken-Extraktion</div>
+<div class="i18n-string" id="i18n-string-histogram">Histogramm</div>
+<div class="i18n-string" id="i18n-string-specify-foreground-color">Aufzeichnungs(Vordergrund)-Farbe angeben</div>
+<div class="i18n-string" id="i18n-string-specify-background-color">Hintergrundfarbe festlegen</div>
+<div class="i18n-string" id="i18n-string-no-datasets-to-export">Bitte fügen Sie vor dem exportieren Daten hinzu.</div>
+<div class="i18n-string" id="i18n-string-no-datasets-to-export-error">Fehler: Keine Datensätze zu exportieren!</div>
+<div class="i18n-string" id="i18n-string-add-dataset-error">Fehler beim Hinzufügen des Datensatzes!</div>
+<div class="i18n-string" id="i18n-string-rename-dataset-error">Fehler beim Umbenennen des Datensatzes!</div>
+<div class="i18n-string" id="i18n-string-dataset-exists-error">Ein Datensatz mit diesem Namen existiert bereits. Bitte wählen Sie einen anderen Namen.</div>
+<div class="i18n-string" id="i18n-string-rename-axes-error">Fehler beim Umbenennen der Achsen.</div>
+<div class="i18n-string" id="i18n-string-axes-exists-error">Eine Achse mit diesem Namen existiert bereits. Bitte wählen Sie einen anderen Namen.</div>
+<div class="i18n-string" id="i18n-string-add-dataset-count-error">Geben sie eine gültige Nummer hinzuzufügender Datensätze an!</div>
+<div class="i18n-string" id="i18n-string-dataset">Datensatz</div>
+<div class="i18n-string" id="i18n-string-datasets">Datensätze</div>
+<div class="i18n-string" id="i18n-string-measurements">Maße</div>
+<div class="i18n-string" id="i18n-string-axes">Achsen</div>
+<div class="i18n-string" id="i18n-string-distance">Entfernung</div>
+<div class="i18n-string" id="i18n-string-angle">Winkel</div>
+<div class="i18n-string" id="i18n-string-area">Fläche/Umfang</div>
+<div class="i18n-string" id="i18n-string-axes-name-xy">XY</div>
+<div class="i18n-string" id="i18n-string-axes-name-image">Bild</div>
+<div class="i18n-string" id="i18n-string-axes-name-bar">Balken</div>
+<div class="i18n-string" id="i18n-string-axes-name-polar">Polar</div>
+<div class="i18n-string" id="i18n-string-axes-name-ternary">Ternär</div>
+<div class="i18n-string" id="i18n-string-axes-name-map">Karte</div>
+<div class="i18n-string" id="i18n-string-axes-name-circular-chart-recorder">Kreisdiagramm</div>
+<div class="i18n-string" id="i18n-string-project">Projekt</div>
+<div class="i18n-string" id="i18n-string-distance-measurements">Entfernungsmessungen</div>
+<div class="i18n-string" id="i18n-string-angle-measurements">Winkelmessungen</div>
+<div class="i18n-string" id="i18n-string-area-measurements">Flächenmessungen</div>
+<div class="i18n-string" id="i18n-string-dataset-no-calibration">Unkalibrierter Datensatz</div>
+<div class="i18n-string" id="i18n-string-calibrate-dataset">Weisen Sie diesem Datensatz eine Achsenkalibration zu!</div>
+<div class="i18n-string" id="i18n-string-invalid-project">Ungültiges Projekt!</div>
+<div class="i18n-string" id="i18n-string-invalid-project-msg">Kein gültiges Projektdateiformat!</div>
+<div class="i18n-string" id="i18n-string-server-project-load-failed">Dieses Projekt konnte nicht vom Server geladen werden:</div>
+<div class="i18n-string" id="i18n-string-server-project-not-found">nicht gefunden</div>
+<div class="i18n-string" id="i18n-string-server-project-saved">Projekt gespeichert</div>
+<div class="i18n-string" id="i18n-string-server-project-saved-msg">Das Projekt wurde auf dem Server gespeichert:</div>
+<div class="i18n-string" id="i18n-string-server-project-save-failed">Projekt nicht gespeichert</div>
+<div class="i18n-string" id="i18n-string-server-project-save-failed-msg">Das Projekt konnte nicht auf dem Server gespeichert werden. Sie können es weiterhin mit „Projektdatei herunterladen“ herunterladen.</div>
+<div class="i18n-string" id="i18n-string-server-project-exists">Projekt existiert bereits</div>
+<div class="i18n-string" id="i18n-string-server-project-overwrite">Auf dem Server gibt es bereits ein Projekt mit diesem Namen. Ersetzen?</div>
+<div class="i18n-string" id="i18n-string-server-project-overwrite-button">Ersetzen</div>
+<div class="i18n-string" id="i18n-string-image">Bild</div>
+<div class="i18n-string" id="i18n-string-image-of">von</div>
+<div class="i18n-string" id="i18n-string-image-page">Seite</div>
+<div class="i18n-string" id="i18n-string-erase-mask-confirm-title">Alle löschen</div>
+<div class="i18n-string" id="i18n-string-erase-mask-confirm-text">Die gesamte Maske löschen? Dies kann nicht rückgängig gemacht werden.</div>
+<div class="i18n-string" id="i18n-string-ok">OK</div>
+<div class="i18n-string" id="i18n-string-cancel">Abbrechen</div>
+<div class="i18n-string" id="i18n-string-yes">Ja</div>
+<div class="i18n-string" id="i18n-string-no">Nein</div>
+<div class="i18n-string" id="i18n-string-tuple-delete-title">Punkttupel löschen</div>
+<div class="i18n-string" id="i18n-string-tuple-delete-text">Alle Punkte in diesem Tupel löschen?</div>
+<div class="i18n-string" id="i18n-string-group-delete-title">Gruppe löschen</div>
+<div class="i18n-string" id="i18n-string-group-delete-text">Alle Punkte in gelöschten Gruppen löschen?</div>
+<div class="i18n-string" id="i18n-string-point-group-group">Gruppe</div>
+<div class="i18n-string" id="i18n-string-point-group-delete-group">Gruppe löschen</div>
+<div class="i18n-string" id="i18n-string-point-group-primary-group">Primäre Gruppe</div>
+<div class="i18n-string" id="i18n-string-point-group-new-tuple">neues Tupel</div>
+<div class="i18n-string" id="i18n-string-template-matcher">Template-Matching</div>
+
+</body>
+
+</html>

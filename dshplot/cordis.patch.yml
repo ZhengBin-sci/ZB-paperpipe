@@ -1,0 +1,8 @@
+- insert:
+    - id: dshplot
+      name: dshplot
+      config:
+        wpDir: 'D:\PaperSpace\DSHPlot\WebPlotDigitizer'
+        projectsDir: 'D:\PaperSpace\DSHPlot\projects'
+        port: 18080
+        allowProjectWrites: true
