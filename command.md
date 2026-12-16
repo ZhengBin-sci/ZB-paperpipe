@@ -89,3 +89,22 @@ $env:NODE = "C:\path\to\node.exe"                        # 找不到 Node 时
 ```
 
 详细原理和限制见 [tools/zotero-export.md](tools/zotero-export.md)。
+
+## 第二步：生成图包（半 AI 试点）
+
+图包生成本身是脚本，不调用 AI。它为每张图准备：
+
+- `image.png`：待取数的图片
+- `packet.json`：来源文献、批注、图片尺寸等元数据
+- `candidates-lines.txt` / `candidates-colors.json`：WPD 自动检测的候选线条、刻度线和颜色
+
+```powershell
+uv run python tools\figure-packets.py `
+  --out digitized\pilot-20261216 `
+  --case 'simple_clear=zotero-figures\00_Inbox\VADBP69S\图5.png' `
+  --case 'simple_blurry=zotero-figures\00_Inbox\FJCNPNY6\图2.png'
+```
+
+- `--case` 可重复，格式为 `名字=图片路径`，名字只用来创建图包子目录；
+- 之后由 AI 读取图包并写 `spec.json`，再由 WPD 取数和校验；
+- 图包、spec、结果和 overlay 都在 `digitized/` 下，默认不提交。
