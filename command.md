@@ -1,4 +1,42 @@
-# Zotero 批注图导出命令
+# DSHPlot 取数流程
+
+## 简化流程（默认，先做这个）
+
+每张图两条命令；AI 只改 `recipe.json`，不写完整 spec。
+
+```powershell
+cd D:\PaperSpace\DSHPlot
+
+# 1. 导出或复用图片 + 生成候选线/颜色 + recipe 模板
+uv run python tools\dshplot-flow.py prep `
+  --item-key VADBP69S --tag 图5 `
+  --out digitized\flow\simple_clear
+# 也可以直接给已有图片： --image zotero-figures\...\图5.png
+```
+
+第二步由 AI 只改 `digitized\flow\simple_clear\recipe.json`：
+
+- `chart` 填 `bar` 或 `xy`；
+- 柱状图：`axis_ticks`（值轴刻度，自下而上）、`categories`（类别标签，从左到右）、`series`（每项 `{name, color}`）；
+- XY 图：`x_ticks`（左→右）、`y_ticks`（下→上）、`series`（每项 `{name, color, algorithm, params?}`）；
+- `hints` 里的颜色和刻度像素由脚本读取，不用改；`name` 可改。
+
+```powershell
+# 3. 自动生成 spec、取数、CSV、WPD 工程并校验
+uv run python tools\dshplot-flow.py finish digitized\flow\simple_clear
+```
+
+`finish` 会自动完成：坐标轴校准（用候选线）、数据框、柱心/误差线排除带、`spec.json`、WPD 取数、`projects\<name>.tar.gz`、CSV 和 `validate-digitization.py`。PASS 即结束；FAIL 时看 `overlay-image.png`，改 recipe 后加 `--overwrite` 重跑。
+
+- 自动流程先覆盖彩色/灰色填充柱状图和常规 XY；白色空心柱、多面板、图例压在数据上等复杂图走下面旧流程。
+- 可选覆盖字段：`box`、`y_ticks_px` / `x_ticks_px`、`y_log` / `x_log`、`distance`、`exclude`；XY 系列还支持 `params`、`xvals`、`points`、`include`。
+- `prep` 遇到已有 `recipe.json` 不会覆盖；要重新生成加 `--force`。
+
+## 旧流程（复杂图/回退）
+
+以下是完整的 Zotero 导出 → 图包 → AI 写 spec → 校验流程，复杂图或简化流程报错时使用。
+
+### Zotero 批注图导出命令
 
 在 `DSHPlot` 目录下执行。全部是本地命令，不需要 AI。
 
@@ -90,7 +128,7 @@ $env:NODE = "C:\path\to\node.exe"                        # 找不到 Node 时
 
 详细原理和限制见 [tools/zotero-export.md](tools/zotero-export.md)。
 
-## 第二步：生成图包（半 AI 试点）
+### 第二步：生成图包（半 AI 试点）
 
 图包生成本身是脚本，不调用 AI。它为每张图准备：
 
@@ -109,7 +147,7 @@ uv run python tools\figure-packets.py `
 - 之后由 AI 读取图包并写 `spec.json`，再由 WPD 取数和校验；
 - 图包、spec、结果和 overlay 都在 `digitized/` 下，默认不提交。
 
-## 第三步：自动校验
+### 第三步：自动校验
 
 ```powershell
 uv run python tools\validate-digitization.py `

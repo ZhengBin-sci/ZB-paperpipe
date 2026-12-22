@@ -26,7 +26,7 @@ cd DSHPlot
 
 - `dshplot/`：DSH 插件包（按钮 + 启动本地 WPD 服务）。
 - `WebPlotDigitizer/`：WebPlotDigitizer 5.4 源码和构建产物，含本地修改（见 `LOCAL_CHANGES.md`）。
-- `tools/`：WPD 构建、Zotero 批注导出、本地用户手册生成脚本。
+- `tools/`：WPD 构建、Zotero 批注导出、简化取数入口（`dshplot-flow.py`）、本地用户手册生成脚本。
 - `projects/`：本机 WPD 工程目录；工程文件不提交到仓库。
 - `AGENTS.md`：Codex/agent 工作区说明。
 - `NOTEBOOK_SETUP.md`：迁移、环境安装与验收说明。

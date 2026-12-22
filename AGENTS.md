@@ -5,6 +5,10 @@
 
 ## 取数任务
 
+**默认走简化流程**：`tools/dshplot-flow.py` 的 `prep` → AI 只填 `recipe.json` → `finish`，说明见 `command.md` 的「简化流程」。一条命令链会完成导出/图包、坐标轴、框、柱心排除带、spec、WPD 取数、工程、CSV 和自动校验；AI 不再手写整份 spec。
+
+只在简化流程报错或遇到复杂图（白色空心柱、多面板、图例压在数据上）时，才回退到旧流程：
+
 1. 先读 `WebPlotDigitizer/.agents/skills/digitize/SKILL.md` 和同目录的 `reference.md`，按其中流程执行。CLI 是 `WebPlotDigitizer/scripts/digitize/cli.js`。
 2. 在 `WebPlotDigitizer/` 目录下运行 CLI。要输出 WPD 工程时加 `--projects-dir <DSHPlot 绝对路径>/projects`，这样 18080 上的 DSHPlot 能看到。
 3. 图片来自 `zotero-figures/<文献Key>/<标签>.png`，或用 CLI 的 `prepare` 从 PDF 渲染。不要凭缩略预览估数；每个点都要用 overlay 复核。
