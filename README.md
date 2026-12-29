@@ -1,6 +1,6 @@
 # DSHPlot
 
-DSHPlot 是 DeepSeek Harness（DSH）里的本地图表取数入口，底层打包了 **WebPlotDigitizer（WPD）5.4**。它把 WPD 运行在本机，图表、PDF 和提取结果都留在本机浏览器与项目目录中。
+DSHPlot 是基于 **WebPlotDigitizer（WPD）5.4** 源代码定制开发的本地图表取数平台。它依托运行 DSH 的本机，将指定路径下的 `projects/` 设为 WPD 服务器的项目文件夹；主要供 AI 调用 WPD 工具提取图表数据，也可通过 DSHPlot 按钮人工打开 WPD 界面，查看工程和取数结果以复核、回溯。
 
 > **来源声明**：DSHPlot 基于 [WebPlotDigitizer 5.4](https://github.com/automeris-io/WebPlotDigitizer)（作者 Ankit Rohatgi / Automeris LLC）构建，是独立的本地集成和界面定制，**不是 WebPlotDigitizer 官方版本**，也不代表其背书。取数算法和界面基础来自 WPD；WPD 源码、许可证和本地修改记录都随本目录提供。
 

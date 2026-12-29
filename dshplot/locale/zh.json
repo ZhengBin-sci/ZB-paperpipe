@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "DSHPlot",
-    "description": "在对话输入区下方加一个 DSHPlot 按钮，点击后在新标签页打开本机的 WebPlotDigitizer（中文界面，http://127.0.0.1:18080）。在 WPD 中用「文件 → 保存项目 → 保存到服务器」把 .tar.gz 工程保存到 DSHPlot/projects，之后可在「从服务器加载项目」里重新打开编辑。服务只监听 127.0.0.1；使用前工作区里需已有构建好的 WebPlotDigitizer。"
+    "description": "基于 WebPlotDigitizer（WPD）5.4 源代码定制开发的本地图表取数插件。它在运行 DSH 的本机启动 WPD 服务，把指定路径下的 projects/ 配置为服务器项目文件夹；主要用于 AI 调用 WPD 工具提取图表数据，也可人工打开 WPD 界面查看工程和取数结果，便于复核与回溯。"
   }
 }

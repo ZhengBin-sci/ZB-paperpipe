@@ -1,6 +1,6 @@
 # DSHPlot
 
-DSH 插件：在 DSH 进程内用工作区构建好的 [WebPlotDigitizer](https://github.com/automeris-io/WebPlotDigitizer)（v5.4.0）自带的 `server.js` 起一个只监听 `127.0.0.1:18080` 的服务，在对话输入区提供 **DSHPlot** 入口按钮，并把 WPD 的工程保存目录指到工作区。
+DSH 插件：基于 [WebPlotDigitizer](https://github.com/automeris-io/WebPlotDigitizer)（v5.4.0）源代码定制开发。它在 DSH 进程内启动 WPD 自带的 `server.js`，只监听 `127.0.0.1:18080`，把指定路径下的 `projects/` 配置为服务器项目文件夹，并在对话输入区提供 **DSHPlot** 入口按钮。它主要供 AI 调用 WPD 工具提取图表数据，也可人工点击按钮打开 WPD 界面，查看工程和取数结果以复核、回溯。
 
 ## 使用
 

@@ -1,8 +1,8 @@
 {
   "name": "dshplot",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
-  "description": "Open a locally hosted WebPlotDigitizer from DSH, with project files saved in the workspace.",
+  "description": "Built from customized WebPlotDigitizer (WPD) 5.4 source for AI-driven chart digitization. Runs locally, with a projects/ directory at a specified path as the server-side project folder, and manual WPD access for reviewing and tracing results.",
   "type": "module",
   "exports": {
     ".": "./index.js",
@@ -19,7 +19,7 @@
     "README.md"
   ],
   "engines": {
-    "dsh": "^0.3.0-rc.2"
+    "dsh": "^0.4.0-rc.1"
   },
   "dsh": {
     "bundle": {

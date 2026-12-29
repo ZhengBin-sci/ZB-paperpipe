@@ -84,7 +84,7 @@ uv run python -c "import PIL; print(PIL.__version__)"
 
 ## 3. DSH 插件安装与配置
 
-先看 DSH 版本：插件 `engines.dsh` 是 `^0.3.0-rc.2`（0.3.x）。版本不在范围内先检查兼容性，不要硬装。
+先看 DSH 版本：插件 `engines.dsh` 是 `^0.4.0-rc.1`（0.4.x）。版本不在范围内先检查兼容性，不要硬装。
 
 打开 `dshplot\cordis.patch.yml`，把绝对路径改成本机路径：
 
