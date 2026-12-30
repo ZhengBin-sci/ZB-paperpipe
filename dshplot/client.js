@@ -8,11 +8,11 @@ window.__ModuleLoader__.load({
     const dicts = {
       zh: {
         'open.label': 'DSHPlot',
-        'open.title': '打开 DSHPlot（WebPlotDigitizer，新标签页）',
+        'open.title': '打开 DSHPlot 启动页（新标签页）',
       },
       en: {
         'open.label': 'DSHPlot',
-        'open.title': 'Open DSHPlot (WebPlotDigitizer in a new tab)',
+        'open.title': 'Open DSHPlot start page (in a new tab)',
       },
     };
 
@@ -23,10 +23,11 @@ window.__ModuleLoader__.load({
   gap: 7px;
   height: 28px;
   padding: 2px 12px 2px 3px;
-  border: 1px solid rgba(143, 214, 243, 0.32);
+  border: 1px solid rgba(31, 107, 168, 0.28);
   border-radius: 9px;
-  background: linear-gradient(135deg, rgba(31, 107, 168, 0.20) 0%, rgba(143, 214, 243, 0.07) 100%);
-  color: var(--dsw-alias-label-primary);
+  /* 颜色固定，不跟随 DSH 外观/皮肤的主题变量；!important 压过皮肤的 a:hover 着色。 */
+  background: linear-gradient(135deg, #dce9f3 0%, #eef5fa 100%);
+  color: #1b4f72 !important;
   font-family: inherit;
   font-size: 12px;
   font-weight: 600;
@@ -38,12 +39,12 @@ window.__ModuleLoader__.load({
   transition: background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
 }
 .dshplot-trigger:hover {
-  background: linear-gradient(135deg, rgba(31, 107, 168, 0.30) 0%, rgba(143, 214, 243, 0.14) 100%);
-  border-color: rgba(143, 214, 243, 0.55);
+  background: linear-gradient(135deg, #cfe1ef 0%, #e4f0f9 100%);
+  border-color: rgba(31, 107, 168, 0.45);
   box-shadow: 0 2px 6px rgba(9, 24, 40, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 .dshplot-trigger:active {
-  background: linear-gradient(135deg, rgba(31, 107, 168, 0.36) 0%, rgba(143, 214, 243, 0.18) 100%);
+  background: linear-gradient(135deg, #c2d9eb 0%, #dbeaf6 100%);
 }
 .dshplot-trigger:focus-visible {
   outline: 2px solid var(--dsw-alias-state-focus-ring);
@@ -93,9 +94,10 @@ window.__ModuleLoader__.load({
         const t = ctx.locale.bind(NS);
 
         function DshPlotButton() {
-          // 与 cordis.patch.yml 的 port 保持一致（默认 18080）。
-          // 直接进中文页面（WPD 的界面语言是独立页面，如 index.zh_CN.html）。
-          const href = 'http://127.0.0.1:18080/index.zh_CN.html';
+          // 打开 18081 上的 DSHPlot 启动页（WebPlotDigitizer/dshplot-start/），
+          // 由启动页的「Access WPD」进入同端口的 WPD 界面。
+          // 18080 是本插件自己启动的 WPD 服务，端口见 cordis.patch.yml。
+          const href = 'http://127.0.0.1:18081/dshplot-start/';
           return h(
             React.Fragment,
             null,

@@ -13,7 +13,7 @@
 | 让 agent 取数 / 导出 Zotero 批注（DSH 或 Codex） | 上面这些，再加 `.venv`（Pillow）、WPD 完整 dev 依赖、Chrome/Playwright Chromium、Zotero 本地 API 与本地 PDF |
 | 给只用 Codex 的同事 | `WebPlotDigitizer/` + `tools/` + `projects/`（可选）+ `pyproject.toml`/`uv.lock`；**不需要** `dshplot/` 和 DSH |
 
-本机路径下所有 `D:\PaperSpace\DSHPlot` 在别的电脑上换成实际路径。
+仓库可以克隆到任意目录；插件默认按自身位置查找仓库里的 `WebPlotDigitizer/` 和 `projects/`，正常安装不需要改路径。
 
 ## 1. 拷贝前：哪些不能拷
 
@@ -61,7 +61,7 @@ Test-Path .\node_modules\@playwright\test\package.json   # 应为 True
 
 - **必须装完整依赖（含 dev）**。`npm install --omit=dev` / `pnpm install --prod` 只够 DSHPlot 按钮打开 WPD，**不够** agent 取数和 Zotero 批注导出：`scripts/digitize/cli.js` 需要 `@playwright/test`。
 - 普通 `pnpm install` 可能误报 “Already up to date” 却不补链接；本机实测要用 `--force`。
-- 这一步会联网（`tarballjs` 是 Git 依赖，机器上要有 Git），也可能会用 `D:\.pnpm-store`。
+- 这一步会联网（`tarballjs` 是 Git 依赖，机器上要有 Git），也会使用 pnpm 的 content-addressable store（本机在 `D:\.pnpm-store`）。
 - 浏览器：Chrome 或 Playwright Chromium 二选一，本机两者都有。CLI 先试 Chromium，失败会回退到 Chrome。
 
 ### 2.2 Python 环境
@@ -86,15 +86,15 @@ uv run python -c "import PIL; print(PIL.__version__)"
 
 先看 DSH 版本：插件 `engines.dsh` 是 `^0.4.0-rc.1`（0.4.x）。版本不在范围内先检查兼容性，不要硬装。
 
-打开 `dshplot\cordis.patch.yml`，把绝对路径改成本机路径：
+默认不需要改 `dshplot\cordis.patch.yml`：插件会从自身位置找到仓库根下的 `WebPlotDigitizer/` 和 `projects/`。只有把 WPD 或工程目录放到别处时，才需要覆盖配置（把尖括号内容换成实际绝对路径）：
 
 ```yaml
 - insert:
     - id: dshplot
       name: dshplot
       config:
-        wpDir: 'D:\PaperSpace\DSHPlot\WebPlotDigitizer'
-        projectsDir: 'D:\PaperSpace\DSHPlot\projects'
+        wpDir: '<WebPlotDigitizer 的绝对路径>'
+        projectsDir: '<projects 的绝对路径>'
         port: 18080
         allowProjectWrites: true
 ```
@@ -121,7 +121,7 @@ const href = 'http://127.0.0.1:18080/index.zh_CN.html';
 
 打不开或按钮没反应时：看 DSH 日志里 `[dshplot]` 开头的警告；检查端口、`wpDir`/`projectsDir`、`node_modules` 里的 bootstrap-icons/pdfjs-dist/tarballjs。改过插件文件后在插件页重新启用或重启 DSH。
 
-**取数时注意**：`digitize/cli.js run --project` 默认写到 `WebPlotDigitizer/projects/`。要让 DSHPlot 的 18080 服务能看到，加 `--projects-dir D:\PaperSpace\DSHPlot\projects`，或者看工程时起 WPD 自己的服务并指向同一目录。
+**取数时注意**：`digitize/cli.js run --project` 默认写到 `WebPlotDigitizer/projects/`。要让 DSHPlot 的 18080 服务能看到，加 `--projects-dir <DSHPlot 路径>\projects`，或者看工程时起 WPD 自己的服务并指向同一目录。
 
 ## 5. 给只用 Codex 的同事
 
@@ -160,7 +160,7 @@ wasmUrl: '/node_modules/pdfjs-dist/wasm/'
 
 否则含 JPEG2000 图片的 PDF（如 `朱军涛 等 - 2016.pdf` 第 5 页）会渲染成空白图区，只剩图题；Zotero 里看却正常。补上后页内图正常。升级 WPD 时要重新检查这一点。这个修的是 digitize 工具，不影响 DSHPlot 按钮本身的 WPD 页面。
 - **界面精简（2026-12-16）**：`templates/_base.html` 左上角的 `automeris.io` 链接换成小号 `Acknowledge` 链接，点开 About/致谢弹窗；`templates/_tree.html` 去掉侧栏 “Support WPD” 区块；`templates/_popups.html` 的 About 弹窗保留 automeris.io 链接，赞助按钮也移进该弹窗（外部 Ko-fi 图片在本地验收时加载失败，改成自带的文字按钮）。HTML 用 `uv run --project <DSHPlot> python renderHTML.py` 重新渲染（在 `WebPlotDigitizer/` 目录下执行），不需要重建 JS。
-- **主题（2026-12-16）**：顶部栏蓝色 steelblue，淡灰页面/面板底（`#f7f9fb`）+ 基础字号 16px；左侧栏分隔线 3px steelblue；左侧快捷按钮放大、右侧工具按钮保持紧凑并整行内缩 14px；右侧设置面板加宽到 310px（容器 320px），缩放预览居中；主区与右侧栏之间原来的 5px 缝隙去掉（`javascript/widgets/layoutManager.js` + `#allContainer` 去掉左边距；改 JS 后需重建 WPD）；菜单、按钮、输入框、选中态和树列表都按新字号/配色调整；**主图显示区和右侧缩放预览保持白底**；浏览器标题和启动侧栏显示名称为 `DSHPlot v0.10`。改动在 `styles/constants.css`、`styles/styles.css`、`styles/widgets.css`、`javascript/widgets/layoutManager.js`、`templates/_base.html` 和 `templates/_sidebars.html`。
+- **主题（2026-12-16）**：顶部栏蓝色 steelblue，淡灰页面/面板底（`#f7f9fb`）+ 基础字号 16px；左侧栏分隔线 3px steelblue；左侧快捷按钮放大、右侧工具按钮保持紧凑并整行内缩 14px；右侧设置面板加宽到 310px（容器 320px），缩放预览居中；主区与右侧栏之间原来的 5px 缝隙去掉（`javascript/widgets/layoutManager.js` + `#allContainer` 去掉左边距；改 JS 后需重建 WPD）；菜单、按钮、输入框、选中态和树列表都按新字号/配色调整；**主图显示区和右侧缩放预览保持白底**；浏览器标题和启动侧栏显示名称为 `DSHPlot v0.2.0`。改动在 `styles/constants.css`、`styles/styles.css`、`styles/widgets.css`、`javascript/widgets/layoutManager.js`、`templates/_base.html` 和 `templates/_sidebars.html`。
 
 本机对 WPD 的完整改动清单也写在 `WebPlotDigitizer/LOCAL_CHANGES.md`，放到 GitHub 时保留它和 `LICENSE`。
 

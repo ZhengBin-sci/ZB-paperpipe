@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-16 16:24+0800\n"
+"POT-Creation-Date: 2026-12-30 20:45+0800\n"
 "PO-Revision-Date: 2026-07-26 23:59-0700\n"
 "Last-Translator: \n"
 "Language: ja\n"
@@ -14,15 +14,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: templates/_base.html:27
+#: templates/_base.html:34
 msgid "Web based tool to extract numerical data from plots and graph images."
 msgstr "プロットやグラフの画像から数値データを抽出するためのブラウザベースのツール。"
 
-#: templates/_base.html:48
+#: templates/_base.html:55
 msgid "Loading application, please wait..."
 msgstr "アプリケーションを読み込んでいます。しばらくお待ちください..."
 
-#: templates/_base.html:51
+#: templates/_base.html:58
 msgid ""
 "Problems loading? Make sure you have a recent version of Google Chrome, "
 "Firefox, Safari or Microsoft Edge installed."
@@ -30,47 +30,47 @@ msgstr ""
 "読み込みに問題がありますか？Google Chrome、Firefox、Safari、Microsoft Edge "
 "の最新版がインストールされていることを確認してください。"
 
-#: templates/_base.html:78
+#: templates/_base.html:85
 msgid "Rotate 90° counter-clockwise"
 msgstr "反時計回りに90°回転"
 
-#: templates/_base.html:81
+#: templates/_base.html:88
 msgid "Rotate 90° clockwise"
 msgstr "時計回りに90°回転"
 
-#: templates/_base.html:84
+#: templates/_base.html:91
 msgid "Zoom In (Ctrl/Cmd+Scroll)"
 msgstr "ズームイン（Ctrl/Cmd+スクロール）"
 
-#: templates/_base.html:85
+#: templates/_base.html:92
 msgid "Zoom Out (Ctrl/Cmd+Scroll)"
 msgstr "ズームアウト（Ctrl/Cmd+スクロール）"
 
-#: templates/_base.html:86
+#: templates/_base.html:93
 msgid "View actual size"
 msgstr "実際のサイズを表示"
 
-#: templates/_base.html:87
+#: templates/_base.html:94
 msgid "Fit image to screen"
 msgstr "画像を画面に合わせる"
 
-#: templates/_base.html:87
+#: templates/_base.html:94
 msgid "Fit"
 msgstr "フィット"
 
-#: templates/_base.html:88
+#: templates/_base.html:95
 msgid "Toggle extended crosshair"
 msgstr "拡張十字カーソルを切り替え"
 
-#: templates/_base.html:125
+#: templates/_base.html:96
+msgid "Change zoom settings"
+msgstr "拡大設定を変更"
+
+#: templates/_base.html:135
 msgid ""
 "Tip: nudge the selected point with the arrow keys (Shift: faster, zoom "
 "in: finer)"
 msgstr "ヒント: 選択した点は矢印キーで微調整できます（Shift: 速く、拡大: より細かく）"
-
-#: templates/_base.html:129
-msgid "Change zoom settings"
-msgstr "拡大設定を変更"
 
 #: templates/_menubar.html:21
 msgid "File"
@@ -591,7 +591,7 @@ msgstr "区切り文字は CSV ファイルに適用されます。設定は「�
 msgid "Export to Plotly"
 msgstr ""
 
-#: templates/_popups.html:390 templates/_toolbars.html:31
+#: templates/_popups.html:390 templates/_toolbars.html:36
 #: templates/_tree.html:54
 msgid "Add Dataset"
 msgstr "データセットを追加"
@@ -1163,10 +1163,11 @@ msgstr "回転補正をスキップ"
 
 #: templates/_sidebars.html:308 templates/_sidebars.html:345
 #: templates/_sidebars.html:534
+#, fuzzy
 msgid ""
-"Refer to the expected <a href=\"/docs/digitize/#input-format-for-"
-"calibration-values\" target=\"_blank\">input format for calibration "
-"values</a>, especially for dates and exponentials."
+"Refer to the expected <a href=\"/docs/#input-format-for-calibration-"
+"values\" target=\"_blank\">input format for calibration values</a>, "
+"especially for dates and exponentials."
 msgstr ""
 "較正値の<a href=\"/docs/digitize/#input-format-for-calibration-values\" "
 "target=\"_blank\">入力形式</a>（特に日付と指数表記の場合）をご確認ください。"
@@ -1701,15 +1702,19 @@ msgstr "テンプレートマッチング"
 msgid "Load Image/PDF"
 msgstr "画像/PDFを読み込む"
 
-#: templates/_toolbars.html:25
+#: templates/_toolbars.html:26
+msgid "Load Project"
+msgstr "プロジェクトを読み込む"
+
+#: templates/_toolbars.html:30
 msgid "Save Project"
 msgstr "プロジェクトを保存"
 
-#: templates/_toolbars.html:28
+#: templates/_toolbars.html:33
 msgid "Add Axes Calibration"
 msgstr "軸較正を追加"
 
-#: templates/_toolbars.html:39
+#: templates/_toolbars.html:44
 msgid "View Keyboard Shortcuts"
 msgstr "キーボードショートカットを表示"
 

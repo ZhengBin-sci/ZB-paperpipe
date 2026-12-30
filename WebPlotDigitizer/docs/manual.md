@@ -1,4 +1,4 @@
-# DSHPlot v0.10 用户手册
+# DSHPlot v0.2.0 用户手册
 
 DSHPlot 是 DeepSeek Harness（DSH）中的本地图表取数入口，底层使用 **WebPlotDigitizer（WPD）5.4**。它把 WPD 运行在本机，图表、PDF 和提取结果都留在本机浏览器与项目目录中。
 

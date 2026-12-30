@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-16 16:24+0800\n"
+"POT-Creation-Date: 2026-12-30 20:45+0800\n"
 "PO-Revision-Date: 2026-07-26 23:59-0700\n"
 "Last-Translator: \n"
 "Language: fr_FR\n"
@@ -14,17 +14,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: templates/_base.html:27
+#: templates/_base.html:34
 msgid "Web based tool to extract numerical data from plots and graph images."
 msgstr ""
 "Outil basé sur le Web pour extraire des données numériques à partir des "
 "graphes et des images graphiques."
 
-#: templates/_base.html:48
+#: templates/_base.html:55
 msgid "Loading application, please wait..."
 msgstr "Chargement de l'application, veuillez patienter..."
 
-#: templates/_base.html:51
+#: templates/_base.html:58
 msgid ""
 "Problems loading? Make sure you have a recent version of Google Chrome, "
 "Firefox, Safari or Microsoft Edge installed."
@@ -32,49 +32,49 @@ msgstr ""
 "Problèmes de chargement? Assurez-vous d'avoir installé une version "
 "récente de Google Chrome, Firefox, Safari ou Microsoft Edge."
 
-#: templates/_base.html:78
+#: templates/_base.html:85
 msgid "Rotate 90° counter-clockwise"
 msgstr "Pivoter de 90° dans le sens antihoraire"
 
-#: templates/_base.html:81
+#: templates/_base.html:88
 msgid "Rotate 90° clockwise"
 msgstr "Pivoter de 90° dans le sens horaire"
 
-#: templates/_base.html:84
+#: templates/_base.html:91
 msgid "Zoom In (Ctrl/Cmd+Scroll)"
 msgstr "Zoom avant (Ctrl/Cmd+Molette)"
 
-#: templates/_base.html:85
+#: templates/_base.html:92
 msgid "Zoom Out (Ctrl/Cmd+Scroll)"
 msgstr "Zoom arrière (Ctrl/Cmd+Molette)"
 
-#: templates/_base.html:86
+#: templates/_base.html:93
 msgid "View actual size"
 msgstr "Afficher la taille réelle"
 
-#: templates/_base.html:87
+#: templates/_base.html:94
 msgid "Fit image to screen"
 msgstr "Ajuster l'image à l'écran"
 
-#: templates/_base.html:87
+#: templates/_base.html:94
 msgid "Fit"
 msgstr "Adapter"
 
-#: templates/_base.html:88
+#: templates/_base.html:95
 msgid "Toggle extended crosshair"
 msgstr "Activer/désactiver le réticule étendu"
 
-#: templates/_base.html:125
+#: templates/_base.html:96
+msgid "Change zoom settings"
+msgstr "Modifier les paramètres de zoom"
+
+#: templates/_base.html:135
 msgid ""
 "Tip: nudge the selected point with the arrow keys (Shift: faster, zoom "
 "in: finer)"
 msgstr ""
 "Astuce : déplacez le point sélectionné avec les flèches du clavier (Maj :"
 " plus vite, zoom avant : plus fin)"
-
-#: templates/_base.html:129
-msgid "Change zoom settings"
-msgstr "Modifier les paramètres de zoom"
 
 #: templates/_menubar.html:21
 msgid "File"
@@ -614,7 +614,7 @@ msgstr ""
 msgid "Export to Plotly"
 msgstr ""
 
-#: templates/_popups.html:390 templates/_toolbars.html:31
+#: templates/_popups.html:390 templates/_toolbars.html:36
 #: templates/_tree.html:54
 msgid "Add Dataset"
 msgstr "Ajouter Dataset"
@@ -1215,10 +1215,11 @@ msgstr "Ignorer la correction de rotation"
 
 #: templates/_sidebars.html:308 templates/_sidebars.html:345
 #: templates/_sidebars.html:534
+#, fuzzy
 msgid ""
-"Refer to the expected <a href=\"/docs/digitize/#input-format-for-"
-"calibration-values\" target=\"_blank\">input format for calibration "
-"values</a>, especially for dates and exponentials."
+"Refer to the expected <a href=\"/docs/#input-format-for-calibration-"
+"values\" target=\"_blank\">input format for calibration values</a>, "
+"especially for dates and exponentials."
 msgstr ""
 "Reportez-vous au <a href=\"/docs/digitize/#input-format-for-calibration-"
 "values\" target=\"_blank\">format d'entrée attendu pour les valeurs de "
@@ -1779,15 +1780,19 @@ msgstr "Correspondance de modèles"
 msgid "Load Image/PDF"
 msgstr "Charger une image/un PDF"
 
-#: templates/_toolbars.html:25
+#: templates/_toolbars.html:26
+msgid "Load Project"
+msgstr "Charger le projet"
+
+#: templates/_toolbars.html:30
 msgid "Save Project"
 msgstr "Enregistrer le projet"
 
-#: templates/_toolbars.html:28
+#: templates/_toolbars.html:33
 msgid "Add Axes Calibration"
 msgstr "Ajouter une calibration d'axes"
 
-#: templates/_toolbars.html:39
+#: templates/_toolbars.html:44
 msgid "View Keyboard Shortcuts"
 msgstr "Voir les Raccourcis du Clavier"
 

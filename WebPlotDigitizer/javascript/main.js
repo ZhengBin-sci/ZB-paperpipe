@@ -65,7 +65,9 @@ wpd.handleLaunchArgs = function() {
     } else if (projectId != null) {
         wpd.saveResume.loadCloudProject(projectId);
     } else {
-        wpd.loadDefaultImage();
+        // Keep the start image in the background, but do not auto-open a modal.
+        // Load Image/PDF and Load Project remain available from the toolbar.
+        wpd.loadDefaultImage(false);
     }
 };
 

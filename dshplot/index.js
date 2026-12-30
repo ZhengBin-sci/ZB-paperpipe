@@ -43,7 +43,15 @@ export function apply(ctx, config = {}) {
 
   let wp;
   try {
-    wp = createRequire(import.meta.url)(serverFile);
+    const req = createRequire(import.meta.url);
+    // When the plugin is reloaded/toggled inside a running DSH process, make
+    // sure server.js is read again instead of reusing the old require cache.
+    try {
+      delete req.cache[req.resolve(serverFile)];
+    } catch {
+      // ignore a missing cache entry
+    }
+    wp = req(serverFile);
   } catch (error) {
     console.warn(`[dshplot] 加载 WebPlotDigitizer server.js 失败：${error instanceof Error ? error.message : error}`);
     return;

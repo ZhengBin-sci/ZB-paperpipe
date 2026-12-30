@@ -45,6 +45,47 @@ td {
     flex-wrap: wrap;
 }
 
+.current-project-banner {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 26px;
+    padding: 0 12px;
+    background: #f1f6fa;
+    border-bottom: 1px solid #c9d9e4;
+    color: #4b5f6d;
+    font-size: 12px;
+    line-height: 26px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.current-project-banner .current-project-caption {
+    color: #667b8a;
+}
+
+.current-project-banner #currentProjectName {
+    color: #2c6489;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.current-project-banner .current-project-sep {
+    color: #9aabb7;
+}
+
+.current-project-banner .current-project-path {
+    color: #667b8a;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+}
+
+.current-project-banner.is-local .current-project-path {
+    font-style: italic;
+}
+
 #topContainer .wpd-menu:hover>.wpd-menu-header,
 #topContainer .wpd-menu-header:hover {
     background: rgba(255, 255, 255, 0.16);
@@ -192,6 +233,15 @@ select>option {
     font-size: 19px;
 }
 
+#quick-actions-toolbar .load-project-gear {
+    display: inline-block;
+    transition: transform 0.25s ease;
+}
+
+#quick-actions-toolbar .toolbar-button:hover .load-project-gear {
+    transform: rotate(45deg);
+}
+
 .popupheading {
     font-size: 16px;
     text-align: left;
@@ -225,7 +275,7 @@ select>option {
     list-style: none;
     margin: 10px 5px;
     padding: 0;
-    max-height: 300px;
+    max-height: 320px;
     overflow-y: auto;
     border: thin #ccc solid;
 }
@@ -234,19 +284,67 @@ select>option {
     display: none;
 }
 
-.server-projects-list li {
+.server-projects-list ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.server-projects-list li.server-project-file {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     padding: 6px 8px;
     border-bottom: thin #eee solid;
 }
 
-.server-projects-list li:last-child {
+.server-projects-list li.server-project-file:last-child {
     border-bottom: none;
 }
 
-.server-projects-list li:hover {
+.server-projects-list li.server-project-file:hover {
     background: var(--wpd-accent-soft);
+}
+
+.server-projects-list li.server-project-group {
+    display: block;
+    padding: 0;
+    border-bottom: thin #eee solid;
+}
+
+.server-project-folder > summary {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    cursor: pointer;
+    font-weight: 600;
+    user-select: none;
+}
+
+.server-project-folder > summary::before {
+    content: "▸";
+    flex: 0 0 auto;
+    color: #555;
+}
+
+.server-project-folder[open] > summary::before {
+    content: "▾";
+}
+
+.server-project-folder > summary:hover {
+    background: var(--wpd-accent-soft);
+}
+
+.server-project-folder > summary .server-project-count {
+    color: #777;
+    font-weight: normal;
+}
+
+.server-project-folder > ul {
+    margin-left: 12px;
+    padding-left: 8px;
+    border-left: 2px solid #e5e5e5;
 }
 
 .server-project-size {
@@ -299,19 +397,6 @@ select>option {
     margin-left: 10px;
 }
 
-#zoom-settings-container {
-    position: absolute;
-    top: 5px;
-    right: 20px;
-    z-index: 3;
-}
-
-#zoom-settings-button {
-    width: 20px;
-    height: 20px;
-    font-size: 15px;
-    padding: 0px;
-}
 
 .colorOptionBox {
     display: inline-block;
@@ -383,4 +468,16 @@ select>option {
 
 label {
     vertical-align: top;
+}
+
+#acquireDataSidebar .manual-tool-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.4em), 1fr));
+    gap: 5px;
+}
+#acquireDataSidebar .manual-tool-row input {
+    box-sizing: border-box;
+    width: 100% !important; /* Override legacy inline button widths. */
+    min-height: 38px;
+    padding-inline: 3px;
 }

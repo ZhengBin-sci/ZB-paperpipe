@@ -152,7 +152,7 @@ wpd.ManualSelectionTool = class {
         } else if (wpd.keyCodes.isPeriod(ev.keyCode)) {
             wpd.pointGroups.nextGroup();
             return;
-        } else if (wpd.acquireData.isToolSwitchKey(ev.keyCode)) {
+        } else if (ev.altKey && ev.keyCode === 69 && wpd.acquireData.isToolSwitchKey(ev.keyCode)) {
             wpd.acquireData.switchToolOnKeyPress(String.fromCharCode(ev.keyCode).toLowerCase());
             return;
         } else {
@@ -271,7 +271,7 @@ wpd.DeleteDataPointTool = class {
     }
 
     onKeyDown(ev) {
-        if (wpd.acquireData.isToolSwitchKey(ev.keyCode)) {
+        if (ev.altKey && ev.keyCode === 69 && wpd.acquireData.isToolSwitchKey(ev.keyCode)) {
             wpd.acquireData.switchToolOnKeyPress(String.fromCharCode(ev.keyCode).toLowerCase());
         }
     }
@@ -520,7 +520,7 @@ wpd.AdjustDataPointTool = class {
     }
 
     onKeyDown(ev) {
-        if (wpd.acquireData.isToolSwitchKey(ev.keyCode)) {
+        if (ev.altKey && ev.keyCode === 69 && wpd.acquireData.isToolSwitchKey(ev.keyCode)) {
             wpd.acquireData.switchToolOnKeyPress(String.fromCharCode(ev.keyCode).toLowerCase());
             return;
         }
@@ -587,7 +587,7 @@ wpd.AdjustDataPointTool = class {
                         x,
                         y
                     } = wpd.graphicsWidget.getRotatedCoordinates(0, currentRotation, pointPx, pointPy));
-                } else if (wpd.keyCodes.isAlphabet(ev.keyCode, 'e')) {
+                } else if (ev.altKey && wpd.keyCodes.isAlphabet(ev.keyCode, 'e')) {
                     if (this._axes.dataPointsHaveLabels) {
                         selIndex = this._dataset.getSelectedPixels()[0];
                         ev.preventDefault();
@@ -595,7 +595,7 @@ wpd.AdjustDataPointTool = class {
                         wpd.dataPointLabelEditor.show(this._dataset, selIndex, this);
                         return;
                     }
-                } else if (wpd.keyCodes.isDel(ev.keyCode) || wpd.keyCodes.isBackspace(ev.keyCode)) {
+                } else if (ev.altKey && !ev.repeat && (wpd.keyCodes.isDel(ev.keyCode) || wpd.keyCodes.isBackspace(ev.keyCode))) {
                     this._dataset.removePixelAtIndex(selIndex);
                     this._dataset.unselectAll();
                     if (this._dataset.findNearestPixel(pointPx, pointPy) >= 0) {
@@ -744,7 +744,7 @@ wpd.EditLabelsTool = class {
     }
 
     onKeyDown(ev) {
-        if (wpd.acquireData.isToolSwitchKey(ev.keyCode)) {
+        if (ev.altKey && ev.keyCode === 69 && wpd.acquireData.isToolSwitchKey(ev.keyCode)) {
             wpd.acquireData.switchToolOnKeyPress(String.fromCharCode(ev.keyCode).toLowerCase());
         }
     }

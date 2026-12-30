@@ -2,7 +2,9 @@
     - id: dshplot
       name: dshplot
       config:
-        wpDir: 'D:\PaperSpace\DSHPlot\WebPlotDigitizer'
-        projectsDir: 'D:\PaperSpace\DSHPlot\projects'
+        # wpDir 和 projectsDir 默认取本插件上一级的 WebPlotDigitizer/ 和 projects/。
+        # 只有把这两个目录挪到别处时，才需要取消注释并按需填写绝对路径。
+        # wpDir: '<WebPlotDigitizer 绝对路径>'
+        # projectsDir: '<projects 绝对路径>'
         port: 18080
         allowProjectWrites: true

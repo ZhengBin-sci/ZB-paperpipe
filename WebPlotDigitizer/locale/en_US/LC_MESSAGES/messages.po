@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-16 16:24+0800\n"
+"POT-Creation-Date: 2026-12-30 20:45+0800\n"
 "PO-Revision-Date: 2016-12-12 23:09-0600\n"
 "Last-Translator: \n"
 "Language: en_US\n"
@@ -18,60 +18,60 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: templates/_base.html:27
+#: templates/_base.html:34
 msgid "Web based tool to extract numerical data from plots and graph images."
 msgstr ""
 
-#: templates/_base.html:48
+#: templates/_base.html:55
 msgid "Loading application, please wait..."
 msgstr ""
 
-#: templates/_base.html:51
+#: templates/_base.html:58
 msgid ""
 "Problems loading? Make sure you have a recent version of Google Chrome, "
 "Firefox, Safari or Microsoft Edge installed."
 msgstr ""
 
-#: templates/_base.html:78
+#: templates/_base.html:85
 msgid "Rotate 90° counter-clockwise"
 msgstr ""
 
-#: templates/_base.html:81
+#: templates/_base.html:88
 msgid "Rotate 90° clockwise"
 msgstr ""
 
-#: templates/_base.html:84
+#: templates/_base.html:91
 msgid "Zoom In (Ctrl/Cmd+Scroll)"
 msgstr ""
 
-#: templates/_base.html:85
+#: templates/_base.html:92
 msgid "Zoom Out (Ctrl/Cmd+Scroll)"
 msgstr ""
 
-#: templates/_base.html:86
+#: templates/_base.html:93
 msgid "View actual size"
 msgstr ""
 
-#: templates/_base.html:87
+#: templates/_base.html:94
 msgid "Fit image to screen"
 msgstr ""
 
-#: templates/_base.html:87
+#: templates/_base.html:94
 msgid "Fit"
 msgstr ""
 
-#: templates/_base.html:88
+#: templates/_base.html:95
 msgid "Toggle extended crosshair"
 msgstr ""
 
-#: templates/_base.html:125
+#: templates/_base.html:96
+msgid "Change zoom settings"
+msgstr ""
+
+#: templates/_base.html:135
 msgid ""
 "Tip: nudge the selected point with the arrow keys (Shift: faster, zoom "
 "in: finer)"
-msgstr ""
-
-#: templates/_base.html:129
-msgid "Change zoom settings"
 msgstr ""
 
 #: templates/_menubar.html:21
@@ -582,7 +582,7 @@ msgstr ""
 msgid "Export to Plotly"
 msgstr ""
 
-#: templates/_popups.html:390 templates/_toolbars.html:31
+#: templates/_popups.html:390 templates/_toolbars.html:36
 #: templates/_tree.html:54
 msgid "Add Dataset"
 msgstr ""
@@ -1153,9 +1153,9 @@ msgstr ""
 #: templates/_sidebars.html:308 templates/_sidebars.html:345
 #: templates/_sidebars.html:534
 msgid ""
-"Refer to the expected <a href=\"/docs/digitize/#input-format-for-"
-"calibration-values\" target=\"_blank\">input format for calibration "
-"values</a>, especially for dates and exponentials."
+"Refer to the expected <a href=\"/docs/#input-format-for-calibration-"
+"values\" target=\"_blank\">input format for calibration values</a>, "
+"especially for dates and exponentials."
 msgstr ""
 
 #: templates/_sidebars.html:312
@@ -1686,15 +1686,19 @@ msgstr ""
 msgid "Load Image/PDF"
 msgstr ""
 
-#: templates/_toolbars.html:25
+#: templates/_toolbars.html:26
+msgid "Load Project"
+msgstr "Load Project"
+
+#: templates/_toolbars.html:30
 msgid "Save Project"
 msgstr ""
 
-#: templates/_toolbars.html:28
+#: templates/_toolbars.html:33
 msgid "Add Axes Calibration"
 msgstr ""
 
-#: templates/_toolbars.html:39
+#: templates/_toolbars.html:44
 msgid "View Keyboard Shortcuts"
 msgstr ""
 
@@ -3344,5 +3348,13 @@ msgstr ""
 #~ msgstr ""
 
 #~ msgid "Licenses:"
+#~ msgstr ""
+
+#~ msgid ""
+#~ "Refer to the expected <a "
+#~ "href=\"/docs/digitize/#input-format-for-"
+#~ "calibration-values\" target=\"_blank\">input format "
+#~ "for calibration values</a>, especially for "
+#~ "dates and exponentials."
 #~ msgstr ""
 

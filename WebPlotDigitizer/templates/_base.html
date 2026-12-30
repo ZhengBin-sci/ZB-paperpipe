@@ -20,9 +20,16 @@
 <html>
 
 {% set wpdVersion = '5.4' %}
-{% set dshplotVersion = '0.10' %}
+{% set dshplotVersion = '0.2.0' %}
 
 <head>
+<script>
+if (location.pathname === '/') {
+    const localized = new URL(location.href);
+    localized.pathname = '/index.zh_CN.html';
+    location.replace(localized.href);
+}
+</script>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta name="Description" content="DSHPlot v{{ dshplotVersion }} - {{ _("Web based tool to extract numerical data from plots and graph images.") }}" />
     <meta name="Keywords" content="Plot, Digitizer, WebPlotDigitizer, Ankit Rohatgi, Extract Data, Convert Plots, XY, Polar, Ternary, Map, HTML5" />
@@ -85,7 +92,10 @@
                     <button type="button" onclick="wpd.graphicsWidget.zoomOut();" class="toolbar-button has-tooltip" data-tooltip="{{ _('Zoom Out (Ctrl/Cmd+Scroll)') }}">-</button>
                     <button type="button" onclick="wpd.graphicsWidget.zoom100perc();" class="toolbar-button has-tooltip" data-tooltip="{{ _('View actual size') }}">100%</button>
                     <button type="button" onclick="wpd.graphicsWidget.zoomFit();" class="toolbar-button has-tooltip" data-tooltip="{{ _('Fit image to screen') }}">{{ _("Fit") }}</button>
-                    <button onclick="wpd.graphicsWidget.toggleExtendedCrosshairBtn();" class="toolbar-button has-tooltip" style="background-image: url('images/crosshair.png'); background-repeat: no-repeat; background-position: center;" id="extended-crosshair-btn" data-tooltip="{{ _('Toggle extended crosshair') }}">&nbsp;</button>
+                    <button onclick="wpd.graphicsWidget.toggleExtendedCrosshairBtn();" class="toolbar-button has-tooltip" style="background-image: url('images/crosshair.png'); background-repeat: no-repeat; background-position: center;" id="extended-crosshair-btn" aria-keyshortcuts="Alt+X" data-tooltip="Alt+X · {{ _('Toggle extended crosshair') }}">&nbsp;</button>
+                    <button id="zoom-settings-button" class="toolbar-button has-tooltip" onclick="wpd.zoomView.showSettingsWindow();" data-tooltip="{{ _('Change zoom settings') }}">
+                    <i class="bi bi-gear-fill"></i>
+                </button>
                 </div>
 
             </div>
@@ -125,11 +135,7 @@
                 <div id="zoom-hint">{{ _("Tip: nudge the selected point with the arrow keys (Shift: faster, zoom in: finer)") }}</div>
             </div>
 
-            <div id="zoom-settings-container">
-                <button id="zoom-settings-button" class="has-tooltip" onclick="wpd.zoomView.showSettingsWindow();" data-tooltip="{{ _('Change zoom settings') }}">
-                    <i class="bi bi-gear-fill"></i>
-                </button>
-            </div>
+            
 
             <div style="position:relative;" id="sidebarControlsContainer">
                 <!-- side bars go here -->
@@ -145,6 +151,8 @@
     <!-- strings for translation -->
     {% include "_strings.html" %}
 
+<script src="dshplot-start/preferences.js"></script>
+<script src="javascript/workspaceShortcuts.js"></script>
 </body>
 
 </html>

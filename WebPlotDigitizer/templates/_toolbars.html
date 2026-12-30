@@ -22,6 +22,11 @@
         <button onclick="wpd.popup.show('loadNewImage');" class="toolbar-button has-tooltip" data-tooltip="{{ _('Load Image/PDF') }}">
             <i class="bi-image"></i> <span class="toolbar-button-label"></span>
         </button>
+        {% if app_mode != 'offline' %}
+        <button onclick="wpd.serverProjects.showList();" class="toolbar-button has-tooltip" data-tooltip="{{ _('Load Project') }}" aria-label="{{ _('Load Project') }}">
+            <i class="bi-gear-fill load-project-gear"></i> <span class="toolbar-button-label"></span>
+        </button>
+        {% endif %}
         <button onclick="wpd.saveResume.save();" class="toolbar-button has-tooltip" data-tooltip="{{ _('Save Project') }}">
             <i class="bi-save"></i> <span class="toolbar-button-label"></span>
         </button>

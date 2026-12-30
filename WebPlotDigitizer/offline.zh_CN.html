@@ -25,14 +25,21 @@
 
 
 <head>
+<script>
+if (location.pathname === '/') {
+    const localized = new URL(location.href);
+    localized.pathname = '/index.zh_CN.html';
+    location.replace(localized.href);
+}
+</script>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <meta name="Description" content="DSHPlot v0.10 - 基于Web的工具，用于从绘图和图形图像中提取数据。" />
+    <meta name="Description" content="DSHPlot v0.2.0 - 基于Web的工具，用于从绘图和图形图像中提取数据。" />
     <meta name="Keywords" content="Plot, Digitizer, WebPlotDigitizer, Ankit Rohatgi, Extract Data, Convert Plots, XY, Polar, Ternary, Map, HTML5" />
     <meta name="Author" content="Ankit Rohatgi" />
     <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="pragma" content="no-cache" />
     <meta http-equiv="expires" content="-1" />
-    <title>DSHPlot v0.10</title>
+    <title>DSHPlot v0.2.0</title>
     <link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="styles/styles.css" type="text/css" media="screen" />
     <link rel="stylesheet" href="styles/widgets.css" type="text/css" media="screen" />
@@ -127,6 +134,7 @@
         <button onclick="wpd.popup.show('loadNewImage');" class="toolbar-button has-tooltip" data-tooltip="加载图像/PDF">
             <i class="bi-image"></i> <span class="toolbar-button-label"></span>
         </button>
+        
         <button onclick="wpd.saveResume.save();" class="toolbar-button has-tooltip" data-tooltip="保存项目">
             <i class="bi-save"></i> <span class="toolbar-button-label"></span>
         </button>
@@ -157,7 +165,10 @@
                     <button type="button" onclick="wpd.graphicsWidget.zoomOut();" class="toolbar-button has-tooltip" data-tooltip="缩小（Ctrl/Cmd+滚动）">-</button>
                     <button type="button" onclick="wpd.graphicsWidget.zoom100perc();" class="toolbar-button has-tooltip" data-tooltip="查看实际大小">100%</button>
                     <button type="button" onclick="wpd.graphicsWidget.zoomFit();" class="toolbar-button has-tooltip" data-tooltip="使图像适应屏幕">适合</button>
-                    <button onclick="wpd.graphicsWidget.toggleExtendedCrosshairBtn();" class="toolbar-button has-tooltip" style="background-image: url('images/crosshair.png'); background-repeat: no-repeat; background-position: center;" id="extended-crosshair-btn" data-tooltip="切换扩展十字准线">&nbsp;</button>
+                    <button onclick="wpd.graphicsWidget.toggleExtendedCrosshairBtn();" class="toolbar-button has-tooltip" style="background-image: url('images/crosshair.png'); background-repeat: no-repeat; background-position: center;" id="extended-crosshair-btn" aria-keyshortcuts="Alt+X" data-tooltip="Alt+X · 切换扩展十字准线">&nbsp;</button>
+                    <button id="zoom-settings-button" class="toolbar-button has-tooltip" onclick="wpd.zoomView.showSettingsWindow();" data-tooltip="更改缩放设置">
+                    <i class="bi bi-gear-fill"></i>
+                </button>
                 </div>
 
             </div>
@@ -304,11 +315,7 @@
                 <div id="zoom-hint">提示：可用方向键微调所选点（按住 Shift 更快，放大后更精细）</div>
             </div>
 
-            <div id="zoom-settings-container">
-                <button id="zoom-settings-button" class="has-tooltip" onclick="wpd.zoomView.showSettingsWindow();" data-tooltip="更改缩放设置">
-                    <i class="bi bi-gear-fill"></i>
-                </button>
-            </div>
+            
 
             <div style="position:relative;" id="sidebarControlsContainer">
                 <!-- side bars go here -->
@@ -324,13 +331,13 @@
 <!-- acquire data -->
 <div id="acquireDataSidebar" class="sidebar">
     <p class="sidebar-title">手动提取</p>
-    <p>
-        <input type="button" value="增加点 (A)" onclick="wpd.acquireData.manualSelection();" style="width:115px;" id="manual-select-button">
-        <input type="button" value="调整点 (S)" onClick="wpd.acquireData.adjustPoints();" style="width: 115px;" id="manual-adjust-button">
+    <p class="manual-tool-row">
+        <input type="button" value="增加点 (A)" onclick="wpd.acquireData.manualSelection();" style="width:115px;" aria-keyshortcuts="A" id="manual-select-button">
+        <input type="button" value="调整点 (S)" onClick="wpd.acquireData.adjustPoints();" style="width: 115px;" aria-keyshortcuts="S" id="manual-adjust-button">
     </p>
-    <p>
-        <input type="button" value="删除点 (D)" onclick="wpd.acquireData.deletePoint();" style="width: 115px;" id="delete-point-button">
-        <input type="button" value="编辑标签 (E)" id="edit-data-labels" onclick="wpd.acquireData.editLabels();" style="display: none; width: 115px;">
+    <p class="manual-tool-row">
+        <input type="button" value="删除点 (D)" onclick="wpd.acquireData.deletePoint();" style="width: 115px;" aria-keyshortcuts="D" id="delete-point-button">
+        <input type="button" value="编辑标签 (Alt+E)" aria-keyshortcuts="Alt+E" id="edit-data-labels" onclick="wpd.acquireData.editLabels();" style="display: none; width: 115px;">
     </p>
     <br />
     <p class="sidebar-title">自动提取</p>
@@ -514,7 +521,7 @@
 
 <!-- startup sidebar -->
 <div id="start-sidebar" class="sidebar">
-    <p class="sidebar-title">DSHPlot v0.10</p>
+    <p class="sidebar-title">DSHPlot v0.2.0</p>
     <br />
     <center>
         <p><input type="button" value="导入图片" style="width: 180px;" onclick="wpd.popup.show('loadNewImage');" /></p>
@@ -1524,6 +1531,8 @@
 <div class="i18n-string" id="i18n-string-point-group-new-tuple">添加新元组</div>
 <div class="i18n-string" id="i18n-string-template-matcher">模板匹配</div>
 
+<script src="dshplot-start/preferences.js"></script>
+<script src="javascript/workspaceShortcuts.js"></script>
 </body>
 
 </html>

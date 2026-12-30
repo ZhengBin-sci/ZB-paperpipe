@@ -25,14 +25,21 @@
 
 
 <head>
+<script>
+if (location.pathname === '/') {
+    const localized = new URL(location.href);
+    localized.pathname = '/index.zh_CN.html';
+    location.replace(localized.href);
+}
+</script>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <meta name="Description" content="DSHPlot v0.10 - Веб-инструмент для извлечения числовых данных из изображений графиков и диаграмм." />
+    <meta name="Description" content="DSHPlot v0.2.0 - Веб-инструмент для извлечения числовых данных из изображений графиков и диаграмм." />
     <meta name="Keywords" content="Plot, Digitizer, WebPlotDigitizer, Ankit Rohatgi, Extract Data, Convert Plots, XY, Polar, Ternary, Map, HTML5" />
     <meta name="Author" content="Ankit Rohatgi" />
     <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="pragma" content="no-cache" />
     <meta http-equiv="expires" content="-1" />
-    <title>DSHPlot v0.10</title>
+    <title>DSHPlot v0.2.0</title>
     <link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="styles/styles.css" type="text/css" media="screen" />
     <link rel="stylesheet" href="styles/widgets.css" type="text/css" media="screen" />
@@ -213,6 +220,11 @@
         <button onclick="wpd.popup.show('loadNewImage');" class="toolbar-button has-tooltip" data-tooltip="Загрузить изображение/PDF">
             <i class="bi-image"></i> <span class="toolbar-button-label"></span>
         </button>
+        
+        <button onclick="wpd.serverProjects.showList();" class="toolbar-button has-tooltip" data-tooltip="Загрузить проект" aria-label="Загрузить проект">
+            <i class="bi-gear-fill load-project-gear"></i> <span class="toolbar-button-label"></span>
+        </button>
+        
         <button onclick="wpd.saveResume.save();" class="toolbar-button has-tooltip" data-tooltip="Сохранить проект">
             <i class="bi-save"></i> <span class="toolbar-button-label"></span>
         </button>
@@ -243,7 +255,10 @@
                     <button type="button" onclick="wpd.graphicsWidget.zoomOut();" class="toolbar-button has-tooltip" data-tooltip="Уменьшить (Ctrl/Cmd+прокрутка)">-</button>
                     <button type="button" onclick="wpd.graphicsWidget.zoom100perc();" class="toolbar-button has-tooltip" data-tooltip="Показать реальный размер">100%</button>
                     <button type="button" onclick="wpd.graphicsWidget.zoomFit();" class="toolbar-button has-tooltip" data-tooltip="Вписать изображение в экран">Вписать</button>
-                    <button onclick="wpd.graphicsWidget.toggleExtendedCrosshairBtn();" class="toolbar-button has-tooltip" style="background-image: url('images/crosshair.png'); background-repeat: no-repeat; background-position: center;" id="extended-crosshair-btn" data-tooltip="Переключить расширенное перекрестие">&nbsp;</button>
+                    <button onclick="wpd.graphicsWidget.toggleExtendedCrosshairBtn();" class="toolbar-button has-tooltip" style="background-image: url('images/crosshair.png'); background-repeat: no-repeat; background-position: center;" id="extended-crosshair-btn" aria-keyshortcuts="Alt+X" data-tooltip="Alt+X · Переключить расширенное перекрестие">&nbsp;</button>
+                    <button id="zoom-settings-button" class="toolbar-button has-tooltip" onclick="wpd.zoomView.showSettingsWindow();" data-tooltip="Изменить настройки масштаба">
+                    <i class="bi bi-gear-fill"></i>
+                </button>
                 </div>
 
             </div>
@@ -390,11 +405,7 @@
                 <div id="zoom-hint">Совет: выбранную точку можно сдвигать клавишами со стрелками (Shift — быстрее, при увеличении — точнее)</div>
             </div>
 
-            <div id="zoom-settings-container">
-                <button id="zoom-settings-button" class="has-tooltip" onclick="wpd.zoomView.showSettingsWindow();" data-tooltip="Изменить настройки масштаба">
-                    <i class="bi bi-gear-fill"></i>
-                </button>
-            </div>
+            
 
             <div style="position:relative;" id="sidebarControlsContainer">
                 <!-- side bars go here -->
@@ -410,13 +421,13 @@
 <!-- acquire data -->
 <div id="acquireDataSidebar" class="sidebar">
     <p class="sidebar-title">Ручное извлечение</p>
-    <p>
-        <input type="button" value="Добавить точку (A)" onclick="wpd.acquireData.manualSelection();" style="width:115px;" id="manual-select-button">
-        <input type="button" value="Изменить точку (S)" onClick="wpd.acquireData.adjustPoints();" style="width: 115px;" id="manual-adjust-button">
+    <p class="manual-tool-row">
+        <input type="button" value="Добавить точку (A)" onclick="wpd.acquireData.manualSelection();" style="width:115px;" aria-keyshortcuts="A" id="manual-select-button">
+        <input type="button" value="Изменить точку (S)" onClick="wpd.acquireData.adjustPoints();" style="width: 115px;" aria-keyshortcuts="S" id="manual-adjust-button">
     </p>
-    <p>
-        <input type="button" value="Удалить точку (D)" onclick="wpd.acquireData.deletePoint();" style="width: 115px;" id="delete-point-button">
-        <input type="button" value="Редактировать метки (E)" id="edit-data-labels" onclick="wpd.acquireData.editLabels();" style="display: none; width: 115px;">
+    <p class="manual-tool-row">
+        <input type="button" value="Удалить точку (D)" onclick="wpd.acquireData.deletePoint();" style="width: 115px;" aria-keyshortcuts="D" id="delete-point-button">
+        <input type="button" value="Редактировать метки (Alt+E)" aria-keyshortcuts="Alt+E" id="edit-data-labels" onclick="wpd.acquireData.editLabels();" style="display: none; width: 115px;">
     </p>
     <br />
     <p class="sidebar-title">Автоматическое извлечение</p>
@@ -600,7 +611,7 @@
 
 <!-- startup sidebar -->
 <div id="start-sidebar" class="sidebar">
-    <p class="sidebar-title">DSHPlot v0.10</p>
+    <p class="sidebar-title">DSHPlot v0.2.0</p>
     <br />
     <center>
         <p><input type="button" value="Загрузить изображение" style="width: 180px;" onclick="wpd.popup.show('loadNewImage');" /></p>
@@ -1610,6 +1621,8 @@
 <div class="i18n-string" id="i18n-string-point-group-new-tuple">новый кортеж</div>
 <div class="i18n-string" id="i18n-string-template-matcher">Сопоставление с шаблоном</div>
 
+<script src="dshplot-start/preferences.js"></script>
+<script src="javascript/workspaceShortcuts.js"></script>
 </body>
 
 </html>

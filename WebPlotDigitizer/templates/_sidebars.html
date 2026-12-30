@@ -27,13 +27,13 @@
 <!-- acquire data -->
 <div id="acquireDataSidebar" class="sidebar">
     <p class="sidebar-title">{{ _("Manual Extraction") }}</p>
-    <p>
-        <input type="button" value="{{ _("Add Point") }} (A)" onclick="wpd.acquireData.manualSelection();" style="width:115px;" id="manual-select-button">
-        <input type="button" value="{{ _("Adjust Point") }} (S)" onClick="wpd.acquireData.adjustPoints();" style="width: 115px;" id="manual-adjust-button">
+    <p class="manual-tool-row">
+        <input type="button" value="{{ _("Add Point") }} (A)" onclick="wpd.acquireData.manualSelection();" style="width:115px;" aria-keyshortcuts="A" id="manual-select-button">
+        <input type="button" value="{{ _("Adjust Point") }} (S)" onClick="wpd.acquireData.adjustPoints();" style="width: 115px;" aria-keyshortcuts="S" id="manual-adjust-button">
     </p>
-    <p>
-        <input type="button" value="{{ _("Delete Point") }} (D)" onclick="wpd.acquireData.deletePoint();" style="width: 115px;" id="delete-point-button">
-        <input type="button" value="{{ _("Edit Labels") }} (E)" id="edit-data-labels" onclick="wpd.acquireData.editLabels();" style="display: none; width: 115px;">
+    <p class="manual-tool-row">
+        <input type="button" value="{{ _("Delete Point") }} (D)" onclick="wpd.acquireData.deletePoint();" style="width: 115px;" aria-keyshortcuts="D" id="delete-point-button">
+        <input type="button" value="{{ _("Edit Labels") }} (Alt+E)" aria-keyshortcuts="Alt+E" id="edit-data-labels" onclick="wpd.acquireData.editLabels();" style="display: none; width: 115px;">
     </p>
     <br />
     <p class="sidebar-title">{{ _("Automatic Extraction") }}</p>
