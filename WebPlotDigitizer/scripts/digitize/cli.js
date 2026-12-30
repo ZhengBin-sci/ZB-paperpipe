@@ -176,6 +176,7 @@ function wpdScripts() {
         ...js('javascript/controllers'),
         ...['events', 'compression', 'zipWriter', 'matWriter', 'xlsxWriter', 'tableExport', 'dataExport']
         .map((s) => `javascript/services/${s}.js`),
+        'scripts/digitize/errorbars.js',
         'scripts/digitize/page.js',
     ];
 }

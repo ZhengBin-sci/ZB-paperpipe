@@ -9,6 +9,7 @@ an AI or human review.
 import argparse
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -36,6 +37,36 @@ def is_missing(value):
     if isinstance(value, float) and (math.isnan(value) or math.isinf(value)):
         return True
     return False
+
+
+def error_axes_of(dataset_spec):
+    """Return {axis: config} for a dataset's errorBars, or {}."""
+    raw = dataset_spec.get("errorBars")
+    if not raw:
+        return {}
+    axes = {}
+    if raw is True:
+        return {"y": {}}
+    if isinstance(raw, str):
+        for part in re.split(r"[\s,+]+", raw.strip()):
+            key = part.lower()
+            if key in ("both", "xy"):
+                axes.update({"x": {}, "y": {}})
+            elif key in ("x", "y"):
+                axes[key] = {}
+        return axes
+    if isinstance(raw, (list, tuple)):
+        for part in raw:
+            key = str(part).lower()
+            if key in ("x", "y"):
+                axes[key] = {}
+        return axes
+    if isinstance(raw, dict):
+        for axis, val in raw.items():
+            if axis not in ("x", "y") or val is None or val is False:
+                continue
+            axes[axis] = val if isinstance(val, dict) else {}
+    return axes
 
 
 def check_spec(spec_path, max_axis_error):
@@ -156,8 +187,10 @@ def check_spec(spec_path, max_axis_error):
         if dataset_name not in results_datasets:
             errors.append(f"dataset missing in results: {dataset_name}")
 
-    for dataset_name in results_datasets:
-        if dataset_name not in spec_datasets:
+    for dataset_name, result_entry in results_datasets.items():
+        if dataset_name not in spec_datasets and not (
+            isinstance(result_entry, dict) and result_entry.get("generated")
+        ):
             warnings.append(f"dataset in results but not in spec: {dataset_name}")
 
     for dataset_name, dataset_spec in spec_datasets.items():
@@ -217,6 +250,166 @@ def check_spec(spec_path, max_axis_error):
                         f"column {field_name}"
                     )
                     row["status"] = "fail"
+
+        # ------------------------------------------------------ error bars
+        expected_errors = error_axes_of(dataset_spec)
+        if expected_errors:
+            before_errors = len(errors)
+            error_report = {}
+            base_row_count = len(rows)
+            for axis in ("x", "y"):
+                if axis not in expected_errors:
+                    continue
+                axis_errors_before = len(errors)
+                axis_warnings_before = len(warnings)
+                cfg = expected_errors[axis] if isinstance(expected_errors[axis], dict) else {}
+                requested = str(cfg.get("directions", "auto")).strip().lower()
+                requested = {"plus": "upper", "minus": "lower"}.get(requested, requested)
+                if requested not in ("auto", "both", "upper", "lower"):
+                    requested = "auto"
+                optional = bool(cfg.get("optional", False))
+                if requested == "upper":
+                    sides = ["upper"]
+                elif requested == "lower":
+                    sides = ["lower"]
+                else:
+                    sides = ["upper", "lower"]
+                result_error_info = (result_ds.get("errorBars") or {}).get("axes", {}).get(axis, {})
+                ds_names = result_error_info.get("datasets", {}) if isinstance(result_error_info, dict) else {}
+                if not isinstance(ds_names, dict):
+                    ds_names = {}
+                side_sources = {}
+                missing = {}
+                dataset_names = {}
+                for side in sides:
+                    derived_name = ds_names.get(side)
+                    dataset_names[side] = derived_name
+                    derived = results_datasets.get(derived_name) if derived_name else None
+                    source_rows = []
+                    valid = False
+                    if derived is not None:
+                        generated = derived.get("generated") or {}
+                        if (
+                            generated.get("from") == dataset_name
+                            and generated.get("axis") == axis
+                            and generated.get("side") == side
+                        ):
+                            valid = True
+                        else:
+                            errors.append(
+                                f"dataset {dataset_name}: generated {axis} {side} dataset "
+                                f"{derived_name!r} has wrong 'generated' metadata"
+                            )
+                        dfields = derived.get("fields", [])
+                        drows = derived.get("rows", [])
+                        source_rows = derived.get("sourceRows")
+                        if not isinstance(source_rows, list) or len(source_rows) != len(drows):
+                            errors.append(
+                                f"generated dataset {derived_name}: sourceRows missing or does not match rows"
+                            )
+                            source_rows = list(range(len(drows)))
+                        if derived.get("count", len(drows)) != len(drows):
+                            errors.append(
+                                f"generated dataset {derived_name}: count does not match rows"
+                            )
+                        good_rows = []
+                        for ri, source_row in enumerate(source_rows):
+                            if (
+                                not isinstance(source_row, int)
+                                or source_row < 0
+                                or source_row >= base_row_count
+                            ):
+                                errors.append(
+                                    f"generated dataset {derived_name}: invalid sourceRows entry {source_row!r}"
+                                )
+                            else:
+                                good_rows.append(source_row)
+                        if len(set(good_rows)) != len(good_rows):
+                            errors.append(f"generated dataset {derived_name}: duplicate sourceRows")
+                        for ri, drow in enumerate(drows):
+                            if len(dfields) and len(drow) != len(dfields):
+                                errors.append(
+                                    f"generated dataset {derived_name}: row {ri} has "
+                                    f"{len(drow)} values, expected {len(dfields)}"
+                                )
+                                continue
+                            for vi, value in enumerate(drow):
+                                fname = dfields[vi] if vi < len(dfields) else vi
+                                if fname == "Label":
+                                    continue
+                                if is_missing(value):
+                                    errors.append(
+                                        f"generated dataset {derived_name}: missing value at row {ri}, column {fname}"
+                                    )
+                        source_rows = good_rows if valid else []
+                    side_sources[side] = set(source_rows) if valid else None
+                    missing[side] = [
+                        ri for ri in range(base_row_count)
+                        if ri not in (set(source_rows) if valid else set())
+                    ]
+                present = [s for s in sides if side_sources.get(s) is not None]
+                covered = set()
+                for side in present:
+                    covered.update(side_sources[side] or set())
+                missing_all = [ri for ri in range(base_row_count) if ri not in covered]
+
+                def report(message):
+                    if optional:
+                        warnings.append(message)
+                    else:
+                        errors.append(message)
+
+                if requested == "auto":
+                    if not present:
+                        report(
+                            f"dataset {dataset_name}: {axis} error bars requested but results "
+                            "have no generated upper/lower datasets"
+                        )
+                    elif missing_all:
+                        labels = []
+                        for ri in missing_all[:12]:
+                            if "Label" in fields and fields.index("Label") < len(rows[ri]):
+                                labels.append(str(rows[ri][fields.index("Label")]))
+                            else:
+                                labels.append(str(ri))
+                        report(
+                            f"dataset {dataset_name}: no {axis} error bar found at "
+                            f"{len(missing_all)} row(s): {', '.join(labels)}"
+                        )
+                    for side in present:
+                        if missing.get(side) and len(missing[side]) < base_row_count:
+                            warnings.append(
+                                f"dataset {dataset_name}: {axis} {side} error not detected at "
+                                f"{len(missing[side])} row(s): {missing[side][:12]} "
+                                f"(auto accepts one-sided bars; point omitted from "
+                                f"{dataset_names.get(side)})"
+                            )
+                else:
+                    required_sides = sides
+                    for side in required_sides:
+                        if side_sources.get(side) is None or missing.get(side):
+                            bad = missing.get(side) or []
+                            report(
+                                f"dataset {dataset_name}: {axis} {side} error missing or invalid "
+                                f"for {len(bad)} row(s): {bad[:12]}"
+                            )
+                error_report[axis] = {
+                    "requested": requested,
+                    "optional": optional,
+                    "datasets": {s: dataset_names.get(s) for s in present},
+                    "missing": missing,
+                    "missingAll": missing_all,
+                    "status": "fail" if len(errors) > axis_errors_before else (
+                        "warn" if len(warnings) > axis_warnings_before else "pass"
+                    ),
+                }
+            row["errorBars"] = error_report
+            if len(errors) > before_errors:
+                row["status"] = "fail"
+            elif row.get("status") == "pass" and any(
+                w for w in warnings if f"dataset {dataset_name}:" in w
+            ):
+                row["status"] = "warn"
         datasets_report.append(row)
 
     status = "fail" if errors else ("warn" if warnings else "pass")

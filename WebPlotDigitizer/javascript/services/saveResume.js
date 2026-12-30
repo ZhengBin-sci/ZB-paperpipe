@@ -54,13 +54,37 @@ wpd.saveResume = (function() {
     }
 
     function stripIllegalCharacters(filename) {
-        return filename.replace(/[^a-zA-Z\d+\.\-_\s]/g, "_");
+        // keep letters and digits from any script; folder separators are
+        // handled separately by normalizeProjectPath()
+        return String(filename).replace(/[^\p{L}\p{N}+\.\-_\s]/gu, "_");
+    }
+
+    // Sanitize a project name typed in the save dialog. It may contain folders
+    // ("00_Inbox/VADBP69S/图5" or the same with backslashes); no extension is
+    // returned. Both / and \ are accepted and normalized to /.
+    function normalizeProjectPath(value) {
+        const raw = String(value == null ? '' : value).trim().replace(/\\/g, '/');
+        if (!raw) {
+            return '';
+        }
+        const withoutExt = raw.replace(/\.(tar\.gz|tgz|tar|json)$/i, '');
+        const parts = [];
+        for (let part of withoutExt.split('/')) {
+            part = part.replace(/[^\p{L}\p{N}_ .+()\-]/gu, '_').trim();
+            part = part.replace(/^[. ]+|[. ]+$/g, '');
+            if (part && part !== '.' && part !== '..') {
+                parts.push(part);
+            }
+        }
+        return parts.join('/');
     }
 
     function downloadJSON() {
         // get project name
-        let projectName =
-            stripIllegalCharacters(document.getElementById("project-name-input").value) + ".json";
+        let projectName = normalizeProjectPath(
+            document.getElementById("project-name-input").value
+        ).split('/').join('_') || 'wpd_project';
+        projectName += ".json";
 
         wpd.download.json(generateJSON(), projectName);
         wpd.popup.close('export-json-window');
@@ -73,6 +97,10 @@ wpd.saveResume = (function() {
         const json = generateJSON();
         const imageFiles = await wpd.graphicsWidget.getImageFiles();
         const imageFileNames = imageFiles.map(file => file.name);
+        // The tar's internal top-level folder is always a single folder name;
+        // the project path (which may include folders) is only the file name.
+        const folderName = String(projectName || 'wpd_project').split('/').filter(Boolean).pop() ||
+            'wpd_project';
 
         // projectInfo
         let projectInfo =
@@ -84,11 +112,11 @@ wpd.saveResume = (function() {
 
         // generate project file
         let tarWriter = new tarball.TarWriter();
-        tarWriter.addFolder(projectName + '/');
-        tarWriter.addTextFile(projectName + '/info.json', projectInfo);
-        tarWriter.addTextFile(projectName + '/wpd.json', json);
+        tarWriter.addFolder(folderName + '/');
+        tarWriter.addTextFile(folderName + '/info.json', projectInfo);
+        tarWriter.addTextFile(folderName + '/wpd.json', json);
         for (let i = 0; i < imageFiles.length; i++) {
-            tarWriter.addFile(projectName + '/' + imageFileNames[i], imageFiles[i]);
+            tarWriter.addFile(folderName + '/' + imageFileNames[i], imageFiles[i]);
         }
         const tarBytes = await tarWriter.write();
 
@@ -107,18 +135,20 @@ wpd.saveResume = (function() {
     }
 
     function getProjectName() {
-        return stripIllegalCharacters(document.getElementById('project-name-input').value.trim()) ||
+        return normalizeProjectPath(document.getElementById('project-name-input').value) ||
             'wpd_project';
     }
 
     async function downloadProject() {
         const projectName = getProjectName();
+        // A browser download cannot create folders: use the last name only.
+        const downloadName = projectName.split('/').filter(Boolean).pop() || 'wpd_project';
 
         // get images, write everything to a tar(.gz), and initiate download
         wpd.busyNote.show();
         wpd.popup.close('export-json-window');
         try {
-            const project = await buildProjectFile(projectName);
+            const project = await buildProjectFile(downloadName);
             wpd.download.file(project.bytes, project.fileName, project.mimeType);
         } finally {
             wpd.busyNote.close();
@@ -127,7 +157,7 @@ wpd.saveResume = (function() {
 
     // Load a JSON-only project onto the images already open. Resolves once it
     // is loaded; `quiet` skips the "loaded" message.
-    async function readJSONFileOnly(jsonFile, quiet) {
+    async function readJSONFileOnly(jsonFile, quiet, fromServer) {
         const json_data = JSON.parse(await jsonFile.text());
         resumeFromJSON(json_data);
 
@@ -139,6 +169,9 @@ wpd.saveResume = (function() {
             wpd.messagePopup.show(wpd.gettext('import-json'), wpd.gettext("json-data-loaded"));
         }
         afterProjectLoaded();
+        if (!fromServer && wpd.serverProjects && wpd.serverProjects.setLocalProject) {
+            wpd.serverProjects.setLocalProject(jsonFile.name);
+        }
     }
 
     function _readFileAsArrayBuffer(file) {
@@ -153,7 +186,7 @@ wpd.saveResume = (function() {
     // Load a project file (.tar or .tar.gz). Resolves to true once the project
     // is loaded, false if the file isn't a project; `quiet` skips the "loaded"
     // message.
-    async function readProjectFile(file, quiet) {
+    async function readProjectFile(file, quiet, fromServer) {
         wpd.busyNote.show();
         let fileInfo, tarReader;
         try {
@@ -195,7 +228,9 @@ wpd.saveResume = (function() {
                 } else {
                     mimeType = 'image/png';
                 }
-                const nameRegexp = new RegExp(projectName + '/', 'i');
+                const nameRegexp = new RegExp(
+                    projectName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '/', 'i'
+                );
                 const wpdimage = tarReader.getFileBlob(info.name, mimeType);
                 wpdimage.name = info.name.replace(nameRegexp, '');
                 wpdimages.push(wpdimage);
@@ -212,6 +247,9 @@ wpd.saveResume = (function() {
                     wpd.gettext('json-data-loaded'));
             }
             afterProjectLoaded();
+            if (!fromServer && wpd.serverProjects && wpd.serverProjects.setLocalProject) {
+                wpd.serverProjects.setLocalProject(file.name);
+            }
             return true;
         }
         wpd.messagePopup.show(wpd.gettext('invalid-project'), wpd.gettext('invalid-project-msg'));

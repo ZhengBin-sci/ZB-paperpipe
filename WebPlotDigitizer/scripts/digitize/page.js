@@ -980,6 +980,152 @@ window.wpdAgent = (function() {
         return wpd.dateConverter.formatDateNumber(value, wpd.dateConverter.getFormatString(String(dateText)));
     }
 
+    // Read error bars around a dataset's points. The detected upper/lower
+    // endpoints become ordinary WPD datasets (native points), so they show up
+    // in the WPD tree, data table, exports and saved project and can be
+    // inspected or edited in the app. No error magnitude is computed here.
+    function readErrorBars(ds, axes, im, raw, allocateName) {
+        const rawMap = wpdErrorBars.normalize(raw);
+        if (!rawMap) {
+            return null;
+        }
+        const isBar = axes instanceof wpd.BarAxes;
+        if (!isBar && !(axes instanceof wpd.XYAxes)) {
+            throw new Error(`dataset "${ds.name}": errorBars is only available for XY and bar axes`);
+        }
+        const chart = isBar ? 'bar' : 'xy';
+        const derived = [];
+        const summary = {
+            axes: {}
+        };
+        const marks = [];
+        const count = ds.getCount();
+        const missing = {};
+        for (const axis of ['x', 'y']) {
+            if (!rawMap[axis]) {
+                continue;
+            }
+            if (axis === 'x' && isBar) {
+                throw new Error(`dataset "${ds.name}": horizontal error bars are not available on bar axes`);
+            }
+            const cfg = wpdErrorBars.resolveConfig(rawMap[axis], chart);
+            const det = wpdErrorBars.createDetector(im.imageData, im.width, im.height, cfg);
+            const results = [];
+            for (let i = 0; i < count; i++) {
+                const p = ds.getPixel(i);
+                let valueAt;
+                if (axis === 'y') {
+                    valueAt = (coord) => axes.pixelToData(p.x, coord)[isBar ? 0 : 1];
+                } else {
+                    valueAt = (coord) => axes.pixelToData(coord, p.y)[0];
+                }
+                results.push(wpdErrorBars.detectPoint(det, axis, p, {
+                    chart,
+                    valueAt
+                }));
+            }
+            let included;
+            if (cfg.directions === 'upper') {
+                included = ['upper'];
+            } else if (cfg.directions === 'lower') {
+                included = ['lower'];
+            } else if (cfg.directions === 'both') {
+                included = ['upper', 'lower'];
+            } else {
+                included = ['upper', 'lower'].filter((side) => results.some((r) => r.sides[side] != null));
+            }
+            missing[axis] = {};
+            for (const side of included) {
+                missing[axis][side] = [];
+            }
+            const detected = {
+                upper: 0,
+                lower: 0
+            };
+            const caps = {
+                upper: 0,
+                lower: 0
+            };
+            const missingAll = [];
+            const datasetsBySide = {};
+            const pointsBySide = {};
+            const rowsBySide = {};
+            for (const side of included) {
+                pointsBySide[side] = [];
+                rowsBySide[side] = [];
+            }
+            for (let i = 0; i < count; i++) {
+                const r = results[i];
+                let any = false;
+                for (const side of included) {
+                    if (r.sides[side]) {
+                        any = true;
+                        detected[side]++;
+                        if (r.sides[side].cap) {
+                            caps[side]++;
+                        }
+                        const p = ds.getPixel(i);
+                        const rr = r.sides[side];
+                        const px = axis === 'y' ? p.x : rr.endpoint;
+                        const py = axis === 'y' ? rr.endpoint : p.y;
+                        const label = isBar ?
+                            String((p.metadata && p.metadata.label != null) ? p.metadata.label : i) :
+                            null;
+                        pointsBySide[side].push({
+                            x: px,
+                            y: py,
+                            label
+                        });
+                        rowsBySide[side].push(i);
+                    } else {
+                        missing[axis][side].push(i);
+                    }
+                }
+                if (!any) {
+                    missingAll.push(i);
+                }
+                if (r.found) {
+                    const ends = ['upper', 'lower'].filter((side) => r.sides[side] != null).map((side) => r.sides[side].endpoint);
+                    marks.push({
+                        axis: axis,
+                        line: r.line,
+                        from: ends.length ? Math.min(...ends) : r.origin,
+                        to: ends.length ? Math.max(...ends) : r.origin
+                    });
+                }
+            }
+            for (const side of included) {
+                const suffix = axis === 'x' ? `x_${side}` : side;
+                const name = allocateName(`${ds.name}_${suffix}`);
+                datasetsBySide[side] = name;
+                derived.push({
+                    name: name,
+                    axis: axis,
+                    side: side,
+                    bar: isBar,
+                    points: pointsBySide[side],
+                    sourceRows: rowsBySide[side]
+                });
+            }
+            summary.axes[axis] = {
+                requested: cfg.directions,
+                color: cfg.color,
+                distance: cfg.distance,
+                datasets: datasetsBySide,
+                detected,
+                caps,
+                missing: missing[axis],
+                missingAll,
+                optional: cfg.optional
+            };
+        }
+        return {
+            summary,
+            marks,
+            derived
+        };
+    }
+
     // warnings worth a look before trusting a dataset
     function datasetWarnings(ds, axes, spec, table) {
         const w = [];
@@ -1115,6 +1261,31 @@ window.wpdAgent = (function() {
                     ctx.fillText(String(p.metadata.label), p.x + 5 * s, p.y - 5 * s);
                 }
             }
+            // Recognised error bars: draw the whisker and its end ticks so the
+            // reader can compare the detected extent with the image.
+            if (d.errorMarks && d.errorMarks.length) {
+                ctx.lineWidth = 1.2 * s;
+                for (const m of d.errorMarks) {
+                    const tick = 5 * s;
+                    ctx.beginPath();
+                    if (m.axis === 'y') {
+                        ctx.moveTo(m.line, m.from);
+                        ctx.lineTo(m.line, m.to);
+                        ctx.moveTo(m.line - tick, m.from);
+                        ctx.lineTo(m.line + tick, m.from);
+                        ctx.moveTo(m.line - tick, m.to);
+                        ctx.lineTo(m.line + tick, m.to);
+                    } else {
+                        ctx.moveTo(m.from, m.line);
+                        ctx.lineTo(m.to, m.line);
+                        ctx.moveTo(m.from, m.line - tick);
+                        ctx.lineTo(m.from, m.line + tick);
+                        ctx.moveTo(m.to, m.line - tick);
+                        ctx.lineTo(m.to, m.line + tick);
+                    }
+                    ctx.stroke();
+                }
+            }
         });
 
         // legend, top-left
@@ -1208,6 +1379,19 @@ window.wpdAgent = (function() {
                 throw new Error(`two datasets are named "${d.name}"; names must be unique in a project`);
             }
             names.add(d.name);
+        }
+        const takenNames = new Set(names);
+        const allocateName = (base) => {
+            let candidate = base;
+            let suffix = 2;
+            while (takenNames.has(candidate)) {
+                candidate = `${base}_${suffix++}`;
+            }
+            takenNames.add(candidate);
+            return candidate;
+        };
+        const exportAlignment = new Map();
+        for (const d of spec.datasets || []) {
             const axes = axesByName.get(d.axes);
             if (axes == null) {
                 throw new Error(`dataset "${d.name}": no axes named "${d.axes}"`);
@@ -1246,6 +1430,28 @@ window.wpdAgent = (function() {
             if (d.sort) {
                 sortDataset(ds, axes, d.sort);
             }
+            let errorMarks = null;
+            let errorResult = null;
+            if (d.errorBars) {
+                errorResult = readErrorBars(ds, axes, decoded[imageIndex], d.errorBars, allocateName);
+                if (errorResult) {
+                    entry.errorBars = errorResult.summary;
+                    errorMarks = errorResult.marks;
+                    for (const [axis, info] of Object.entries(errorResult.summary.axes)) {
+                        if (info.missingAll.length) {
+                            report.warnings.push(`dataset "${d.name}": no ${axis} error bar found for ${info.missingAll.length} point(s)`);
+                        }
+                        for (const side of ['upper', 'lower']) {
+                            const required = info.requested === 'both' ||
+                                (info.requested === 'upper' && side === 'upper') ||
+                                (info.requested === 'lower' && side === 'lower');
+                            if (required && info.missing[side] && info.missing[side].length) {
+                                report.warnings.push(`dataset "${d.name}": ${axis} ${side} error missing for ${info.missing[side].length} point(s)`);
+                            }
+                        }
+                    }
+                }
+            }
             const table = tableFor(ds);
             entry.count = ds.getCount();
             entry.fields = table.fields;
@@ -1260,8 +1466,59 @@ window.wpdAgent = (function() {
             report.datasets.push(entry);
             datasets.push({
                 ds,
-                image: imageIndex
+                image: imageIndex,
+                errorMarks
             });
+            if (errorResult) {
+                // Each detected side is an ordinary WPD dataset with explicit
+                // points at the whisker ends; the user can select, inspect and
+                // edit it like any other dataset in the project.
+                for (const part of errorResult.derived) {
+                    const dds = new wpd.Dataset();
+                    dds.name = part.name;
+                    dds.colorRGB = new wpd.Color(rgb[0], rgb[1], rgb[2]);
+                    plotData.addDataset(dds);
+                    plotData.setAxesForDataset(dds, axes);
+                    if (part.bar) {
+                        dds.setMetadataKeys(['label']);
+                    }
+                    for (const point of part.points) {
+                        if (part.bar) {
+                            dds.addPixel(point.x, point.y, {
+                                label: point.label
+                            });
+                        } else {
+                            dds.addPixel(point.x, point.y);
+                        }
+                    }
+                    const dtable = tableFor(dds);
+                    const dentry = {
+                        name: dds.name,
+                        axes: d.axes,
+                        image: imageIndex,
+                        generated: {
+                            from: d.name,
+                            axis: part.axis,
+                            side: part.side
+                        },
+                        sourceRows: part.sourceRows,
+                        count: dds.getCount(),
+                        fields: dtable.fields,
+                        rows: dtable.rows,
+                        pixels: part.points.map((p) => [+p.x.toFixed(2), +p.y.toFixed(2)])
+                    };
+                    report.datasets.push(dentry);
+                    datasets.push({
+                        ds: dds,
+                        image: imageIndex,
+                        errorMarks: null
+                    });
+                    exportAlignment.set(dds.name, {
+                        sourceCount: entry.count,
+                        sourceRows: part.sourceRows
+                    });
+                }
+            }
         }
 
         const overlays = [];
@@ -1316,6 +1573,21 @@ window.wpdAgent = (function() {
         // exports, through the app's own "Export All" code
         if (exports.length) {
             const tables = wpd.dataExport.getDatasetTables();
+            // Generated upper/lower datasets may have fewer points than their
+            // source dataset (e.g. a hidden whisker). Pad their export rows at
+            // the source row indices so columns stay aligned across datasets.
+            for (const table of tables) {
+                const align = exportAlignment.get(table.name);
+                if (align && align.sourceRows.length < align.sourceCount) {
+                    const padded = Array.from({
+                        length: align.sourceCount
+                    }, () => table.headers.map(() => null));
+                    align.sourceRows.forEach((rowIndex, localIndex) => {
+                        padded[rowIndex] = table.rows[localIndex];
+                    });
+                    table.rows = padded;
+                }
+            }
             result.exports = {};
             for (const fmt of exports) {
                 if (fmt === 'csv') {

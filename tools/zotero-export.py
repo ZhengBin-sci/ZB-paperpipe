@@ -8,6 +8,9 @@ Use --item-key for one parent item, or --collection-key with a collection key
 or exact unique collection name for its top-level items (each item gets its
 own output subdirectory).
 Use --list-collections to print collection names and keys and exit.
+After reviewing a collection export, --rename-key-folders renames the
+<out>/<itemKey> subfolders in place to the item title stored in each
+manifest.json (or to the PDF filename with --rename-source attachment).
 Files are named after the annotation's tag(s); duplicates get a numeric suffix.
 No Zotero data is modified.
 """
@@ -118,6 +121,7 @@ def collect_annotations(item_key):
         "key": item.get("key", item_key),
         "title": data.get("title", ""),
         "date": data.get("date", ""),
+        "publicationTitle": data.get("publicationTitle", ""),
         "creators": [
             (c.get("lastName") or c.get("name") or "").strip()
             for c in data.get("creators", [])
@@ -230,10 +234,196 @@ def resolve_collection(identifier):
     raise SystemExit(f"Ambiguous collection name {identifier!r}; use a key: {choices}")
 
 
-def safe_name(text):
+def safe_name(text, fallback="figure"):
     text = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", text)
     text = text.strip().rstrip(". ")
-    return text or "figure"
+    return text or fallback
+
+
+WINDOWS_RESERVED_NAMES = {
+    "CON", "PRN", "AUX", "NUL",
+    *(f"COM{i}" for i in range(1, 10)),
+    *(f"LPT{i}" for i in range(1, 10)),
+}
+MAX_FOLDER_NAME = 160
+
+
+def safe_folder_name(text, key):
+    name = safe_name(text, fallback=f"item_{key}")
+    if name.split(".")[0].upper() in WINDOWS_RESERVED_NAMES:
+        name = name + "_"
+    if len(name) > MAX_FOLDER_NAME:
+        name = name[:MAX_FOLDER_NAME].rstrip(". ")
+    return name or f"item_{key}"
+
+
+def manifest_folder_name(manifest, source):
+    item = manifest.get("item") if isinstance(manifest, dict) else None
+    if not isinstance(item, dict):
+        return ""
+    key = str(item.get("key") or "").strip() or "unknown"
+    raw = ""
+    if source == "attachment":
+        for entry in manifest.get("files") or []:
+            if not isinstance(entry, dict):
+                continue
+            filename = str(entry.get("attachment_filename") or "").strip()
+            if filename:
+                raw = Path(filename).stem
+                break
+    if not raw:
+        raw = str(item.get("title") or "")
+    if not raw.strip():
+        return ""
+    return safe_folder_name(raw, key)
+
+
+def rename_key_folders(base, source="title", dry_run=False):
+    """Rename reviewed collection-export folders from item key to a readable name.
+
+    Only immediate subdirectories whose name equals the item key recorded in
+    their own manifest.json are candidates. Already renamed folders and
+    folders without a manifest are left alone.
+    """
+    base = Path(base)
+    if not base.is_dir():
+        raise SystemExit(f"output directory not found: {base}")
+
+    children = sorted(base.iterdir(), key=lambda path: path.name.casefold())
+    occupied = {child.name.casefold() for child in children}
+    changes = []
+    skipped = 0
+
+    for child in children:
+        if not child.is_dir():
+            continue
+        manifest_path = child / "manifest.json"
+        if not manifest_path.is_file():
+            continue
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except Exception as exc:
+            print(f"WARN {child.name}: unreadable manifest.json: {exc}")
+            skipped += 1
+            continue
+        item = manifest.get("item") if isinstance(manifest, dict) else None
+        key = str(item.get("key") or "").strip() if isinstance(item, dict) else ""
+        if not key or child.name != key:
+            continue
+
+        stem = manifest_folder_name(manifest, source)
+        if not stem:
+            print(f"SKIP {child.name}: manifest has no usable title or attachment filename")
+            skipped += 1
+            continue
+
+        if stem.casefold() == child.name.casefold():
+            continue
+        target = base / stem
+        if stem.casefold() in occupied:
+            existing_path = base / stem
+            try:
+                existing = json.loads((existing_path / "manifest.json").read_text(encoding="utf-8"))
+                existing_key = str((existing.get("item") or {}).get("key") or "")
+            except Exception:
+                existing_key = ""
+            if existing_key == key:
+                print(f"SKIP {child.name}: target already holds this item: {target.name}")
+                skipped += 1
+                continue
+            n = 2
+            while (base / f"{stem}_{n}").exists() or f"{stem}_{n}".casefold() in occupied:
+                n += 1
+            target = base / f"{stem}_{n}"
+            print(f"name collision for {child.name}: using {target.name}")
+
+        changes.append((child, target, key, manifest))
+        occupied.discard(child.name.casefold())
+        occupied.add(target.name.casefold())
+
+    if not changes:
+        print(f"no key-named folders to rename in {base}")
+        return []
+
+    for child, target, key, _manifest in changes:
+        print(f"{'WOULD RENAME' if dry_run else 'RENAME'} {child.name} -> {target.name} (item {key})")
+    if dry_run:
+        print(f"dry-run: {len(changes)} folder(s) would be renamed; {skipped} skipped")
+        return changes
+
+    done = []
+    try:
+        for child, target, key, manifest in changes:
+            child.rename(target)
+            done.append((child.name, target.name, key, manifest))
+    finally:
+        if done:
+            mapping = {old: new for old, new, _key, _manifest in done}
+            summary_path = base / "collection.json"
+            if summary_path.is_file():
+                try:
+                    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+                    for row in summary.get("items", []):
+                        if isinstance(row, dict) and row.get("out_dir") in mapping:
+                            row["out_dir"] = mapping[row["out_dir"]]
+                    summary_path.write_text(
+                        json.dumps(summary, ensure_ascii=False, indent=2),
+                        encoding="utf-8",
+                    )
+                except Exception as exc:
+                    print(f"WARN could not update collection.json: {exc}")
+
+            log_path = base / "rename-map.json"
+            history = []
+            if log_path.is_file():
+                try:
+                    old_log = json.loads(log_path.read_text(encoding="utf-8"))
+                    if isinstance(old_log, list):
+                        history = old_log
+                except Exception:
+                    history = []
+            history.extend(
+                {
+                    "item_key": key,
+                    "title": (manifest.get("item") or {}).get("title", ""),
+                    "creators": (manifest.get("item") or {}).get("creators", []),
+                    "date": (manifest.get("item") or {}).get("date", ""),
+                    "publicationTitle": (manifest.get("item") or {}).get("publicationTitle", ""),
+                    "from": old,
+                    "to": new,
+                }
+                for old, new, key, manifest in done
+            )
+            log_path.write_text(
+                json.dumps(history, ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
+
+    print(f"renamed {len(done)} folder(s) in {base}; {skipped} skipped")
+    print(f"mapping: {base / 'rename-map.json'}")
+    if len(done) != len(changes):
+        raise SystemExit("some folders were not renamed; see messages above")
+    return [{"from": old, "to": new, "item_key": key} for old, new, key, _manifest in done]
+
+
+def index_export_item_dirs(base):
+    """Map Zotero item keys to existing collection-export subdirectories."""
+    indexed = {}
+    for child in Path(base).iterdir():
+        if not child.is_dir():
+            continue
+        manifest_path = child / "manifest.json"
+        if not manifest_path.is_file():
+            continue
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        item = manifest.get("item") if isinstance(manifest, dict) else None
+        key = str(item.get("key") or "").strip() if isinstance(item, dict) else ""
+        if key:
+            indexed.setdefault(key, child)
+    return indexed
 
 
 def export_item(item_key, out_dir, scale, only_tagged):
@@ -415,9 +605,30 @@ def main():
         action="store_true",
         help="Print Zotero collection names and keys, then exit",
     )
+    group.add_argument(
+        "--rename-key-folders",
+        action="store_true",
+        help=(
+            "After review, rename <out>/<itemKey> folders in place using each "
+            "manifest.json; already renamed folders are skipped"
+        ),
+    )
     ap.add_argument("--out", help="Output directory (required unless --list-collections is used)")
     ap.add_argument("--scale", type=float, default=4.0, help="PDF render scale (default 4x, 288 dpi)")
     ap.add_argument("--only-tagged", action="store_true", help="Skip image annotations without tags")
+    ap.add_argument(
+        "--rename-source",
+        choices=("title", "attachment"),
+        help=(
+            "With --rename-key-folders: name folders after the Zotero item title "
+            "(default) or the first exported PDF attachment's filename"
+        ),
+    )
+    ap.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="With --rename-key-folders, print planned renames without changing files",
+    )
     args = ap.parse_args()
 
     if args.list_collections:
@@ -437,6 +648,17 @@ def main():
 
     if not args.out:
         ap.error("--out is required unless --list-collections is used")
+
+    if args.rename_key_folders:
+        rename_key_folders(
+            Path(args.out),
+            source=args.rename_source or "title",
+            dry_run=args.dry_run,
+        )
+        return
+
+    if args.rename_source or args.dry_run:
+        ap.error("--rename-source and --dry-run require --rename-key-folders")
 
     if not node_available():
         raise SystemExit(
@@ -460,18 +682,22 @@ def main():
     print(f"collection: {collection['name']} ({collection['key']})")
     print(f"items: {len(item_keys)}")
 
+    existing_item_dirs = index_export_item_dirs(base)
     rows = []
     errors = 0
     for index, item_key in enumerate(item_keys, start=1):
         print(f"[{index}/{len(item_keys)}] {item_key}")
+        item_out_dir = base / item_key
+        if not item_out_dir.exists():
+            item_out_dir = existing_item_dirs.get(item_key, item_out_dir)
         try:
-            result = export_item(item_key, base / item_key, args.scale, args.only_tagged)
+            result = export_item(item_key, item_out_dir, args.scale, args.only_tagged)
             rows.append(
                 {
                     "item_key": item_key,
                     "title": result["item"].get("title", ""),
                     "status": result["status"],
-                    "out_dir": item_key,
+                    "out_dir": item_out_dir.name,
                     "new_files": result["new_files"],
                     "total_files": result["total_files"],
                 }
@@ -483,7 +709,7 @@ def main():
                     "item_key": item_key,
                     "title": "",
                     "status": "error",
-                    "out_dir": item_key,
+                    "out_dir": item_out_dir.name,
                     "error": str(exc),
                 }
             )
@@ -495,7 +721,7 @@ def main():
                     "item_key": item_key,
                     "title": "",
                     "status": "error",
-                    "out_dir": item_key,
+                    "out_dir": item_out_dir.name,
                     "error": f"{type(exc).__name__}: {exc}",
                 }
             )

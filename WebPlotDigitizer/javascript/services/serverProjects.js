@@ -30,17 +30,53 @@ var wpd = wpd || {};
 // such as /wpd/.
 wpd.serverProjects = (function() {
 
-    const PROJECT_NAME = /^[A-Za-z0-9_][A-Za-z0-9 _.+()-]{0,200}\.(tar\.gz|tgz|tar|json)$/;
+    // Same rules as server.js: Unicode names are allowed and nested folders
+    // are separated by "/", e.g. 00_Inbox/VADBP69S/图5.tar.gz.
+    const PROJECT_EXT = /\.(tar\.gz|tgz|tar|json)$/i;
+    const PROJECT_SEGMENT = /^[\p{L}\p{N}_][\p{L}\p{N} _.+()\-]{0,150}$/u;
+    const WINDOWS_RESERVED = /^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i;
 
     let configPromise = null;
     let currentProject = null; // file name of the project loaded from (or saved to) the server
+    let localProjectName = null; // project loaded from disk, not (yet) saved to the server
+    const expandedFolders = new Set();
+    const baseTitle = typeof document !== 'undefined' ? document.title : 'DSHPlot';
+
+    function normalizeProjectName(name) {
+        if (typeof name !== 'string') {
+            return null;
+        }
+        const value = name.trim().replace(/\\/g, '/');
+        if (!value || value.startsWith('/') || value.includes('\0') || value.length > 512) {
+            return null;
+        }
+        const parts = value.split('/');
+        if (parts.some((part) => !part || part === '.' || part === '..' || part.startsWith('.') ||
+                part.endsWith('.') || part.endsWith(' '))) {
+            return null;
+        }
+        if (!PROJECT_EXT.test(parts[parts.length - 1])) {
+            return null;
+        }
+        for (const part of parts) {
+            if (!PROJECT_SEGMENT.test(part)) {
+                return null;
+            }
+            const base = part.replace(PROJECT_EXT, '');
+            if (!base || WINDOWS_RESERVED.test(base)) {
+                return null;
+            }
+        }
+        return parts.join('/');
+    }
 
     function isValidName(name) {
-        return typeof name === 'string' && PROJECT_NAME.test(name) && !name.includes('..');
+        return normalizeProjectName(name) !== null;
     }
 
     function projectURL(name) {
-        return 'projects/' + encodeURIComponent(name);
+        const normalized = normalizeProjectName(name) || name;
+        return 'projects/' + normalized.split('/').map(encodeURIComponent).join('/');
     }
 
     function isAvailable() {
@@ -97,13 +133,102 @@ wpd.serverProjects = (function() {
         return name.replace(/\.(tar\.gz|tgz|tar|json)$/i, '');
     }
 
+    function _isChineseUi() {
+        const lang = (document.documentElement.lang || navigator.language || '').toLowerCase();
+        return lang.startsWith('zh');
+    }
+
+    function _ensureProjectBanner() {
+        if (typeof document === 'undefined') {
+            return null;
+        }
+        let banner = document.getElementById('currentProjectBanner');
+        if (banner != null) {
+            return banner;
+        }
+        const anchor = document.getElementById('topContainer');
+        if (anchor == null || anchor.parentNode == null) {
+            return null;
+        }
+        banner = document.createElement('div');
+        banner.id = 'currentProjectBanner';
+        banner.className = 'current-project-banner';
+        const caption = document.createElement('span');
+        caption.className = 'current-project-caption';
+        caption.textContent = _isChineseUi() ? '当前项目' : 'Current project';
+        const name = document.createElement('strong');
+        name.id = 'currentProjectName';
+        const path = document.createElement('span');
+        path.id = 'currentProjectPath';
+        path.className = 'current-project-path';
+        const sep = document.createElement('span');
+        sep.className = 'current-project-sep';
+        sep.textContent = '·';
+        banner.appendChild(caption);
+        banner.appendChild(name);
+        banner.appendChild(sep);
+        banner.appendChild(path);
+        anchor.parentNode.insertBefore(banner, anchor.nextSibling);
+        return banner;
+    }
+
+    function _updateProjectBanner() {
+        const banner = _ensureProjectBanner();
+        if (banner == null) {
+            return;
+        }
+        const nameEl = document.getElementById('currentProjectName');
+        const pathEl = document.getElementById('currentProjectPath');
+        const caption = banner.querySelector('.current-project-caption');
+        if (caption) {
+            caption.textContent = _isChineseUi() ? '当前项目' : 'Current project';
+        }
+        if (currentProject) {
+            const base = _baseName(currentProject);
+            const name = base.split('/').pop();
+            nameEl.textContent = name;
+            pathEl.textContent = 'projects/' + currentProject;
+            pathEl.title = 'projects/' + currentProject;
+            banner.classList.add('has-project');
+            banner.classList.remove('is-local');
+            document.title = baseTitle + ' — ' + name;
+        } else if (localProjectName) {
+            const name = _baseName(localProjectName).split('/').pop();
+            nameEl.textContent = name;
+            pathEl.textContent = _isChineseUi() ? '本地文件（尚未保存到服务器）' : 'Local file (not saved to server yet)';
+            pathEl.title = localProjectName;
+            banner.classList.add('has-project', 'is-local');
+            document.title = baseTitle + ' — ' + name;
+        } else {
+            nameEl.textContent = _isChineseUi() ? '未打开项目' : 'No project open';
+            pathEl.textContent = _isChineseUi() ? 'projects/ 下选择或保存工程' : 'choose or save a project under projects/';
+            pathEl.title = '';
+            banner.classList.remove('has-project', 'is-local');
+            document.title = baseTitle;
+        }
+    }
+
     function _setCurrentProject(name) {
         currentProject = name;
+        localProjectName = null;
         document.getElementById('project-name-input').value = _baseName(name);
+        _updateProjectBanner();
         // so that reloading the page opens the same project
         const url = new URL(window.location.href);
         url.searchParams.set('project', name);
         window.history.replaceState(window.history.state, '', url.toString());
+    }
+
+    function setLocalProject(name) {
+        currentProject = null;
+        localProjectName = name || null;
+        if (localProjectName) {
+            const input = document.getElementById('project-name-input');
+            if (input) {
+                input.value = _baseName(localProjectName);
+            }
+        }
+        _updateProjectBanner();
     }
 
     function getCurrentProject() {
@@ -119,10 +244,12 @@ wpd.serverProjects = (function() {
     // Load projects/<name>. Resolves to true if the project was loaded.
     // `quiet` skips the "loaded" message (used when WPD opens with ?project=).
     async function load(name, quiet) {
-        if (!isValidName(name)) {
+        const normalized = normalizeProjectName(name);
+        if (normalized == null) {
             _showLoadError(name);
             return false;
         }
+        name = normalized;
         wpd.busyNote.show();
         let blob;
         try {
@@ -146,7 +273,7 @@ wpd.serverProjects = (function() {
         if (name.toLowerCase().endsWith('.json')) {
             // a JSON-only project has no images: it goes on the image already open
             try {
-                await wpd.saveResume.readJSONFileOnly(file, quiet);
+                await wpd.saveResume.readJSONFileOnly(file, quiet, true);
                 loaded = true;
             } catch (err) {
                 console.log(err);
@@ -154,7 +281,7 @@ wpd.serverProjects = (function() {
                 loaded = false;
             }
         } else {
-            loaded = await wpd.saveResume.readProjectFile(file, quiet);
+            loaded = await wpd.saveResume.readProjectFile(file, quiet, true);
         }
         if (loaded) {
             _setCurrentProject(name);
@@ -165,27 +292,31 @@ wpd.serverProjects = (function() {
     // Save the current project to projects/<project name>.tar.gz.
     async function save(overwrite) {
         const projectName = wpd.saveResume.getProjectName();
-        wpd.popup.close('export-json-window');
         wpd.busyNote.show();
-        let res, fileName;
+        let res, fileName, requestedName, saveError = '';
         try {
             const project = await wpd.saveResume.buildProjectFile(projectName);
             fileName = project.fileName;
+            requestedName = normalizeProjectName(fileName);
+            if (requestedName == null) {
+                throw new Error('invalid project name: ' + fileName);
+            }
             const headers = {
                 'Content-Type': 'application/octet-stream',
                 'X-WPD-Request': '1'
             };
             // saving over the project that is open needs no confirmation
-            if (overwrite || fileName === currentProject) {
+            if (overwrite || requestedName === currentProject) {
                 headers['X-WPD-Overwrite'] = '1';
             }
-            res = await fetch('api/projects/' + encodeURIComponent(fileName), {
+            res = await fetch('api/projects/' + requestedName.split('/').map(encodeURIComponent).join('/'), {
                 method: 'PUT',
                 headers: headers,
                 body: project.bytes
             });
         } catch (err) {
             res = null;
+            saveError = err && err.message ? err.message : String(err);
         } finally {
             wpd.busyNote.close();
         }
@@ -197,7 +328,7 @@ wpd.serverProjects = (function() {
             return false;
         }
         if (res == null || !res.ok) {
-            let detail = '';
+            let detail = saveError;
             if (res != null) {
                 try {
                     detail = (await res.json()).error || '';
@@ -205,14 +336,25 @@ wpd.serverProjects = (function() {
                     detail = 'HTTP ' + res.status;
                 }
             }
+            // Keep the save dialog open so the name/path can be corrected.
             wpd.messagePopup.show(wpd.gettext('server-project-save-failed'),
                 wpd.gettext('server-project-save-failed-msg') +
                 (detail ? '<br/><br/>(' + wpd.utils.escapeHTML(detail) + ')' : ''));
             return false;
         }
-        _setCurrentProject(fileName);
+        let savedName = requestedName;
+        try {
+            const payload = await res.json();
+            if (payload && typeof payload.name === 'string') {
+                savedName = normalizeProjectName(payload.name) || requestedName;
+            }
+        } catch (err) {
+            // the response body is optional for this UI update
+        }
+        wpd.popup.close('export-json-window');
+        _setCurrentProject(savedName);
         wpd.messagePopup.show(wpd.gettext('server-project-saved'),
-            wpd.gettext('server-project-saved-msg') + '<br/><br/>projects/' + wpd.utils.escapeHTML(fileName));
+            wpd.gettext('server-project-saved-msg') + '<br/><br/>projects/' + wpd.utils.escapeHTML(savedName));
         return true;
     }
 
@@ -233,6 +375,84 @@ wpd.serverProjects = (function() {
         return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
     }
 
+    function _projectSize(project) {
+        return _formatSize(project.size);
+    }
+
+    function _appendProject(container, project, label) {
+        const $item = document.createElement('li');
+        $item.className = 'server-project-file';
+        const $link = document.createElement('a');
+        $link.href = '?project=' + encodeURIComponent(project.name);
+        $link.textContent = label || project.name;
+        $link.title = project.name;
+        $link.onclick = (ev) => {
+            ev.preventDefault();
+            wpd.popup.close('server-projects-window');
+            load(project.name);
+        };
+        $item.appendChild($link);
+        const size = _projectSize(project);
+        if (size) {
+            const $size = document.createElement('span');
+            $size.className = 'server-project-size';
+            $size.textContent = size;
+            $item.appendChild($size);
+        }
+        container.appendChild($item);
+    }
+
+    function _countProjects(node) {
+        let count = node.projects.length;
+        for (const child of node.folders.values()) {
+            count += _countProjects(child);
+        }
+        return count;
+    }
+
+    // Render a folder tree of <details>/<summary> groups so a large projects
+    // folder does not dump every path at once. Folders start collapsed; open
+    // state is remembered while the page stays open.
+    function _renderTree(container, node, prefix) {
+        const folderNames = [...node.folders.keys()].sort((a, b) => a.localeCompare(b));
+        for (const folder of folderNames) {
+            const child = node.folders.get(folder);
+            const path = prefix ? prefix + '/' + folder : folder;
+            const $item = document.createElement('li');
+            $item.className = 'server-project-group';
+            const $details = document.createElement('details');
+            $details.className = 'server-project-folder';
+            $details.dataset.path = path;
+            if (expandedFolders.has(path)) {
+                $details.open = true;
+            }
+            $details.addEventListener('toggle', () => {
+                if ($details.open) {
+                    expandedFolders.add(path);
+                } else {
+                    expandedFolders.delete(path);
+                }
+            });
+            const $summary = document.createElement('summary');
+            $summary.appendChild(document.createTextNode(folder));
+            const $count = document.createElement('span');
+            $count.className = 'server-project-count';
+            $count.textContent = '(' + _countProjects(child) + ')';
+            $summary.appendChild($count);
+            $summary.title = path;
+            $details.appendChild($summary);
+            const $children = document.createElement('ul');
+            _renderTree($children, child, path);
+            $details.appendChild($children);
+            $item.appendChild($details);
+            container.appendChild($item);
+        }
+        const projects = node.projects.slice().sort((a, b) => a.name.localeCompare(b.name));
+        for (const project of projects) {
+            _appendProject(container, project, prefix ? project.name.split('/').pop() : project.name);
+        }
+    }
+
     // "Load Project From Server" popup
     async function showList() {
         const $list = document.getElementById('server-projects-list');
@@ -246,30 +466,39 @@ wpd.serverProjects = (function() {
             $empty.style.display = '';
             return;
         }
+        const tree = {
+            folders: new Map(),
+            projects: []
+        };
         for (const project of projects) {
-            const $item = document.createElement('li');
-            const $link = document.createElement('a');
-            $link.href = '?project=' + encodeURIComponent(project.name);
-            $link.textContent = project.name;
-            $link.onclick = (ev) => {
-                ev.preventDefault();
-                wpd.popup.close('server-projects-window');
-                load(project.name);
-            };
-            $item.appendChild($link);
-            const size = _formatSize(project.size);
-            if (size) {
-                const $size = document.createElement('span');
-                $size.className = 'server-project-size';
-                $size.textContent = size;
-                $item.appendChild($size);
+            const parts = project.name.split('/');
+            let node = tree;
+            for (let i = 0; i < parts.length - 1; i++) {
+                if (!node.folders.has(parts[i])) {
+                    node.folders.set(parts[i], {
+                        folders: new Map(),
+                        projects: []
+                    });
+                }
+                node = node.folders.get(parts[i]);
             }
-            $list.appendChild($item);
+            node.projects.push(project);
+        }
+        _renderTree($list, tree, '');
+    }
+
+    if (typeof document !== 'undefined') {
+        if (document.readyState === 'loading') {
+            // capture phase, before main.js's capture listener runs initialLayout
+            document.addEventListener('DOMContentLoaded', _updateProjectBanner, true);
+        } else {
+            _updateProjectBanner();
         }
     }
 
     return {
         isValidName: isValidName,
+        normalizeProjectName: normalizeProjectName,
         isAvailable: isAvailable,
         getConfig: getConfig,
         canSave: canSave,
@@ -277,6 +506,7 @@ wpd.serverProjects = (function() {
         load: load,
         save: save,
         getCurrentProject: getCurrentProject,
+        setLocalProject: setLocalProject,
         updateSaveOptions: updateSaveOptions,
         showList: showList
     };

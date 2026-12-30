@@ -32,8 +32,10 @@ wpd.layoutManager = (function() {
         $sidebarControlsContainer.style.height = windowHeight - 280 + 'px';
         $mainContainer.style.width = windowWidth - $sidebarContainer.offsetWidth + 'px';
         $mainContainer.style.height = windowHeight + 'px';
-        $graphicsContainer.style.height = windowHeight - 85 + 'px';
-        $treeContainer.style.height = windowHeight - 85 + 'px';
+        const $projectBanner = document.getElementById('currentProjectBanner');
+        const bannerHeight = $projectBanner ? $projectBanner.offsetHeight : 0;
+        $graphicsContainer.style.height = windowHeight - 85 - bannerHeight + 'px';
+        $treeContainer.style.height = windowHeight - 85 - bannerHeight + 'px';
         wpd.sidebar.resize();
     }
 

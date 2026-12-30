@@ -56,8 +56,12 @@ const crypto = require('node:crypto');
 const ROOT = __dirname;
 const MAX_PROJECT_BYTES = 512 * 1024 * 1024;
 
-// project files: a name with no folders, ending in .tar.gz, .tgz, .tar or .json
-const PROJECT_NAME = /^[A-Za-z0-9_][A-Za-z0-9 _.+()-]{0,200}\.(tar\.gz|tgz|tar|json)$/;
+// Project files live under the projects folder and may be grouped in nested
+// folders, e.g. 00_Inbox/VADBP69S/图5.tar.gz. Paths are always relative to the
+// projects folder and use "/" as separator (also accepted in the index/URL).
+const PROJECT_EXT = /\.(tar\.gz|tgz|tar|json)$/i;
+const PROJECT_SEGMENT = /^[\p{L}\p{N}_][\p{L}\p{N} _.+()\-]{0,150}$/u;
+const WINDOWS_RESERVED = /^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i;
 
 const MIME_TYPES = {
     '.html': 'text/html; charset=utf-8',
@@ -132,34 +136,77 @@ function parseOptions(argv, env) {
     return options;
 }
 
+// Canonical relative project path, or null when the name is unsafe/unsupported.
+function normalizeProjectName(name) {
+    if (typeof name !== 'string') {
+        return null;
+    }
+    let value = name.trim().replace(/\\/g, '/');
+    if (!value || value.startsWith('/') || value.includes('\0') || value.length > 512) {
+        return null;
+    }
+    const parts = value.split('/');
+    if (parts.some((part) => !part || part === '.' || part === '..' || part.startsWith('.') ||
+            part.endsWith('.') || part.endsWith(' '))) {
+        return null;
+    }
+    if (!PROJECT_EXT.test(parts[parts.length - 1])) {
+        return null;
+    }
+    for (const part of parts) {
+        if (!PROJECT_SEGMENT.test(part)) {
+            return null;
+        }
+        const base = part.replace(PROJECT_EXT, '');
+        if (!base || WINDOWS_RESERVED.test(base)) {
+            return null;
+        }
+    }
+    return parts.join('/');
+}
+
 function isProjectName(name) {
-    return typeof name === 'string' && PROJECT_NAME.test(name) && !name.includes('..');
+    return normalizeProjectName(name) !== null;
 }
 
 async function listProjects(projectsDir) {
-    let entries;
-    try {
-        entries = await fsp.readdir(projectsDir, {
-            withFileTypes: true
-        });
-    } catch (err) {
-        if (err.code === 'ENOENT') {
-            return [];
-        }
-        throw err;
-    }
     const projects = [];
-    for (const entry of entries) {
-        if (!entry.isFile() || !isProjectName(entry.name) || entry.name === 'index.json') {
-            continue;
+    async function walk(dir, relDir, depth) {
+        if (depth > 12) {
+            return;
         }
-        const stat = await fsp.stat(path.join(projectsDir, entry.name));
-        projects.push({
-            name: entry.name,
-            size: stat.size,
-            modified: stat.mtime.toISOString(),
-        });
+        let entries;
+        try {
+            entries = await fsp.readdir(dir, {
+                withFileTypes: true
+            });
+        } catch (err) {
+            if (err.code === 'ENOENT') {
+                return;
+            }
+            throw err;
+        }
+        for (const entry of entries) {
+            if (entry.name.startsWith('.')) {
+                continue;
+            }
+            const relName = relDir ? `${relDir}/${entry.name}` : entry.name;
+            if (entry.isDirectory()) {
+                await walk(path.join(dir, entry.name), relName, depth + 1);
+                continue;
+            }
+            if (!entry.isFile() || relName.toLowerCase() === 'index.json' || !isProjectName(relName)) {
+                continue;
+            }
+            const stat = await fsp.stat(path.join(dir, entry.name));
+            projects.push({
+                name: relName,
+                size: stat.size,
+                modified: stat.mtime.toISOString(),
+            });
+        }
     }
+    await walk(projectsDir, '', 0);
     projects.sort((a, b) => a.name.localeCompare(b.name));
     return projects;
 }
@@ -240,7 +287,7 @@ function isWriteAllowedFrom(req, options) {
 }
 
 function looksLikeProject(name, bytes) {
-    if (name.endsWith('.json')) {
+    if (/\.json$/i.test(name)) {
         try {
             JSON.parse(bytes.toString('utf8'));
             return true;
@@ -292,26 +339,32 @@ async function saveProject(req, res, name, options) {
         sendError(res, 403, 'request not allowed');
         return;
     }
-    if (!isProjectName(name)) {
+    const normalized = normalizeProjectName(name);
+    if (normalized == null) {
         sendError(res, 400, 'invalid project file name');
         return;
     }
+    name = normalized;
     const bytes = await readBody(req, MAX_PROJECT_BYTES);
     if (!looksLikeProject(name, bytes)) {
         sendError(res, 400, 'not a WPD project file');
         return;
     }
-    await fsp.mkdir(options.projectsDir, {
+    const target = path.resolve(options.projectsDir, ...name.split('/'));
+    if (target !== options.projectsDir && !target.startsWith(options.projectsDir + path.sep)) {
+        sendError(res, 400, 'invalid project file name');
+        return;
+    }
+    await fsp.mkdir(path.dirname(target), {
         recursive: true
     });
-    const target = path.join(options.projectsDir, name);
     const exists = fs.existsSync(target);
     if (exists && req.headers['x-wpd-overwrite'] !== '1') {
         sendError(res, 409, 'a project with this name already exists');
         return;
     }
     // write to a temporary file first so a failed save can't leave half a project
-    const tmp = path.join(options.projectsDir, `.${name}.${crypto.randomBytes(6).toString('hex')}.tmp`);
+    const tmp = path.join(path.dirname(target), `.${path.basename(target)}.${crypto.randomBytes(6).toString('hex')}.tmp`);
     try {
         await fsp.writeFile(tmp, bytes);
         await fsp.rename(tmp, target);
@@ -368,7 +421,13 @@ async function serveStatic(req, res, urlPath, options) {
             });
             return;
         }
-        filePath = isProjectName(name) ? path.join(options.projectsDir, name) : null;
+        const normalized = normalizeProjectName(name);
+        filePath = normalized == null ? null :
+            path.resolve(options.projectsDir, ...normalized.split('/'));
+        if (filePath != null && filePath !== options.projectsDir &&
+            !filePath.startsWith(options.projectsDir + path.sep)) {
+            filePath = null;
+        }
     } else {
         filePath = resolveInside(ROOT, urlPath);
     }
@@ -498,4 +557,5 @@ module.exports = {
     listProjects,
     writeIndex,
     isProjectName,
+    normalizeProjectName,
 };

@@ -62,6 +62,9 @@ uv run python tools\zotero-export.py --list-collections
 | `--out` | 单条目的输出目录；分类模式下是根目录，每个条目在其下的 `<itemKey>/` 子目录里 |
 | `--scale` | PDF 渲染倍率，默认 4（帮助文本里称约 288 dpi） |
 | `--only-tagged` | 跳过没有标签的图片批注 |
+| `--rename-key-folders` | 验收完成后，把 `--out` 下以条目 key 命名的子目录批量改成可读名称（不改图，不访问 Zotero） |
+| `--rename-source {title,attachment}` | 改名时的名称来源，默认 `title`（文献条目标题）；`attachment` 用第一个导出 PDF 的文件名（去掉 `.pdf`） |
+| `--dry-run` | 配合 `--rename-key-folders` 使用，只打印将要改的名，不改文件 |
 
 ## 环境变量
 
@@ -236,6 +239,24 @@ right  = x1 * scale
 
 这意味着在 Zotero 里改批注框后直接重跑脚本即可，不需要手动删除旧图。只改标签/评论时，manifest 中的文本会更新，但已有文件名不会自动重命名。
 
+## 验收后的批量改名
+
+导出和验收是两步。按分类导出时，每个文献的目录仍先按条目 key 命名，方便稳定地增量导出；等你检查完图，需要整理最终目录时，再单独运行改名：
+
+```powershell
+# 先预览，不改文件
+uv run python tools\zotero-export.py --rename-key-folders --out out --dry-run
+
+# 确认后执行
+uv run python tools\zotero-export.py --rename-key-folders --out out
+```
+
+它不重新导出，也不读取 Zotero 或启动浏览器；只扫描 `out` 下带 `manifest.json` 的直接子目录，并且只处理目录名等于 `manifest.item.key` 的条目，例如 `9U6M4N4V` 改成 `manifest.item.title`（这篇就是 Fine root growth and vertical distribution…）。目录里的 `图5.png` 等文件名保持不变，仍用来区分同一篇文献的不同图。
+
+默认按文献标题改名；要改成 PDF 附件文件名（去掉 `.pdf`），加 `--rename-source attachment`。标题中 Windows 不允许的字符替换为 `_`，超过 160 个字符会截断；重名时自动加 `_2`、`_3`。改名过程会在 `out\rename-map.json` 留下 `item_key`、`title`、`creators`、`date`、`from`、`to` 的映射，汇总 Excel 可以用题名/作者/年份直接认文章，同时保留 `item_key` 回溯 Zotero；如果 `out\collection.json` 存在，里面的 `out_dir` 也会同步更新。已经改过名的目录再次运行会跳过，所以重复执行是安全的。
+
+后续如果又给同一篇文献补了批注，再按同一分类导出，脚本会通过各目录的 `manifest.json` 找到已经改名的目录并继续增量更新，不会重新生成一个 key 目录。没有改名的条目仍按新的 key 目录导出。
+
 ## 代码位置
 
 | 功能 | 位置 |
@@ -248,6 +269,7 @@ right  = x1 * scale
 | 读取分类的直属顶层条目 | `collect_collection_item_keys()` |
 | 按 key 或精确名称解析分类 | `resolve_collection()` |
 | 判断批注是否变化 | `same_annotation_crop()` |
+| 验收后批量改目录名 | `--rename-key-folders`、`rename_key_folders()` |
 
 ## 局限和注意
 

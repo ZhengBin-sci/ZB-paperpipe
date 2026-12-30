@@ -4,11 +4,18 @@ then finish (spec, WPD extraction, CSV, project, validation).
 
 Two commands per figure:
 
-    uv run python tools/dshplot-flow.py prep --item-key KEY --tag 图5 --out digitized/flow/fig5
+    uv run python tools/dshplot-flow.py prep --item-key KEY --tag 图5
+    uv run python tools/dshplot-flow.py prep --image zotero-figures/00_Inbox/ITEM_KEY
     # AI edits <case>/recipe.json only
-    uv run python tools/dshplot-flow.py finish digitized/flow/fig5
+    uv run python tools/dshplot-flow.py finish <export dir>/digitized/图5
 
-Or use an already exported image: --image path/to/figure.png.
+--image accepts an already exported image file or folder. A folder prepares
+all its exported images unless --tag picks one. By default, working folders
+live with the image in <export dir>/digitized/<figure stem>; --out can
+still override that location.
+
+The complete workflow reuses prep, writes a full spec.json by hand, then runs
+finish <case> --from-spec to extract, save the WPD project, and validate.
 
 The script fills in what it can detect: axis calibration from WPD's candidate
 lines, a plot box, bars, and narrow excludes over the bar/error-bar centres
@@ -27,6 +34,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -37,6 +45,7 @@ TOOLS = ROOT / "tools"
 WPD_ROOT = Path(os.environ.get("WPD_ROOT") or ROOT / "WebPlotDigitizer")
 PROJECTS = ROOT / "projects"
 NAME_RE = re.compile(r"[^A-Za-z0-9 _.+()\-]+")
+IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".bmp", ".webp", ".gif", ".tif", ".tiff"}
 
 
 def find_node() -> str:
@@ -71,7 +80,15 @@ def load_packet_module():
     return module
 
 
-def run_cmd(cmd, cwd=None, check=True):
+def env_with_temp(temp_dir):
+    temp_dir = Path(temp_dir)
+    temp_dir.mkdir(parents=True, exist_ok=True)
+    env = dict(os.environ)
+    env["TEMP"] = env["TMP"] = env["TMPDIR"] = str(temp_dir)
+    return env
+
+
+def run_cmd(cmd, cwd=None, check=True, env=None):
     proc = subprocess.run(
         cmd,
         cwd=str(cwd) if cwd else None,
@@ -79,6 +96,7 @@ def run_cmd(cmd, cwd=None, check=True):
         text=True,
         encoding="utf-8",
         errors="replace",
+        env=env,
     )
     if check and proc.returncode != 0:
         text = "\n".join((proc.stderr or proc.stdout or "").strip().splitlines()[-12:])
@@ -100,6 +118,155 @@ def sanitize_name(raw: str) -> str:
     return name or "figure"
 
 
+PROJECT_SUFFIXES = (".tar.gz", ".tgz", ".tar", ".json")
+
+
+def safe_project_segment(raw: str) -> str:
+    """A single safe folder/file segment for the projects tree (Unicode kept)."""
+    segment = re.sub(r'[<>:"/\\|?*\x00-\x1f]+', "_", str(raw or "")).strip(" .")
+    return segment or "figure"
+
+
+def normalize_project_relpath(raw: str) -> str:
+    """User override like \\00_Inbox\\VADBP69S\\图5 or 00_Inbox/VADBP69S/图5.tar.gz."""
+    value = str(raw or "").strip().replace("\\", "/").strip("/")
+    if not value:
+        raise SystemExit("--project-relpath: give a path relative to projects, e.g. 00_Inbox/VADBP69S/图5.tar.gz")
+    parts = [p for p in value.split("/") if p]
+    if any(p in (".", "..") for p in parts):
+        raise SystemExit("--project-relpath: relative path must not contain . or .. segments")
+    if not parts[-1].lower().endswith(PROJECT_SUFFIXES):
+        parts[-1] += ".tar.gz"
+    return "/".join(safe_project_segment(p) for p in parts)
+
+
+def default_project_relpath(case_dir: Path, spec_name: str) -> str:
+    """Mirror the export tree: zotero-figures/00_Inbox/<key>/<tag>.png ->
+    projects/00_Inbox/<key>/<tag>.tar.gz.  The case's own place under
+    zotero-figures is preferred (the packet source may point to an older,
+    moved export folder); the packet source is the fallback for cases stored
+    elsewhere."""
+    case_dir = case_dir.resolve()
+    exports_root = (ROOT / "zotero-figures").resolve()
+    try:
+        rel = case_dir.relative_to(exports_root)
+        parts = list(rel.parts)
+        if "digitized" in parts:
+            # .../<collection>/<item>/digitized/<figure> -> .../<collection>/<item>/<figure>
+            idx = len(parts) - 1 - parts[::-1].index("digitized")
+            parts = parts[:idx] + [case_dir.name]
+        if parts:
+            return "/".join(safe_project_segment(p) for p in parts) + ".tar.gz"
+    except ValueError:
+        pass
+    packet_path = case_dir / "packet.json"
+    if packet_path.is_file():
+        try:
+            source = Path(read_json(packet_path).get("source", {}).get("image", "")).expanduser().resolve()
+            rel = source.relative_to(exports_root)
+            parts = list(rel.parts[:-1]) + [source.stem]
+            if parts:
+                return "/".join(safe_project_segment(p) for p in parts) + ".tar.gz"
+        except (OSError, ValueError, json.JSONDecodeError, TypeError):
+            pass
+    return safe_project_segment(spec_name) + ".tar.gz"
+
+
+def resolve_project_target(projects_dir: Path, relpath: str) -> Path:
+    target = (projects_dir / Path(*relpath.split("/"))).resolve()
+    try:
+        target.relative_to(projects_dir.resolve())
+    except ValueError:
+        raise SystemExit(f"project path escapes projects dir: {relpath}")
+    return target
+
+
+def select_export_images(folder: Path, tag=None):
+    """Return (image_path, manifest_entry) pairs for a Zotero export folder."""
+    folder = folder.resolve()
+    manifest = {}
+    manifest_path = folder / "manifest.json"
+    if manifest_path.is_file():
+        try:
+            manifest = read_json(manifest_path)
+        except Exception as exc:
+            print(f"WARN: could not read {manifest_path}: {exc}", file=sys.stderr)
+
+    records = []
+    seen = set()
+    entries = manifest.get("files") if isinstance(manifest, dict) else None
+    for entry in entries or []:
+        if not isinstance(entry, dict):
+            continue
+        name = str(entry.get("file") or "").strip()
+        if not name:
+            continue
+        path = folder / name
+        if path.is_file() and path.suffix.lower() in IMAGE_SUFFIXES and path.name.casefold() not in seen:
+            records.append((path.resolve(), entry))
+            seen.add(path.name.casefold())
+    for path in sorted(folder.iterdir(), key=lambda p: p.name.casefold()):
+        if (
+            path.is_file()
+            and path.suffix.lower() in IMAGE_SUFFIXES
+            and path.name.casefold() not in seen
+        ):
+            records.append((path.resolve(), {}))
+            seen.add(path.name.casefold())
+
+    if tag:
+        tag = str(tag)
+        matched = [
+            record
+            for record in records
+            if tag == record[0].stem
+            or tag in [str(value) for value in record[1].get("tags") or []]
+        ]
+        if not matched:
+            available = ", ".join(
+                f"{path.name} ({','.join(str(t) for t in entry.get('tags') or [])})"
+                for path, entry in records
+            ) or "(none)"
+            raise SystemExit(f"tag {tag!r} not found in {folder}; available: {available}")
+        return matched[:1]
+    if not records:
+        raise SystemExit(f"no image files found in {folder}")
+    return records
+
+
+def figure_label_from_stem(stem: str) -> str:
+    label = re.sub(r"^(?:图|圖|figure|fig\.?)\s*", "fig", str(stem), flags=re.IGNORECASE)
+    label = re.sub(r"[^A-Za-z0-9]+", "_", label).strip("_")
+    return label or "figure"
+
+
+def default_recipe_name(source: Path, meta) -> str:
+    item = meta.get("item") if isinstance(meta, dict) else None
+    item = item if isinstance(item, dict) else {}
+    creators = item.get("creators") or []
+    author = re.sub(r"[^A-Za-z0-9]+", "", str(creators[0])) if creators else ""
+    match = re.search(r"(?:19|20)\d{2}", str(item.get("date") or ""))
+    year = match.group(0) if match else ""
+    prefix = author + year
+    parts = [prefix] if prefix else []
+    parts.append(figure_label_from_stem(source.stem))
+    if not author and not match:
+        key = re.sub(r"[^A-Za-z0-9]+", "", str(item.get("key") or ""))
+        if key:
+            parts.insert(0, key)
+    return sanitize_name("_".join(parts))
+
+
+def unique_name(base: str, used: set) -> str:
+    candidate = base
+    number = 2
+    while candidate.casefold() in used:
+        candidate = f"{base}_{number}"
+        number += 1
+    used.add(candidate.casefold())
+    return candidate
+
+
 def parse_color(value):
     if isinstance(value, (list, tuple)) and len(value) == 3:
         rgb = tuple(int(round(float(v))) for v in value)
@@ -116,6 +283,129 @@ def parse_color(value):
 
 def hex_color(rgb) -> str:
     return "#%02x%02x%02x" % tuple(rgb)
+
+
+# Recipe error bar options use snake_case; the spec uses camelCase.
+ERROR_OPTION_KEYS = {
+    "color": "color",
+    "distance": "distance",
+    "directions": "directions",
+    "window": "window",
+    "bridge": "bridge",
+    "gap": "gap",
+    "minRun": "minRun",
+    "min_run": "minRun",
+    "maxLength": "maxLength",
+    "max_length": "maxLength",
+    "capMinWidth": "capMinWidth",
+    "cap_min_width": "capMinWidth",
+    "capWindow": "capWindow",
+    "cap_window": "capWindow",
+    "capSearch": "capSearch",
+    "cap_search": "capSearch",
+    "minInner": "minInner",
+    "min_inner": "minInner",
+    "optional": "optional",
+}
+ERROR_DIRECTIONS = {
+    "auto": "auto",
+    "both": "both",
+    "upper": "upper",
+    "plus": "upper",
+    "lower": "lower",
+    "minus": "lower",
+}
+
+
+def error_axis_config(value, label: str):
+    """Normalise one axis' error-bar settings to spec camelCase keys."""
+    if value is True:
+        return {}
+    if isinstance(value, str):
+        return {"color": value}
+    if not isinstance(value, dict):
+        raise SystemExit(
+            f"{label}: use true, a colour like '#000000', or an object such as "
+            '{"color":"#000000","distance":210,"directions":"auto"}'
+        )
+    out = {}
+    for key, val in value.items():
+        canonical = ERROR_OPTION_KEYS.get(key)
+        if canonical is None:
+            raise SystemExit(
+                f"{label}: unknown error bar option {key!r}; allowed: "
+                + ", ".join(sorted(ERROR_OPTION_KEYS))
+            )
+        if canonical == "directions":
+            direction = ERROR_DIRECTIONS.get(str(val).strip().lower())
+            if direction is None:
+                raise SystemExit(f"{label}.directions: use auto, both, upper or lower")
+            val = direction
+        elif canonical == "color":
+            parse_color(val)
+        out[canonical] = val
+    return out
+
+
+def normalize_error_bars(value, chart: str, label: str):
+    """Recipe error_bars -> {axis: config}. Bar charts only have a y value axis."""
+    if value is None or value is False:
+        return {}
+    axes = {}
+    if value is True:
+        axes = {"y": {}}
+    elif isinstance(value, str):
+        for part in re.split(r"[\s,+]+", value.strip()):
+            key = part.lower()
+            if key in ("both", "xy"):
+                axes.update({"x": {}, "y": {}})
+            elif key in ("x", "y"):
+                axes[key] = {}
+            elif key:
+                raise SystemExit(f"{label}: use x, y or both (got {part!r})")
+    elif isinstance(value, (list, tuple)):
+        for part in value:
+            key = str(part).strip().lower()
+            if key not in ("x", "y"):
+                raise SystemExit(f"{label}: list entries must be 'x' or 'y' (got {part!r})")
+            axes[key] = {}
+    elif isinstance(value, dict):
+        for axis, val in value.items():
+            if axis not in ("x", "y"):
+                raise SystemExit(
+                    f"{label}: use keys x and/or y, e.g. "
+                    '{"y":{"color":"#000000","distance":210}}'
+                )
+            if val is None or val is False:
+                continue
+            axes[axis] = error_axis_config(val, f"{label}.{axis}")
+    else:
+        raise SystemExit(
+            f"{label}: use true, 'y', ['x','y'] or "
+            '{"x": {...}, "y": {...}}'
+        )
+    if chart == "bar" and "x" in axes:
+        raise SystemExit(f"{label}: bar charts only support y error bars (the value axis)")
+    return axes
+
+
+def merge_error_bars(base: dict, override: dict):
+    merged = {axis: dict(cfg) for axis, cfg in base.items()}
+    for axis, cfg in override.items():
+        merged[axis] = {**merged.get(axis, {}), **cfg}
+    return merged
+
+
+def series_error_bars(recipe: dict, item: dict, chart: str, label: str):
+    """Top-level recipe.error_bars applies to all series; a series can override per axis."""
+    raw_base = recipe.get("error_bars")
+    base = normalize_error_bars(raw_base, chart, "recipe.error_bars") if raw_base is not None else {}
+    if "error_bars" not in item:
+        return base
+    raw_item = item.get("error_bars")
+    if raw_item is None or raw_item is False:
+        return {}
+    return merge_error_bars(base, normalize_error_bars(raw_item, chart, f"{label}.error_bars"))
 
 
 def parse_candidate_lines(path: Path):
@@ -510,6 +800,9 @@ def bar_extract(case_dir: Path):
         }
         if item["recipe"].get("points") is not None:
             ds["points"] = item["recipe"]["points"]
+        error_bars = series_error_bars(recipe, item["recipe"], "bar", f"series {item['name']}")
+        if error_bars:
+            ds["errorBars"] = error_bars
         datasets.append(ds)
     spec = {"name": sanitize_name(recipe.get("name") or case_dir.name), "images": ["image.png"], "axes": [axis], "datasets": datasets}
     return spec
@@ -583,179 +876,233 @@ def xy_extract(case_dir: Path):
         }
         if item.get("points") is not None:
             ds["points"] = item["points"]
+        error_bars = series_error_bars(recipe, item, "xy", f"series {item['name']}")
+        if error_bars:
+            ds["errorBars"] = error_bars
         datasets.append(ds)
     spec = {"name": sanitize_name(recipe.get("name") or case_dir.name), "images": ["image.png"], "axes": [axis], "datasets": datasets}
     return spec
 
 
 def cmd_prep(args):
-    case_dir = Path(args.out).expanduser().resolve()
-    if (case_dir / "recipe.json").exists() and not args.force:
-        raise SystemExit(
-            f"recipe.json already exists in {case_dir}; use a new --out or --force to regenerate"
-        )
     fp = load_packet_module()
+    explicit_out = Path(args.out).expanduser().resolve() if args.out else None
 
     if args.image:
-        source = Path(args.image).expanduser().resolve()
-        if not source.is_file():
-            raise SystemExit(f"image not found: {source}")
+        image_path = Path(args.image).expanduser().resolve()
+        if image_path.is_file():
+            export_dir = image_path.parent
+            records = [(image_path, {})]
+        elif image_path.is_dir():
+            export_dir = image_path
+            records = select_export_images(export_dir, args.tag)
+        else:
+            raise SystemExit(f"image file or exported folder not found: {image_path}")
     else:
         item_key = str(args.item_key).strip()
         zotero_out = Path(args.zotero_out).expanduser().resolve() if args.zotero_out else ROOT / "zotero-figures" / item_key
         cmd = [sys.executable, str(TOOLS / "zotero-export.py"), "--item-key", item_key, "--out", str(zotero_out), "--scale", str(args.scale)]
-        proc = run_cmd(cmd, cwd=ROOT)
-        manifest = read_json(zotero_out / "manifest.json")
-        entries = manifest.get("files") or []
-        chosen = None
-        if args.tag:
-            tag = str(args.tag)
-            for entry in entries:
-                tags = [str(t) for t in entry.get("tags") or []]
-                if tag in tags or tag == Path(entry.get("file", "")).stem:
-                    chosen = entry
-                    break
-        elif len(entries) == 1:
-            chosen = entries[0]
-        if chosen is None:
-            available = ", ".join(
-                f"{e.get('file')} ({','.join(e.get('tags') or [])})" for e in entries
-            ) or "(none)"
-            raise SystemExit(f"tag {args.tag!r} not found in {zotero_out}; available: {available}")
-        source = (zotero_out / chosen["file"]).resolve()
-        if not source.is_file():
-            raise SystemExit(f"exported image missing: {source}")
+        run_cmd(cmd, cwd=ROOT)
+        export_dir = zotero_out
+        records = select_export_images(export_dir, args.tag)
 
-    case_dir.mkdir(parents=True, exist_ok=True)
-    image_out = case_dir / "image.png"
-    if source.resolve() != image_out.resolve():
-        with Image.open(source) as im:
-            if (source.suffix.lower() == ".png") and im.format == "PNG":
-                shutil.copy2(source, image_out)
-            else:
-                im.convert("RGB").save(image_out)
-    with Image.open(image_out) as im:
-        width, height = im.size
+    sources = [path for path, _entry in records]
+    if len(sources) > 1 and args.name:
+        raise SystemExit("--name applies to one image; use --tag to select a single figure")
+    if explicit_out is not None and len(sources) == 1:
+        case_dirs = [explicit_out]
+    else:
+        flow_root = explicit_out if explicit_out is not None else export_dir / "digitized"
+        case_dirs = [flow_root / source.stem for source in sources]
+    folded = [case_dir.name.casefold() for case_dir in case_dirs]
+    if len(set(folded)) != len(folded):
+        raise SystemExit("two selected images map to the same output folder; rename one image or use --tag")
+    for case_dir in case_dirs:
+        if (case_dir / "recipe.json").exists() and not args.force:
+            raise SystemExit(
+                f"recipe.json already exists in {case_dir}; use a new location or --force to regenerate"
+            )
 
-    lines_path = case_dir / "candidates-lines.txt"
-    colors_path = case_dir / "candidates-colors.json"
-    line_rc, line_err = fp.run_wpd_lines(image_out, lines_path)
-    color_rc, color_err = fp.run_wpd_colors(image_out, colors_path)
+    used_names = set()
+    for source, case_dir in zip(sources, case_dirs):
+        meta = fp.read_manifest_metadata(source) if source.parent.is_dir() else {}
+        if args.name:
+            recipe_name = args.name
+        elif explicit_out is not None and len(sources) == 1:
+            recipe_name = case_dir.name
+        else:
+            recipe_name = unique_name(default_recipe_name(source, meta), used_names)
 
-    meta = fp.read_manifest_metadata(source) if source.parent.is_dir() else {}
-    item = meta.get("item", {})
-    annotation = meta.get("annotation", {})
-    packet = {
-        "case": case_dir.name,
-        "source": {
-            "image": str(source),
-            "item_key": item.get("key") or source.parent.name,
-            "item_title": item.get("title", ""),
-            "item_date": item.get("date", ""),
-            "creators": item.get("creators", []),
-            "tag": annotation.get("tags", []),
-            "comment": annotation.get("comment", ""),
-            "annotation_key": annotation.get("annotation_key", ""),
-            "attachment_key": annotation.get("attachment_key", ""),
-            "attachment_filename": annotation.get("attachment_filename", ""),
-            "page_index": annotation.get("page_index"),
-            "page_label": annotation.get("page_label", ""),
-            "rect": annotation.get("rect"),
-        },
-        "image": {"file": "image.png", "width": width, "height": height},
-        "candidates": {
-            "lines_file": lines_path.name,
-            "colors_file": colors_path.name,
-            "lines_exit": line_rc,
-            "colors_exit": color_rc,
-            "lines_stderr": (line_err or "")[:2000],
-            "colors_stderr": (color_err or "")[:2000],
-        },
-    }
-    write_json(case_dir / "packet.json", packet)
+        case_dir.mkdir(parents=True, exist_ok=True)
+        image_out = case_dir / "image.png"
+        if source.resolve() != image_out.resolve():
+            with Image.open(source) as im:
+                if (source.suffix.lower() == ".png") and im.format == "PNG":
+                    shutil.copy2(source, image_out)
+                else:
+                    im.convert("RGB").save(image_out)
+        with Image.open(image_out) as im:
+            width, height = im.size
 
-    hints = {"y_ticks_px": [], "x_ticks_px": [], "colors": []}
-    hlines, vlines = parse_candidate_lines(lines_path)
-    vline, vticks = pick_axis(vlines, True)
-    if vline is not None:
-        hints["y_ticks_px"] = [round(t[1], 2) for t in ordered_ticks(vticks, True)]
-    xline, xticks = pick_axis(hlines, False)
-    if xline is not None:
-        hints["x_ticks_px"] = [round(t[0], 2) for t in ordered_ticks(xticks, False)]
-    if colors_path.is_file():
-        try:
-            colors = read_json(colors_path).get("colors", [])
-            hints["colors"] = [c.get("hex") for c in colors[:8] if c.get("hex")]
-        except Exception:
-            pass
+        lines_path = case_dir / "candidates-lines.txt"
+        colors_path = case_dir / "candidates-colors.json"
+        line_rc, line_err = fp.run_wpd_lines(image_out, lines_path)
+        color_rc, color_err = fp.run_wpd_colors(image_out, colors_path)
 
-    recipe = {
-        "_hint": (
-            "Fill chart (bar|xy). bar: axis_ticks (bottom->top), categories, "
-            "series=[{name,color}]. xy: x_ticks (left->right), y_ticks (bottom->top), "
-            "series=[{name,color,algorithm,params?}]. Optional: y_log/x_log, distance, "
-            "exclude, box. Keep hints; run finish after editing."
-        ),
-        "name": args.name or case_dir.name,
-        "chart": "",
-        "axis_ticks": [],
-        "categories": [],
-        "series": [],
-        "x_ticks": [],
-        "y_ticks": [],
-        "x_log": False,
-        "y_log": False,
-        "hints": hints,
-    }
-    write_json(case_dir / "recipe.json", recipe)
-    print(f"prepared {case_dir.name}: {width}x{height}")
-    print(f"image : {image_out}")
-    print(f"recipe: {case_dir / 'recipe.json'}")
-    print(f"hints : {len(hints['y_ticks_px'])} y-ticks, {len(hints['x_ticks_px'])} x-ticks, {len(hints['colors'])} colors")
-    if line_rc or color_rc:
-        print(f"WARN  : candidate commands exited lines={line_rc}, colors={color_rc}")
-    print(f"next  : edit recipe.json, then run: uv run python tools/dshplot-flow.py finish \"{case_dir}\"")
+        item = meta.get("item", {})
+        annotation = meta.get("annotation", {})
+        packet = {
+            "case": case_dir.name,
+            "source": {
+                "image": str(source),
+                "item_key": item.get("key") or export_dir.name,
+                "item_title": item.get("title", ""),
+                "item_date": item.get("date", ""),
+                "creators": item.get("creators", []),
+                "tag": annotation.get("tags", []),
+                "comment": annotation.get("comment", ""),
+                "annotation_key": annotation.get("annotation_key", ""),
+                "attachment_key": annotation.get("attachment_key", ""),
+                "attachment_filename": annotation.get("attachment_filename", ""),
+                "page_index": annotation.get("page_index"),
+                "page_label": annotation.get("page_label", ""),
+                "rect": annotation.get("rect"),
+            },
+            "image": {"file": "image.png", "width": width, "height": height},
+            "candidates": {
+                "lines_file": lines_path.name,
+                "colors_file": colors_path.name,
+                "lines_exit": line_rc,
+                "colors_exit": color_rc,
+                "lines_stderr": (line_err or "")[:2000],
+                "colors_stderr": (color_err or "")[:2000],
+            },
+        }
+        write_json(case_dir / "packet.json", packet)
+
+        hints = {"y_ticks_px": [], "x_ticks_px": [], "colors": []}
+        hlines, vlines = parse_candidate_lines(lines_path)
+        vline, vticks = pick_axis(vlines, True)
+        if vline is not None:
+            hints["y_ticks_px"] = [round(t[1], 2) for t in ordered_ticks(vticks, True)]
+        xline, xticks = pick_axis(hlines, False)
+        if xline is not None:
+            hints["x_ticks_px"] = [round(t[0], 2) for t in ordered_ticks(xticks, False)]
+        if colors_path.is_file():
+            try:
+                colors = read_json(colors_path).get("colors", [])
+                hints["colors"] = [c.get("hex") for c in colors[:8] if c.get("hex")]
+            except Exception:
+                pass
+
+        recipe = {
+            "_hint": (
+                "Fill chart (bar|xy). bar: axis_ticks (bottom->top), categories, "
+                "series=[{name,color}]. xy: x_ticks (left->right), y_ticks (bottom->top), "
+                "series=[{name,color,algorithm,params?}]. Optional: y_log/x_log, distance, "
+                "exclude, box, error_bars (e.g. {\"y\":{\"color\":\"#000000\",\"distance\":210,"
+                "\"directions\":\"auto\"}}; 'auto' reads the visible upper/lower whiskers). "
+                "Keep hints; run finish after editing."
+            ),
+            "name": recipe_name,
+            "chart": "",
+            "axis_ticks": [],
+            "categories": [],
+            "series": [],
+            "x_ticks": [],
+            "y_ticks": [],
+            "x_log": False,
+            "y_log": False,
+            "error_bars": {},
+            "hints": hints,
+        }
+        write_json(case_dir / "recipe.json", recipe)
+        print(f"prepared {case_dir.name}: {width}x{height}")
+        print(f"image : {image_out}")
+        print(f"recipe: {case_dir / 'recipe.json'}")
+        print(f"hints : {len(hints['y_ticks_px'])} y-ticks, {len(hints['x_ticks_px'])} x-ticks, {len(hints['colors'])} colors")
+        if line_rc or color_rc:
+            print(f"WARN  : candidate commands exited lines={line_rc}, colors={color_rc}")
+        print(f"next  : edit recipe.json, then run: uv run python tools/dshplot-flow.py finish \"{case_dir}\"")
 
 
 def cmd_finish(args):
     case_dir = Path(args.case).expanduser().resolve()
-    recipe_path = case_dir / "recipe.json"
-    if not recipe_path.is_file():
-        raise SystemExit(f"recipe missing: {recipe_path}")
-    recipe = read_json(recipe_path)
-    chart = str(recipe.get("chart") or "").strip().lower()
-    if chart not in ("bar", "xy"):
-        raise SystemExit("recipe.chart must be 'bar' or 'xy'")
-    if chart == "bar":
-        spec = bar_extract(case_dir)
-    else:
-        spec = xy_extract(case_dir)
     spec_path = case_dir / "spec.json"
-    write_json(spec_path, spec)
+    if args.from_spec:
+        if not spec_path.is_file():
+            raise SystemExit(f"spec missing: {spec_path}")
+        spec = read_json(spec_path)
+    else:
+        recipe_path = case_dir / "recipe.json"
+        if not recipe_path.is_file():
+            raise SystemExit(f"recipe missing: {recipe_path}")
+        recipe = read_json(recipe_path)
+        chart = str(recipe.get("chart") or "").strip().lower()
+        if chart not in ("bar", "xy"):
+            raise SystemExit("recipe.chart must be 'bar' or 'xy'")
+        if chart == "bar":
+            spec = bar_extract(case_dir)
+        else:
+            spec = xy_extract(case_dir)
+        write_json(spec_path, spec)
 
     projects_dir = Path(args.projects_dir).expanduser().resolve()
     projects_dir.mkdir(parents=True, exist_ok=True)
-    project_path = projects_dir / f"{spec['name']}.tar.gz"
+    relpath = (
+        normalize_project_relpath(args.project_relpath)
+        if getattr(args, "project_relpath", None)
+        else default_project_relpath(case_dir, spec["name"])
+    )
+    project_path = resolve_project_target(projects_dir, relpath)
     if project_path.exists() and not args.overwrite:
         raise SystemExit(
             f"project already exists: {project_path}; pass --overwrite to replace it"
         )
 
-    cmd = [
-        NODE,
-        str(WPD_ROOT / "scripts" / "digitize" / "cli.js"),
-        "run",
-        str(spec_path),
-        "--project",
-        "--projects-dir",
-        str(projects_dir),
-    ]
-    export = str(args.export or "").strip()
-    if export and export.lower() not in ("none", "no", "0"):
-        cmd += ["--export", export]
-    if args.overwrite:
-        cmd.append("--overwrite")
-    proc = run_cmd(cmd, cwd=WPD_ROOT, check=False)
+    # Use a disposable system temp folder for the headless browser profile.
+    # Nothing from it belongs in the figure folder; clean old .wpd-tmp too.
+    shutil.rmtree(case_dir / ".wpd-tmp", ignore_errors=True)
+    with tempfile.TemporaryDirectory(prefix="dshplot-wpd-") as wpd_tmp:
+        tmp_projects = Path(wpd_tmp) / "projects"
+        cmd = [
+            NODE,
+            str(WPD_ROOT / "scripts" / "digitize" / "cli.js"),
+            "run",
+            str(spec_path),
+            "--project",
+            "--projects-dir",
+            str(tmp_projects),
+        ]
+        export = str(args.export or "").strip()
+        if export and export.lower() not in ("none", "no", "0"):
+            cmd += ["--export", export]
+        if args.overwrite:
+            cmd.append("--overwrite")
+        proc = run_cmd(
+            cmd,
+            cwd=WPD_ROOT,
+            check=False,
+            env=env_with_temp(wpd_tmp),
+        )
+        if proc.returncode == 0:
+            produced = tmp_projects / f"{spec['name']}.tar.gz"
+            if not produced.is_file():
+                candidates = sorted(tmp_projects.glob("*.tar.gz"))
+                if len(candidates) == 1:
+                    produced = candidates[0]
+            if not produced.is_file():
+                raise SystemExit(f"WPD did not write the expected project under {tmp_projects}")
+            project_path.parent.mkdir(parents=True, exist_ok=True)
+            tmp_target = project_path.with_name(
+                f".{project_path.name}.{os.getpid()}.tmp"
+            )
+            try:
+                shutil.copy2(produced, tmp_target)
+                os.replace(tmp_target, project_path)
+            finally:
+                if tmp_target.exists():
+                    tmp_target.unlink()
     if proc.returncode != 0:
         tail = "\n".join((proc.stderr or proc.stdout or "").strip().splitlines()[-12:])
         raise SystemExit(f"WPD run failed ({proc.returncode}):\n{tail}")
@@ -801,20 +1148,50 @@ def main():
     sub = ap.add_subparsers(dest="command", required=True)
 
     prep = sub.add_parser("prep", help="export or copy an image, make candidates and recipe.json")
-    prep.add_argument("--out", required=True, help="case directory, e.g. digitized/flow/fig5")
+    prep.add_argument(
+        "--out",
+        help=(
+            "case directory for one image, or parent directory for several; "
+            "default: <export dir>/digitized/<figure stem>"
+        ),
+    )
     source = prep.add_mutually_exclusive_group(required=True)
-    source.add_argument("--image", help="already exported image (PNG)")
+    source.add_argument(
+        "--image",
+        help=(
+            "already exported image file or folder, e.g. "
+            "zotero-figures/00_Inbox/<item-key>; a folder prepares all its images unless --tag picks one"
+        ),
+    )
     source.add_argument("--item-key", help="Zotero parent item key")
-    prep.add_argument("--tag", help="annotation tag/file stem to pick from the item, e.g. 图5")
-    prep.add_argument("--name", help="project/spec name (default: case directory name)")
+    prep.add_argument("--tag", help="annotation tag/file stem to pick one image, e.g. 图5")
+    prep.add_argument("--name", help="project/spec name for one image (default: derived from export metadata)")
     prep.add_argument("--scale", type=float, default=4.0, help="Zotero render scale when exporting")
     prep.add_argument("--zotero-out", help="directory for the Zotero export (default: zotero-figures/<item-key>)")
     prep.add_argument("--force", action="store_true", help="overwrite an existing recipe.json")
     prep.set_defaults(func=cmd_prep)
 
-    finish = sub.add_parser("finish", help="recipe -> spec -> WPD -> CSV/project -> validation")
+    finish = sub.add_parser(
+        "finish",
+        help="recipe or existing spec -> WPD -> CSV/project -> validation",
+    )
     finish.add_argument("case", help="case directory made by prep")
+    finish.add_argument(
+        "--from-spec",
+        action="store_true",
+        help="use an existing spec.json instead of recipe.json (complete workflow)",
+    )
     finish.add_argument("--projects-dir", default=str(PROJECTS), help="WPD projects directory")
+    finish.add_argument(
+        "--project-relpath",
+        "--project-path",
+        dest="project_relpath",
+        help=(
+            "project path relative to projects dir, e.g. 00_Inbox/VADBP69S/图5 or "
+            "00_Inbox/VADBP69S/图5.tar.gz; default mirrors the image's folder under "
+            "zotero-figures (without 'digitized')"
+        ),
+    )
     finish.add_argument("--export", default="csv", help="WPD exports (default: csv; use none to skip)")
     finish.add_argument("--overwrite", action="store_true", help="replace an existing project")
     finish.add_argument("--max-axis-error", type=float, default=0.3, help="validation limit in percent (default 0.3)")

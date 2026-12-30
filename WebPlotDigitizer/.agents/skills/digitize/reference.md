@@ -116,6 +116,54 @@ Polar charts: P1 and P2 are `[px, py, r, theta]` and must be at different radii.
 - `sort`: reorders the points by `"x"`, `"y"` (data), `"theta"` (polar), `"px"` or `"py"`
   (pixel). Use it when you mix extracted and manual points, or for polar curves.
 
+### Error bars
+
+Add `"errorBars"` to an XY or bar dataset to read straight whiskers around its extracted points.
+It runs after extraction/sorting and before tables and exports are built.
+
+```json
+{
+  "name": "Series A", "axes": "Fig 3a",
+  "extract": {"algorithm": "blobs", "color": "#1f77b4", "distance": 50, "box": [113, 63, 858, 538]},
+  "errorBars": {
+    "x": {"color": "#000000", "distance": 210, "directions": "auto"},
+    "y": {"color": "#000000", "distance": 210, "directions": "auto"}
+  }
+}
+```
+
+- Keys are `"x"` (horizontal whiskers, XY only) and `"y"` (vertical whiskers; both XY and bar).
+  Shortcuts: `true` or `"y"` means y only, `"both"` or `["x","y"]` means both axes. Each axis
+  value can be `true`, a colour string, or an option object.
+- `directions`: `auto` (default, read whichever sides are visibly drawn), `both` (require upper
+  and lower), `upper` or `lower` (only that side; `plus`/`minus` are aliases). "upper" is the
+  larger data value, "lower" the smaller, independent of screen orientation.
+- Options and defaults: `color` `#000000`; `distance` `210` (RGB Euclidean, same units as WPD
+  extraction); `window` `5` px (perpendicular search half-width); `bridge` skips non-matching
+  pixels around the point hidden by a marker (`2` for bar, `12` for XY); `gap` `1` px allowed
+  inside a whisker; `minRun` `2` px; `maxLength` `300` px; `capMinWidth` `4`, `capWindow` `10`,
+  `capSearch` `3` for the end caps; `minInner` `5` px (bar: minimum whisker length into the bar,
+  so the bar's own top edge is not mistaken for a hidden lower whisker); `optional` `false`
+  (validation only: missing sides become warnings).
+- Results are ordinary WPD datasets with explicit points at the whisker endpoints, not computed
+  error columns: `<name>_upper` / `<name>_lower` for y, and `<name>_x_upper` / `<name>_x_lower`
+  for x. They are selected/edited/inspected in the WPD tree and data table like any other
+  dataset, saved in the project, and exported to CSV/XLSX. Bar datasets keep the category
+  `Label`; XY datasets have `X,Y`. The axis reading of the point is the upper/lower value (the
+  larger data value is upper); no subtraction from the mean is done. Points whose side was not
+  found are not added, so a partial side dataset has fewer points.
+- `results.json` gets one entry per generated dataset, with `generated: {from, axis, side}` and
+  `sourceRows` (the source dataset row indices). The source dataset's `errorBars` summary lists
+  the generated dataset names, detected/capped counts, missing row indices, and rows with no
+  bar at all. For exports, missing rows of generated datasets are padded with nulls at their
+  source indices so columns stay aligned; the WPD UI's per-dataset export contains only the
+  actual points. The overlay draws the generated points (one legend entry each) plus the
+  detected whiskers/caps.
+- Limits: straight horizontal/vertical whiskers only; stars or text touching a cap, slanted or
+  curved bars, or a filled bar hiding the inward half of a whisker are not recoverable. Tune
+  `color`/`distance`/`window`/`bridge` or set `directions` explicitly when needed. The tool
+  reports endpoint positions, not whether the bar is SD, SE or CI.
+
 ### Algorithms and params
 
 Params left out take WPD's defaults; for the X-step algorithms those come from the axes range.
@@ -137,9 +185,13 @@ Params left out take WPD's defaults; for the X-step algorithms those come from t
   - `fields` (column names), and `rows` (the data, as WPD exports it; dates as text)
   - `pixels`
   - `extraction`: matched pixel count, mask size and the params used
+  - `generated` / `sourceRows`: marks a generated upper/lower dataset and maps its points to
+    source rows
+  - `errorBars`: generated dataset names, counts and missing rows on the source dataset
 - `overlay-<image>.png`: the image faded, with points circled in a color per dataset (legend at
-  top left), bar labels, calibration points (red crosses) and the mask areas (blue for
-  include, red for exclude; bands are shaded). `--hide-masks` leaves the areas out.
+  top left), bar labels, calibration points (red crosses), error-bar whiskers/caps and the mask
+  areas (blue for include, red for exclude; bands are shaded). `--hide-masks` leaves the mask
+  areas out.
 - with `--project`: `projects/<name>.tar.gz`, exactly as the app saves a project (images, axes,
   datasets and extraction settings)
 - with `--export`: `<name>.csv` (all datasets side by side, two header rows, as WPD's "Export

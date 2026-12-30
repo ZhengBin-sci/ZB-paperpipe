@@ -12,6 +12,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 from PIL import Image
@@ -63,6 +64,30 @@ def read_manifest_metadata(image_path):
     }
 
 
+def run_wpd_capture(cmd, out_path):
+    """Run WPD CLI with a disposable temp profile; keep only non-empty stderr."""
+    with tempfile.TemporaryDirectory(prefix="dshplot-wpd-") as tmp:
+        env = dict(os.environ)
+        env["TEMP"] = env["TMP"] = env["TMPDIR"] = tmp
+        proc = subprocess.run(
+            cmd,
+            cwd=str(WPD_ROOT),
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            env=env,
+        )
+    out_path.write_text(proc.stdout or "", encoding="utf-8")
+    err = (proc.stderr or "").strip()
+    err_path = out_path.with_suffix(".stderr.txt")
+    if err:
+        err_path.write_text(err + "\n", encoding="utf-8")
+    elif err_path.exists():
+        err_path.unlink()
+    return proc
+
+
 def run_wpd_lines(image_path, out_path):
     cmd = [
         NODE,
@@ -70,17 +95,7 @@ def run_wpd_lines(image_path, out_path):
         "lines",
         str(image_path),
     ]
-    proc = subprocess.run(
-        cmd,
-        cwd=str(WPD_ROOT),
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-    )
-    out_path.write_text(proc.stdout or "", encoding="utf-8")
-    err_path = out_path.with_suffix(".stderr.txt")
-    err_path.write_text(proc.stderr or "", encoding="utf-8")
+    proc = run_wpd_capture(cmd, out_path)
     if proc.returncode != 0:
         print(f"WARN: lines failed for {image_path.name} (exit {proc.returncode})", file=sys.stderr)
     return proc.returncode, (proc.stderr or "").strip()
@@ -95,17 +110,7 @@ def run_wpd_colors(image_path, out_path):
         "--top",
         "12",
     ]
-    proc = subprocess.run(
-        cmd,
-        cwd=str(WPD_ROOT),
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-    )
-    out_path.write_text(proc.stdout or "", encoding="utf-8")
-    err_path = out_path.with_suffix(".stderr.txt")
-    err_path.write_text(proc.stderr or "", encoding="utf-8")
+    proc = run_wpd_capture(cmd, out_path)
     if proc.returncode != 0:
         print(f"WARN: colors failed for {image_path.name} (exit {proc.returncode})", file=sys.stderr)
     return proc.returncode, (proc.stderr or "").strip()

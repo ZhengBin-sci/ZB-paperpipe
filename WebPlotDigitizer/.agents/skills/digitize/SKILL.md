@@ -134,6 +134,19 @@ Get series colors from `node scripts/digitize/cli.js colors <image> --box <plot 
 `distance` of 40–80 works for clean images; use more for anti-aliased or JPEG images, but stay
 clear of the other series' colors.
 
+If the figure has straight vertical/horizontal error bars around the extracted points, add
+`"errorBars"` to that dataset (format in reference.md), for example
+`"errorBars": {"y": {"color": "#000000", "distance": 210, "directions": "auto"}}`.
+`directions` defaults to `auto` (whichever whisker ends are visible); `both`, `upper` and
+`lower` require specific sides. XY datasets can also have `"x"`. The detected endpoints become
+ordinary WPD datasets (`<name>_upper`/`<name>_lower`, and `<name>_x_upper`/`<name>_x_lower` for
+x): native points at the whisker ends that appear in the WPD tree, data table, exports and saved
+project, so the user can click and check or edit them. No error magnitude is computed; the
+point's axis reading is the upper/lower value. Missing endpoints are simply not added. Bars
+whose lower whisker is hidden inside the filled bar cannot be read; `auto` omits that side and
+reports a warning. For the simplified DSHPlot flow the same settings go in `recipe.json` as
+`error_bars`.
+
 Every extraction area should:
 
 - stay inside the plot frame, inset by more than the tick length (`lines` gives each tick
@@ -154,7 +167,8 @@ Then:
 1. Read the report: the check errors, the point counts, the first and last rows, and any
    warnings.
 2. Read the overlay `overlay-<image>.png`. It shows the extracted points, the calibration
-   points (red crosses) and the boxes: blue dashed for include, red for exclude.
+   points (red crosses), the boxes (blue dashed for include, red for exclude) and any detected
+   error-bar whiskers with their end caps.
 3. Look closely where errors hide: curve crossings, peaks, steep parts, the ends of each
    series, and near the legend. Use `grid --box ...` on the overlay image. If the mask
    outlines get in the way, run with `--hide-masks`.
