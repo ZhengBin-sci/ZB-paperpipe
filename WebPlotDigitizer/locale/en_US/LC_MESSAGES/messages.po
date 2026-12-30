@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-30 20:45+0800\n"
+"POT-Creation-Date: 2026-12-30 21:03+0800\n"
 "PO-Revision-Date: 2016-12-12 23:09-0600\n"
 "Last-Translator: \n"
 "Language: en_US\n"
@@ -106,32 +106,36 @@ msgstr ""
 msgid "About WebPlotDigitizer"
 msgstr ""
 
-#: templates/_menubar.html:43 templates/_menubar.html:45
+#: templates/_menubar.html:42
+msgid "Startup Image Settings"
+msgstr ""
+
+#: templates/_menubar.html:44 templates/_menubar.html:46
 #: templates/_sidebars.html:224
 msgid "User Manual"
 msgstr ""
 
-#: templates/_menubar.html:46
+#: templates/_menubar.html:47
 msgid "Report Issues"
 msgstr ""
 
-#: templates/_menubar.html:54 templates/_popups.html:586
+#: templates/_menubar.html:55 templates/_popups.html:586
 msgid "Language"
 msgstr ""
 
-#: templates/_menubar.html:71
+#: templates/_menubar.html:72
 msgid "Your Account"
 msgstr ""
 
-#: templates/_menubar.html:75
+#: templates/_menubar.html:76
 msgid "Account"
 msgstr ""
 
-#: templates/_menubar.html:76 templates/_popups.html:584
+#: templates/_menubar.html:77 templates/_popups.html:584
 msgid "Preferences"
 msgstr ""
 
-#: templates/_menubar.html:77
+#: templates/_menubar.html:78
 msgid "Sign out"
 msgstr ""
 

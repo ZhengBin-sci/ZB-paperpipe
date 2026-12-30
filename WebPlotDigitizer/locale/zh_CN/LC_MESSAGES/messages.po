@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  WebPlotDigitizer\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-30 20:45+0800\n"
+"POT-Creation-Date: 2026-12-30 21:03+0800\n"
 "PO-Revision-Date: 2026-07-26 23:59-0700\n"
 "Last-Translator: nkh0472 <nkh0472@hotmail.com>\n"
 "Language: zh_CN\n"
@@ -102,32 +102,36 @@ msgstr "帮助"
 msgid "About WebPlotDigitizer"
 msgstr "关于 WebPlotDigitizer"
 
-#: templates/_menubar.html:43 templates/_menubar.html:45
+#: templates/_menubar.html:42
+msgid "Startup Image Settings"
+msgstr "启动图片设置"
+
+#: templates/_menubar.html:44 templates/_menubar.html:46
 #: templates/_sidebars.html:224
 msgid "User Manual"
 msgstr "用户手册"
 
-#: templates/_menubar.html:46
+#: templates/_menubar.html:47
 msgid "Report Issues"
 msgstr "反馈问题"
 
-#: templates/_menubar.html:54 templates/_popups.html:586
+#: templates/_menubar.html:55 templates/_popups.html:586
 msgid "Language"
 msgstr "语言"
 
-#: templates/_menubar.html:71
+#: templates/_menubar.html:72
 msgid "Your Account"
 msgstr "您的账户"
 
-#: templates/_menubar.html:75
+#: templates/_menubar.html:76
 msgid "Account"
 msgstr "账户"
 
-#: templates/_menubar.html:76 templates/_popups.html:584
+#: templates/_menubar.html:77 templates/_popups.html:584
 msgid "Preferences"
 msgstr "首选项"
 
-#: templates/_menubar.html:77
+#: templates/_menubar.html:78
 msgid "Sign out"
 msgstr "退出登录"
 
@@ -1820,4 +1824,3 @@ msgstr "清除所有"
 
 #~ msgid "Licenses:"
 #~ msgstr "许可证："
-

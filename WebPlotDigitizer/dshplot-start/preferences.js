@@ -21,14 +21,43 @@
         }
     };
 
-    const panel = document.querySelector('#start-sidebar center');
-    if (!panel) return;
-    const settings = document.createElement('details');
-    settings.innerHTML = '<summary style="cursor:pointer">启动图设置</summary><p><label>内置启动图 <select><option value="">选择图案</option><option value="dino">恐龙</option><option value="away">点云</option><option value="h_lines">水平线</option><option value="v_lines">垂直线</option><option value="x_shape">交叉线</option><option value="star">星星</option><option value="circle">圆环</option><option value="bullseye">靶心</option><option value="dots">点阵</option><option value="high_lines">高位线</option><option value="wide_lines">宽间距线</option><option value="slant_up">上斜线</option><option value="slant_down">下斜线</option><option value="meadow">高山草甸</option></select></label></p><p><label>选择本地图片 <input type="file" accept="image/png,image/jpeg,image/webp"></label></p><button type="button">恢复默认启动图</button><p role="status" aria-live="polite"></p>';
-    panel.append(settings);
+    // 启动图片设置放在「帮助 → 启动图片设置」弹窗里，不再挂在启动侧栏。
+    const popupId = 'dshplot-start-image-settings';
+    const settings = document.createElement('div');
+    settings.id = popupId;
+    settings.className = 'popup';
+    settings.style.width = '420px';
+    settings.innerHTML =
+        '<div class="popupheading">启动图片设置</div>' +
+        '<p><label>内置启动图 <select><option value="">选择图案</option><option value="dino">恐龙</option><option value="away">点云</option><option value="h_lines">水平线</option><option value="v_lines">垂直线</option><option value="x_shape">交叉线</option><option value="star">星星</option><option value="circle">圆环</option><option value="bullseye">靶心</option><option value="dots">点阵</option><option value="high_lines">高位线</option><option value="wide_lines">宽间距线</option><option value="slant_up">上斜线</option><option value="slant_down">下斜线</option><option value="meadow">高山草甸</option></select></label></p>' +
+        '<p><label>选择本地图片 <input type="file" accept="image/png,image/jpeg,image/webp"></label></p>' +
+        '<button type="button">恢复默认启动图</button>' +
+        '<p role="status" aria-live="polite"></p>' +
+        '<p align="center"><input type="button" value="关闭"></p>';
+    document.body.appendChild(settings);
+
     const status = settings.querySelector('[role=status]');
-    const picker = settings.querySelector('input');
-    settings.querySelector('select').onchange = event => {
+    const picker = settings.querySelector('input[type=file]');
+    const builtin = settings.querySelector('select');
+
+    wpd.startImageSettings = {
+        show() {
+            status.textContent = '';
+            try {
+                const saved = localStorage.getItem(key) || '';
+                const name = saved.startsWith('dshplot-start/') && saved.endsWith('.png')
+                    ? saved.slice('dshplot-start/'.length, -'.png'.length)
+                    : '';
+                builtin.value = name;
+                if (builtin.value !== name) builtin.value = '';
+            } catch {
+                builtin.value = '';
+            }
+            wpd.popup.show(popupId);
+        }
+    };
+    settings.querySelector('input[type=button]').onclick = () => wpd.popup.close(popupId);
+    builtin.onchange = event => {
         if (!event.target.value) return;
         try {
             localStorage.setItem(key, 'dshplot-start/' + event.target.value + '.png');
@@ -58,9 +87,10 @@
         }
         picker.value = '';
     });
-    settings.querySelector('button').onclick = () => {
+    settings.querySelector('button[type=button]').onclick = () => {
         try {
             localStorage.removeItem(key);
+            builtin.value = '';
             status.textContent = '已恢复默认，下次打开空白工作区时显示。';
         } catch {
             status.textContent = '浏览器存储不可用。';

@@ -21,7 +21,7 @@ def main():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DSHPlot v0.2.0 用户手册</title>
+<title>DSHPlot v0.2.1 用户手册</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>

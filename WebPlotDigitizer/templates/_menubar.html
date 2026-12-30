@@ -39,6 +39,7 @@
     <div class="wpd-menu-dropdown">
         <ul>
             <li id="wpd-helpmenu-about" onclick="wpd.popup.show('helpWindow');">{{ _("About WebPlotDigitizer") }}</li>
+            <li id="wpd-helpmenu-start-image" onclick="wpd.startImageSettings.show();">{{ _("Startup Image Settings") }}</li>
             {% if app_mode == 'cloud' %}
             <li id="wpd-helpmenu-manual" onclick="window.open('/docs/', '_blank');">{{ _("User Manual") }}</li>
             {% else %}

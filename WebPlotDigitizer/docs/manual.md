@@ -1,4 +1,4 @@
-# DSHPlot v0.2.0 用户手册
+# DSHPlot v0.2.1 用户手册
 
 DSHPlot 是 DeepSeek Harness（DSH）中的本地图表取数入口，底层使用 **WebPlotDigitizer（WPD）5.4**。它把 WPD 运行在本机，图表、PDF 和提取结果都留在本机浏览器与项目目录中。
 
@@ -64,6 +64,7 @@ DSHPlot 服务只监听本机回环地址，局域网和互联网上的其他电
 - **Acknowledge**：顶部左侧的小链接，里面保留 WebPlotDigitizer 的作者、许可证、automeris.io 链接和赞助入口。
 - **复制数据集**：用于快速派生误差棒或派生数据集。
 - **本地用户手册**：也就是本页；“帮助 → 用户手册”和开始页面的“用户手册”按钮都会打开它，不依赖外部网络。
+- **启动图片设置**：在“帮助 → 启动图片设置”里可以选内置启动图、上传本地图片或恢复默认启动图；设置保存在当前浏览器，下次打开空白工作区时生效。
 - **保存目录**：默认是 DSHPlot 目录下的 `projects`；具体路径以 `dshplot/cordis.patch.yml` 的 `projectsDir` 为准。
 
 ## 4. 常见问题
