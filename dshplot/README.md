@@ -4,11 +4,11 @@ DSH 插件：基于 [WebPlotDigitizer](https://github.com/automeris-io/WebPlotDi
 
 ## 使用
 
-1. 点击对话输入区下方的 **DSHPlot** 按钮，浏览器在新标签页打开启动页 `http://127.0.0.1:18081/dshplot-start/`（页面在 `WebPlotDigitizer/dshplot-start/`）；再点启动页上的「Access WPD →」进入同端口的 WPD 中文界面（界面语言可在 WPD 菜单里切换）。启动图片设置入口在 WPD 的「帮助 → 启动图片设置」里。
+1. 点击对话输入区下方的 **DSHPlot** 按钮，浏览器在新标签页打开启动页 `http://127.0.0.1:18080/dshplot-start/`（页面在 `WebPlotDigitizer/dshplot-start/`）；再点启动页上的「Access WPD →」进入同端口的 WPD 中文界面（界面语言可在 WPD 菜单里切换）。启动图片设置入口在 WPD 的「帮助 → 启动图片设置」里。
 2. 载入图表图片或 PDF，完成坐标轴校准与取点。
 3. 选择「文件 → 保存项目 → 保存到服务器」；工程（`.tar.gz`）写入仓库根下的 `projects` 目录。项目名可以带文件夹和中文，例如 `00_Inbox\VADBP69S\图5`，会保存成 `projects\00_Inbox\VADBP69S\图5.tar.gz`；取数流程 `finish` 会自动按图片来源生成这种层级路径。之后可在「文件 → 从服务器加载项目」的折叠文件夹树里重新打开、继续编辑；平铺的旧工程仍兼容。也可以照常下载工程文件到本机磁盘。界面顶部工具栏下方会显示当前项目名和 `projects/...` 路径，保存成功或切换项目后立即更新。
 
-服务只监听本机回环地址；写入使用 WPD 自带的同源校验。插件自己在 18080 起 WPD 服务（端口见 `cordis.patch.yml` 的 `port`），而按钮指向的启动页由另一个监听 18081 的 WPD 服务提供。若要换 18081 的端口，需要同时改 `dshplot/client.js` 里的按钮地址；换 18080 不影响按钮。
+服务只监听本机回环地址；写入使用 WPD 自带的同源校验。插件在 18080 起 WPD 服务（端口见 `cordis.patch.yml` 的 `port`），按钮也指向这个服务里的启动页，不依赖额外的独立进程。若要换端口，需要同时改 `cordis.patch.yml` 的 `port` 和 `dshplot/client.js` 里的按钮地址。
 
 DSHPlot 是独立插件，与 WebPlotDigitizer 项目没有隶属或背书关系。插件图标与按钮采用原创的深蓝渐变取点徽标（白色坐标轴、浅蓝曲线与取点准星），不使用 WPD 的官方图标与品牌色。
 

@@ -7,7 +7,7 @@ DSHPlot 是 DeepSeek Harness（DSH）中的本地图表取数入口，底层使�
 ## 1. 打开 DSHPlot
 
 1. 在 DSH 对话输入区下方点击 **DSHPlot** 按钮。
-2. 浏览器会在新标签页打开 WebPlotDigitizer 中文界面，默认地址是 `http://127.0.0.1:18080/index.zh_CN.html`。
+2. 浏览器会在新标签页打开启动页 `http://127.0.0.1:18080/dshplot-start/`，点击页面上的「Access WPD →」进入 WebPlotDigitizer 中文界面（`http://127.0.0.1:18080/index.zh_CN.html`）。
 3. 页面左上角的 **Acknowledge** 可以查看 WebPlotDigitizer 的署名、许可证和赞助入口。
 
 DSHPlot 服务只监听本机回环地址，局域网和互联网上的其他电脑不能访问它。
