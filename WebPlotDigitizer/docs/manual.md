@@ -7,7 +7,7 @@ DSHPlot 是 DeepSeek Harness（DSH）中的本地图表取数入口，底层使�
 ## 1. 打开 DSHPlot
 
 1. 在 DSH 对话输入区下方点击 **DSHPlot** 按钮。
-2. 浏览器会在新标签页打开启动页 `http://127.0.0.1:18080/dshplot-start/`，点击页面上的「Access WPD →」进入 WebPlotDigitizer 中文界面（`http://127.0.0.1:18080/index.zh_CN.html`）。
+2. 浏览器会在新标签页打开启动页 `http://127.0.0.1:<端口>/dshplot-start/`（端口以插件配置为准，默认 18080，本机为 18081），点击页面上的「Access WPD →」进入 WebPlotDigitizer 中文界面。
 3. 页面左上角的 **Acknowledge** 可以查看 WebPlotDigitizer 的署名、许可证和赞助入口。
 
 DSHPlot 服务只监听本机回环地址，局域网和互联网上的其他电脑不能访问它。
@@ -69,12 +69,12 @@ DSHPlot 服务只监听本机回环地址，局域网和互联网上的其他电
 
 ## 4. 常见问题
 
-- **页面打不开**：确认 DSH 中的 DSHPlot 插件已经启用，并且 `127.0.0.1:18080` 没有被其他程序占用。
+- **页面打不开**：确认 DSH 中的 DSHPlot 插件已经启用，并且插件配置的端口（`cordis.patch.yml` 的 `port`，默认 18080，本机为 18081）没有被其他程序占用。
 - **点“保存到服务器”没有按钮**：说明 WPD 当前以只读方式运行，或服务启动时没有允许写入。检查 DSHPlot 插件配置里的 `allowProjectWrites` 和 `projectsDir`。
 - **“从服务器加载项目”是空的**：确认工程文件放在 DSHPlot 配置的 `projects` 目录里，文件名以 `.tar.gz` 结尾。
 - **自动提取选中了文字/图例**：用掩膜或排除区域把它们去掉，并适当调整颜色阈值后再试。
 - **导出文件在哪里**：普通数据导出和工程下载都会进入浏览器的下载目录；写到服务器的工程在 DSHPlot 的 `projects` 目录里。
-- **想换端口**：需要在 `dshplot/cordis.patch.yml` 里改 `port`，并同步修改 `dshplot/client.js` 里的按钮地址。
+- **想换端口**：只需改 `dshplot/cordis.patch.yml` 里的 `port`（或在本机 profile 里覆盖）；按钮会自动跳转到实际配置的端口，不用改 `dshplot/client.js`。
 
 ## 5. 致谢与许可
 

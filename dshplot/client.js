@@ -94,10 +94,9 @@ window.__ModuleLoader__.load({
         const t = ctx.locale.bind(NS);
 
         function DshPlotButton() {
-          // 打开本插件 18080 服务上的 DSHPlot 启动页（WebPlotDigitizer/dshplot-start/），
-          // 由启动页的「Access WPD」进入同端口的 WPD 界面。
-          // 端口与 cordis.patch.yml 的 port 保持一致。
-          const href = 'http://127.0.0.1:18080/dshplot-start/';
+          // 由宿主插件注册的固定入口跳转到 WebPlotDigitizer/dshplot-start/；
+          // 跳转目标使用插件实际配置的 port，换电脑或换端口都不用改这里。
+          const href = '/dshplot/start';
           return h(
             React.Fragment,
             null,

@@ -17,7 +17,7 @@
 <h2 id="1-dshplot">1. 打开 DSHPlot</h2>
 <ol>
 <li>在 DSH 对话输入区下方点击 <strong>DSHPlot</strong> 按钮。</li>
-<li>浏览器会在新标签页打开启动页 <code>http://127.0.0.1:18080/dshplot-start/</code>，点击页面上的「Access WPD →」进入 WebPlotDigitizer 中文界面（<code>http://127.0.0.1:18080/index.zh_CN.html</code>）。</li>
+<li>浏览器会在新标签页打开启动页 <code>http://127.0.0.1:&lt;端口&gt;/dshplot-start/</code>（端口以插件配置为准，默认 18080，本机为 18081），点击页面上的「Access WPD →」进入 WebPlotDigitizer 中文界面。</li>
 <li>页面左上角的 <strong>Acknowledge</strong> 可以查看 WebPlotDigitizer 的署名、许可证和赞助入口。</li>
 </ol>
 <p>DSHPlot 服务只监听本机回环地址，局域网和互联网上的其他电脑不能访问它。</p>
@@ -77,12 +77,12 @@
 </ul>
 <h2 id="4">4. 常见问题</h2>
 <ul>
-<li><strong>页面打不开</strong>：确认 DSH 中的 DSHPlot 插件已经启用，并且 <code>127.0.0.1:18080</code> 没有被其他程序占用。</li>
+<li><strong>页面打不开</strong>：确认 DSH 中的 DSHPlot 插件已经启用，并且插件配置的端口（<code>cordis.patch.yml</code> 的 <code>port</code>，默认 18080，本机为 18081）没有被其他程序占用。</li>
 <li><strong>点“保存到服务器”没有按钮</strong>：说明 WPD 当前以只读方式运行，或服务启动时没有允许写入。检查 DSHPlot 插件配置里的 <code>allowProjectWrites</code> 和 <code>projectsDir</code>。</li>
 <li><strong>“从服务器加载项目”是空的</strong>：确认工程文件放在 DSHPlot 配置的 <code>projects</code> 目录里，文件名以 <code>.tar.gz</code> 结尾。</li>
 <li><strong>自动提取选中了文字/图例</strong>：用掩膜或排除区域把它们去掉，并适当调整颜色阈值后再试。</li>
 <li><strong>导出文件在哪里</strong>：普通数据导出和工程下载都会进入浏览器的下载目录；写到服务器的工程在 DSHPlot 的 <code>projects</code> 目录里。</li>
-<li><strong>想换端口</strong>：需要在 <code>dshplot/cordis.patch.yml</code> 里改 <code>port</code>，并同步修改 <code>dshplot/client.js</code> 里的按钮地址。</li>
+<li><strong>想换端口</strong>：只需改 <code>dshplot/cordis.patch.yml</code> 里的 <code>port</code>（或在本机 profile 里覆盖）；按钮会自动跳转到实际配置的端口，不用改 <code>dshplot/client.js</code>。</li>
 </ul>
 <h2 id="5">5. 致谢与许可</h2>
 <p>DSHPlot 的取数能力来自 <strong><a href="https://automeris.io">WebPlotDigitizer</a></strong>。特别感谢原作者 <strong>Ankit Rohatgi</strong>、<strong>Automeris LLC</strong> 以及所有为 WebPlotDigitizer 贡献代码、测试、文档和反馈的人。WebPlotDigitizer 采用 <strong>GNU Affero General Public License v3.0</strong>，原始源码与许可证保存在 <code>WebPlotDigitizer/</code> 目录中；本机对 WPD 的修改记录在 <code>WebPlotDigitizer/LOCAL_CHANGES.md</code>。</p>
