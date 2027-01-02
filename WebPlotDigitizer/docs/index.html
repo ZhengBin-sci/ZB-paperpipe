@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DSHPlot v0.3.0 用户手册</title>
+<title>DSHPlot LTS v0.3.0 用户手册</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
-<nav class="manual-nav"><a href="/index.zh_CN.html">← 返回 DSHPlot</a></nav>
-<h1 id="dshplot-v030">DSHPlot v0.3.0 用户手册</h1>
-<p>DSHPlot 是 DeepSeek Harness（DSH）中的本地图表取数入口，底层使用 <strong>WebPlotDigitizer（WPD）5.4</strong>。它把 WPD 运行在本机，图表、PDF 和提取结果都留在本机浏览器与项目目录中。</p>
+<nav class="manual-nav"><a href="/index.zh_CN.html">← 返回 DSHPlot LTS</a></nav>
+<h1 id="dshplot-lts-v030">DSHPlot LTS v0.3.0 用户手册</h1>
+<p>DSHPlot LTS 是 DeepSeek Harness（DSH）中的本地图表取数入口，底层使用 <strong>WebPlotDigitizer（WPD）5.4</strong>。它把 WPD 运行在本机，图表、PDF 和提取结果都留在本机浏览器与项目目录中。</p>
 <blockquote>
-<p>本手册对应当前这台机器上的 DSHPlot 安装。不同机器上的路径以 <code>dshplot/cordis.patch.yml</code> 和实际配置为准。</p>
+<p>本手册对应当前这台机器上的 DSHPlot LTS 安装。不同机器上的路径以 <code>dshplot/cordis.patch.yml</code> 和实际配置为准。</p>
 </blockquote>
-<h2 id="1-dshplot">1. 打开 DSHPlot</h2>
+<h2 id="1-dshplot-lts">1. 打开 DSHPlot LTS</h2>
 <ol>
-<li>在 DSH 对话输入区下方点击 <strong>DSHPlot</strong> 按钮。</li>
+<li>在 DSH 对话输入区下方点击 <strong>DSHPlot LTS</strong> 按钮。</li>
 <li>浏览器会在新标签页打开启动页 <code>http://127.0.0.1:&lt;端口&gt;/dshplot-start/</code>（端口以插件配置为准，默认 18080，本机为 18081），点击页面上的「Access WPD →」进入 WebPlotDigitizer 中文界面。</li>
 <li>页面左上角的 <strong>Acknowledge</strong> 可以查看 WebPlotDigitizer 的署名、许可证和赞助入口。</li>
 </ol>
-<p>DSHPlot 服务只监听本机回环地址，局域网和互联网上的其他电脑不能访问它。</p>
+<p>DSHPlot LTS 服务只监听本机回环地址，局域网和互联网上的其他电脑不能访问它。</p>
 <h2 id="2">2. 快速上手</h2>
 <h3 id="21-pdf">2.1 载入图像或 PDF</h3>
 <ul>
@@ -63,11 +63,11 @@
 <h3 id="25">2.5 保存和加载工程</h3>
 <ul>
 <li>“文件 → 保存项目”会打开项目保存窗口，可以下载 JSON 或 <code>.tar.gz</code> 工程文件。</li>
-<li>如果 DSHPlot 服务允许写入，窗口里还会有“保存到服务器”按钮，工程会写入 DSHPlot 的 <code>projects</code> 目录。</li>
+<li>如果 DSHPlot LTS 服务允许写入，窗口里还会有“保存到服务器”按钮，工程会写入 DSHPlot LTS 的 <code>projects</code> 目录。</li>
 <li>“文件 → 从服务器加载项目”会列出 <code>projects</code> 目录里的工程，选择后即可继续编辑。</li>
 <li>工程里保存了原图、坐标轴标定、数据集和自动提取设置。重要工程建议另存新名字，不要覆盖原始文件。</li>
 </ul>
-<h2 id="3-dshplot">3. DSHPlot 本地功能</h2>
+<h2 id="3-dshplot-lts">3. DSHPlot LTS 本地功能</h2>
 <ul>
 <li><strong>Acknowledge</strong>：顶部左侧的小链接，里面保留 WebPlotDigitizer 的作者、许可证、automeris.io 链接和赞助入口。</li>
 <li><strong>复制数据集</strong>：用于快速派生误差棒或派生数据集。</li>
@@ -77,16 +77,16 @@
 </ul>
 <h2 id="4">4. 常见问题</h2>
 <ul>
-<li><strong>页面打不开</strong>：确认 DSH 中的 DSHPlot 插件已经启用，并且插件配置的端口（<code>cordis.patch.yml</code> 的 <code>port</code>，默认 18080，本机为 18081）没有被其他程序占用。</li>
-<li><strong>点“保存到服务器”没有按钮</strong>：说明 WPD 当前以只读方式运行，或服务启动时没有允许写入。检查 DSHPlot 插件配置里的 <code>allowProjectWrites</code> 和 <code>projectsDir</code>。</li>
-<li><strong>“从服务器加载项目”是空的</strong>：确认工程文件放在 DSHPlot 配置的 <code>projects</code> 目录里，文件名以 <code>.tar.gz</code> 结尾。</li>
+<li><strong>页面打不开</strong>：确认 DSH 中的 DSHPlot LTS 插件已经启用，并且插件配置的端口（<code>cordis.patch.yml</code> 的 <code>port</code>，默认 18080，本机为 18081）没有被其他程序占用。</li>
+<li><strong>点“保存到服务器”没有按钮</strong>：说明 WPD 当前以只读方式运行，或服务启动时没有允许写入。检查 DSHPlot LTS 插件配置里的 <code>allowProjectWrites</code> 和 <code>projectsDir</code>。</li>
+<li><strong>“从服务器加载项目”是空的</strong>：确认工程文件放在 DSHPlot LTS 配置的 <code>projects</code> 目录里，文件名以 <code>.tar.gz</code> 结尾。</li>
 <li><strong>自动提取选中了文字/图例</strong>：用掩膜或排除区域把它们去掉，并适当调整颜色阈值后再试。</li>
-<li><strong>导出文件在哪里</strong>：普通数据导出和工程下载都会进入浏览器的下载目录；写到服务器的工程在 DSHPlot 的 <code>projects</code> 目录里。</li>
+<li><strong>导出文件在哪里</strong>：普通数据导出和工程下载都会进入浏览器的下载目录；写到服务器的工程在 DSHPlot LTS 的 <code>projects</code> 目录里。</li>
 <li><strong>想换端口</strong>：只需改 <code>dshplot/cordis.patch.yml</code> 里的 <code>port</code>（或在本机 profile 里覆盖）；按钮会自动跳转到实际配置的端口，不用改 <code>dshplot/client.js</code>。</li>
 </ul>
 <h2 id="5">5. 致谢与许可</h2>
 <p>DSHPlot 的取数能力来自 <strong><a href="https://automeris.io">WebPlotDigitizer</a></strong>。特别感谢原作者 <strong>Ankit Rohatgi</strong>、<strong>Automeris LLC</strong> 以及所有为 WebPlotDigitizer 贡献代码、测试、文档和反馈的人。WebPlotDigitizer 采用 <strong>GNU Affero General Public License v3.0</strong>，原始源码与许可证保存在 <code>WebPlotDigitizer/</code> 目录中；本机对 WPD 的修改记录在 <code>WebPlotDigitizer/LOCAL_CHANGES.md</code>。</p>
-<p>DSHPlot 是一个独立的本地包装和界面定制，与 WebPlotDigitizer 项目没有隶属或官方背书关系。本手册由 DSHPlot 维护，部分操作沿用 WebPlotDigitizer 的界面和文档；更深入的功能说明请参考 <a href="https://automeris.io/docs/">WebPlotDigitizer 官方文档</a> 和 <a href="https://github.com/automeris-io/WebPlotDigitizer">WPD 源码仓库</a>。</p>
+<p>DSHPlot 是一个独立的本地包装和界面定制，与 WebPlotDigitizer 项目没有隶属或官方背书关系。本手册由 DSHPlot LTS 维护，部分操作沿用 WebPlotDigitizer 的界面和文档；更深入的功能说明请参考 <a href="https://automeris.io/docs/">WebPlotDigitizer 官方文档</a> 和 <a href="https://github.com/automeris-io/WebPlotDigitizer">WPD 源码仓库</a>。</p>
 <p>再次感谢 WPD 团队让科研图表取数变得更容易。</p>
 </main>
 </body>

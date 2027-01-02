@@ -45,7 +45,7 @@ app.on('browser-window-created', (_, window) => {
 // Keep a native fallback for page navigation and renderer failures.
 function confirmLeave(window) {
     return dialog.showMessageBoxSync(window, {
-        title: 'DSHPlot', message: '离开当前取数页？', detail: '未保存的修改会丢失。',
+        title: 'DSHPlot LTS', message: '离开当前取数页？', detail: '未保存的修改会丢失。',
         buttons: ['离开', '取消'], defaultId: 1, cancelId: 1
     }) === 0;
 }
@@ -72,7 +72,7 @@ async function testExitDialog(contents, step) {
 
 function fail(error) {
     if (smoke) fs.writeFileSync(path.join(path.dirname(process.execPath), 'test.log'), String(error.stack || error));
-    else dialog.showErrorBox('DSHPlot 启动失败', error.message);
+    else dialog.showErrorBox('DSHPlot LTS 启动失败', error.message);
     app.exit(1);
 }
 
@@ -99,7 +99,7 @@ async function start() {
         if (new URL(details.url).origin === origin) details.requestHeaders['X-DSHPlot'] = token;
         done({ requestHeaders: details.requestHeaders });
     });
-    win = new BrowserWindow({ width: 1360, height: 900, show: !smoke, title: 'DSHPlot',
+    win = new BrowserWindow({ width: 1360, height: 900, show: !smoke, title: 'DSHPlot LTS',
         webPreferences: { backgroundThrottling: !smoke, sandbox: true, contextIsolation: true, nodeIntegration: false } });
     const page = win.webContents;
     page.on('will-navigate', (event, url) => {

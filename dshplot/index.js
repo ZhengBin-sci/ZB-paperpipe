@@ -1,5 +1,5 @@
 /**
- * DSHPlot —— 在 DSH 插件里起一个只监听本机回环的 WebPlotDigitizer 服务。
+ * DSHPlot LTS —— 在 DSH 插件里起一个只监听本机回环的 WebPlotDigitizer 服务。
  *
  * 直接复用工作区中构建好的 WebPlotDigitizer（AGPL-3.0）自带的 server.js：
  * 它零依赖，原生支持 projects 目录、Save to Server 写入与项目列表。

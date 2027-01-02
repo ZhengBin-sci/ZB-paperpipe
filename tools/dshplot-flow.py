@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Simplified DSHPlot flow: prep a figure, let the AI fill a small recipe.json,
+"""Simplified DSHPlot LTS flow: prep a figure, let the AI fill a small recipe.json,
 then finish (spec, WPD extraction, CSV, project, validation).
 
 Two commands per figure:

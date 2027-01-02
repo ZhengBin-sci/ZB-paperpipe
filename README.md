@@ -1,8 +1,8 @@
-# DSHPlot
+# DSHPlot LTS
 
-DSHPlot 是基于 **WebPlotDigitizer（WPD）5.4** 源代码定制开发的本地图表取数平台。它依托运行 DSH 的本机，将指定路径下的 `projects/` 设为 WPD 服务器的项目文件夹；主要供 AI 调用 WPD 工具提取图表数据，也可通过 DSHPlot 按钮人工打开 WPD 界面，查看工程和取数结果以复核、回溯。
+DSHPlot LTS 是基于 **WebPlotDigitizer（WPD）5.4** 源代码定制开发的本地图表取数平台。它依托运行 DSH 的本机，将指定路径下的 `projects/` 设为 WPD 服务器的项目文件夹；主要供 AI 调用 WPD 工具提取图表数据，也可通过 DSHPlot LTS 按钮人工打开 WPD 界面，查看工程和取数结果以复核、回溯。
 
-> **来源声明**：DSHPlot 基于 [WebPlotDigitizer 5.4](https://github.com/automeris-io/WebPlotDigitizer)（作者 Ankit Rohatgi / Automeris LLC）构建，是独立的本地集成和界面定制，**不是 WebPlotDigitizer 官方版本**，也不代表其背书。取数算法和界面基础来自 WPD；WPD 源码、许可证和本地修改记录都随本目录提供。
+> **来源声明**：DSHPlot LTS 基于 [WebPlotDigitizer 5.4](https://github.com/automeris-io/WebPlotDigitizer)（作者 Ankit Rohatgi / Automeris LLC）构建，是独立的本地集成和界面定制，**不是 WebPlotDigitizer 官方版本**，也不代表其背书。取数算法和界面基础来自 WPD；WPD 源码、许可证和本地修改记录都随本目录提供。
 
 本目录位于仓库 `ZB-paperpipe` 的 `DSHPlot` 分支。
 
@@ -41,7 +41,7 @@ Zotero PDF、论文图片、导出的工程和 `digitized/` 工作目录都留�
 - `WebPlotDigitizer/` 目录及其中的 WPD 衍生文件：**GNU Affero General Public License v3.0**。完整源码和许可证在 `WebPlotDigitizer/` 下，本地修改记录在 `WebPlotDigitizer/LOCAL_CHANGES.md`。
 - `dshplot/`、`tools/`、本 README、`NOTEBOOK_SETUP.md`、`AGENTS.md` 以及 `WebPlotDigitizer/` 之外的本地包装代码和文档：按仓库根目录的 **MIT** 许可证提供（见仓库根 `LICENSE`）。
 - 如果合并分发这些目录，请同时遵守两份许可证；派生作品如何适用应以许可证原文和必要的专业意见为准。
-- DSHPlot 与 WebPlotDigitizer 项目没有隶属或官方背书关系。
+- DSHPlot LTS 与 WebPlotDigitizer 项目没有隶属或官方背书关系。
 
 更完整的第三方声明见 [NOTICE.md](NOTICE.md)。
 
