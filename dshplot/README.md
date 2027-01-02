@@ -10,6 +10,8 @@ DSH 插件：基于 [WebPlotDigitizer](https://github.com/automeris-io/WebPlotDi
 
 服务只监听本机回环地址；写入使用 WPD 自带的同源校验。插件在 `cordis.patch.yml` 的 `port` 指定的端口起 WPD 服务，按钮从 DSH 的 `/dshplot/config` 读取实际启动页地址（绝对 HTTP 地址，兼容桌面版的 `dsh-app://` 页面），会自动跟随配置的端口，不依赖额外的独立进程。换端口时只需改配置里的 `port`（或在 profile 里覆盖），不用改 `dshplot/client.js`。
 
+`/dshplot/config` 注册在 DSH 的 `webServer` 服务上，所以 `dshplot/index.js` 导出了 `inject = ['webServer']`（与 DSH 内置 Web 插件相同）。缺这个声明时 `apply` 阶段 `ctx.get('webServer')` 为空，路由挂不上，按钮取不到地址；改完服务端插件代码需要重启 DSH 才生效。
+
 DSHPlot 是独立插件，与 WebPlotDigitizer 项目没有隶属或背书关系。插件图标与按钮采用原创的深蓝渐变取点徽标（白色坐标轴、浅蓝曲线与取点准星），不使用 WPD 的官方图标与品牌色。
 
 ## 按钮配色：固定，不跟随 DSH 外观

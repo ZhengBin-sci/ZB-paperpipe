@@ -11,6 +11,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const name = 'dshplot';
+// DSH 的 webServer 服务就绪后再 apply，才能注册 /dshplot/config；
+// 缺这个声明时 apply 阶段 ctx.get('webServer') 为空，按钮取不到启动地址。
+export const inject = ['webServer'];
 
 const HOST = '127.0.0.1';
 const DEFAULT_PORT = 18080;
