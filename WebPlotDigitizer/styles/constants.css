@@ -12,6 +12,8 @@
     --wpd-dialog-title-background: var(--wpd-accent);
     --wpd-dialog-title-text-color: white;
     --wpd-button-background: #f3f6fa;
+    --wpd-text-color: #20374a;
+    --wpd-text-secondary: #50677b;
     --wpd-font-family: ui-sans-serif, system-ui, sans-serif;
     --wpd-font-size: 16px;
 }

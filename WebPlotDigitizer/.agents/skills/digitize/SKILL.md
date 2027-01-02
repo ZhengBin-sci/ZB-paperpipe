@@ -144,7 +144,7 @@ x): native points at the whisker ends that appear in the WPD tree, data table, e
 project, so the user can click and check or edit them. No error magnitude is computed; the
 point's axis reading is the upper/lower value. Missing endpoints are simply not added. Bars
 whose lower whisker is hidden inside the filled bar cannot be read; `auto` omits that side and
-reports a warning. For the simplified DSHPlot flow the same settings go in `recipe.json` as
+reports a warning. For the simplified UninoPlot flow the same settings go in `recipe.json` as
 `error_bars`.
 
 Every extraction area should:

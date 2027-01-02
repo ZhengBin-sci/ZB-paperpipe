@@ -21,12 +21,12 @@ def main():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DSHPlot LTS v0.3.0 用户手册</title>
+<title>UninoPlot v1.0.0 用户手册</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
-<nav class="manual-nav"><a href="/index.zh_CN.html">← 返回 DSHPlot LTS</a></nav>
+<nav class="manual-nav"><a href="/index.zh_CN.html">← 返回 UninoPlot</a></nav>
 {body}
 </main>
 </body>

@@ -7,12 +7,12 @@ window.__ModuleLoader__.load({
     const NS = 'dshplot';
     const dicts = {
       zh: {
-        'open.label': 'DSHPlot LTS',
-        'open.title': '打开 DSHPlot LTS 启动页（新标签页）',
+        'open.label': 'UninoPlot',
+        'open.title': '打开 UninoPlot 启动页（新标签页）',
       },
       en: {
-        'open.label': 'DSHPlot LTS',
-        'open.title': 'Open DSHPlot LTS start page (in a new tab)',
+        'open.label': 'UninoPlot',
+        'open.title': 'Open UninoPlot start page (in a new tab)',
       },
     };
 

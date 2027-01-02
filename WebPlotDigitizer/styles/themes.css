@@ -1,0 +1,182 @@
+@import url("constants.css");
+
+/*
+ * UninoPlot colour schemes: the original Ocean blue as the default, plus five
+ * light palettes adapted from dsh-claude-style (Claude, Parchment, Forest,
+ * Dusk, Rose).
+ * theme.js puts data-uninoplot-theme on <html>; the picker previews also
+ * carry the attribute so each swatch uses its own variables.
+ */
+[data-uninoplot-theme="ocean"] {
+    --wpd-page-background: #f7f9fb;
+    --wpd-panel-background: #f7f9fb;
+    --wpd-surface-color: #ffffff;
+    --wpd-accent: #4682b4;
+    --wpd-accent-dark: #2f5f86;
+    --wpd-accent-soft: #eef4fa;
+    --wpd-border-color: #d9e3ed;
+    --wpd-widget-hover-color: #eef4fa;
+    --wpd-widget-active-color: #d8e8f4;
+    --wpd-dialog-title-background: #4682b4;
+    --wpd-dialog-title-text-color: #ffffff;
+    --wpd-button-background: #f3f6fa;
+    --wpd-text-color: #20374a;
+    --wpd-text-secondary: #50677b;
+}
+
+[data-uninoplot-theme="claude"] {
+    --wpd-page-background: #ffffff;
+    --wpd-panel-background: #fafafa;
+    --wpd-surface-color: #ffffff;
+    --wpd-accent: #d97757;
+    --wpd-accent-dark: #a35035;
+    --wpd-accent-soft: #f6ded7;
+    --wpd-border-color: #e9e9e9;
+    --wpd-widget-hover-color: #f6ded7;
+    --wpd-widget-active-color: #f1cbbf;
+    --wpd-dialog-title-background: #d97757;
+    --wpd-dialog-title-text-color: #ffffff;
+    --wpd-button-background: #f6f6f6;
+    --wpd-text-color: #161616;
+    --wpd-text-secondary: #70696b;
+}
+
+[data-uninoplot-theme="parchment"] {
+    --wpd-page-background: #f7f1e3;
+    --wpd-panel-background: #f7f0e1;
+    --wpd-surface-color: #ffffff;
+    --wpd-accent: #b5673a;
+    --wpd-accent-dark: #824117;
+    --wpd-accent-soft: #f4dfd4;
+    --wpd-border-color: #e1dbcd;
+    --wpd-widget-hover-color: #f4dfd4;
+    --wpd-widget-active-color: #e2c5b4;
+    --wpd-dialog-title-background: #b5673a;
+    --wpd-dialog-title-text-color: #ffffff;
+    --wpd-button-background: #eee8da;
+    --wpd-text-color: #100c04;
+    --wpd-text-secondary: #665e4c;
+}
+
+[data-uninoplot-theme="forest"] {
+    --wpd-page-background: #f7fbf7;
+    --wpd-panel-background: #f6fbf6;
+    --wpd-surface-color: #ffffff;
+    --wpd-accent: #3f8f6f;
+    --wpd-accent-dark: #196348;
+    --wpd-accent-soft: #d4eadf;
+    --wpd-border-color: #e1e5e1;
+    --wpd-widget-hover-color: #d4eadf;
+    --wpd-widget-active-color: #b6d4c8;
+    --wpd-dialog-title-background: #3f8f6f;
+    --wpd-dialog-title-text-color: #ffffff;
+    --wpd-button-background: #eef2ee;
+    --wpd-text-color: #101310;
+    --wpd-text-secondary: #606960;
+}
+
+[data-uninoplot-theme="dusk"] {
+    --wpd-page-background: #faf8ff;
+    --wpd-panel-background: #faf7ff;
+    --wpd-surface-color: #ffffff;
+    --wpd-accent: #8a6ae6;
+    --wpd-accent-dark: #5b3fc4;
+    --wpd-accent-soft: #e4e1f6;
+    --wpd-border-color: #e4e2e9;
+    --wpd-widget-hover-color: #e4e1f6;
+    --wpd-widget-active-color: #d3c6f6;
+    --wpd-dialog-title-background: #8a6ae6;
+    --wpd-dialog-title-text-color: #ffffff;
+    --wpd-button-background: #f1eff6;
+    --wpd-text-color: #121116;
+    --wpd-text-secondary: #666370;
+}
+
+[data-uninoplot-theme="rose"] {
+    --wpd-page-background: #fdf1f2;
+    --wpd-panel-background: #fef0f1;
+    --wpd-surface-color: #ffffff;
+    --wpd-accent: #d4577c;
+    --wpd-accent-dark: #a8325a;
+    --wpd-accent-soft: #f5dde1;
+    --wpd-border-color: #e7dbdc;
+    --wpd-widget-hover-color: #f5dde1;
+    --wpd-widget-active-color: #efbfcd;
+    --wpd-dialog-title-background: #d4577c;
+    --wpd-dialog-title-text-color: #ffffff;
+    --wpd-button-background: #f4e8e9;
+    --wpd-text-color: #140c0d;
+    --wpd-text-secondary: #6e5c5e;
+}
+
+/* Launcher picker and the WPD palette menu. */
+.uninoplot-theme-picker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--wpd-font-family);
+}
+
+.uninoplot-theme-picker-label {
+    font: 600 12px/1.2 system-ui, sans-serif;
+    letter-spacing: 0.12em;
+    opacity: 0.7;
+    margin-right: 2px;
+}
+
+.uninoplot-theme-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px 6px 8px;
+    border: 1px solid var(--wpd-border-color);
+    border-radius: 999px;
+    background: var(--wpd-surface-color);
+    color: var(--wpd-text-color);
+    font: 600 13px/1.2 var(--wpd-font-family);
+    cursor: pointer;
+}
+
+.uninoplot-theme-option:hover {
+    background: var(--wpd-accent-soft);
+    border-color: var(--wpd-accent);
+}
+
+.uninoplot-theme-option.is-active {
+    background: var(--wpd-accent-soft);
+    border-color: var(--wpd-accent);
+    box-shadow: 0 0 0 2px var(--wpd-accent-soft);
+}
+
+.uninoplot-theme-dot {
+    width: 16px;
+    height: 16px;
+    flex: none;
+    border-radius: 50%;
+    border: 1px solid var(--wpd-accent);
+    background: conic-gradient(var(--wpd-accent) 0 34%, var(--wpd-accent-soft) 0 67%, var(--wpd-page-background) 0);
+}
+
+.wpd-menu-dropdown > ul > li.uninoplot-theme-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 10px;
+}
+
+.uninoplot-theme-item .uninoplot-theme-dot {
+    width: 14px;
+    height: 14px;
+}
+
+.uninoplot-theme-check {
+    margin-left: auto;
+    opacity: 0;
+    font-weight: 700;
+    color: var(--wpd-accent-dark);
+}
+
+.uninoplot-theme-item.is-active .uninoplot-theme-check {
+    opacity: 1;
+}

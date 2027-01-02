@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version:  WebPlotDigitizer\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-30 21:03+0800\n"
+"POT-Creation-Date: 2027-01-02 19:47+0800\n"
 "PO-Revision-Date: 2026-07-26 23:59-0700\n"
 "Last-Translator: nkh0472 <nkh0472@hotmail.com>\n"
 "Language: zh_CN\n"
@@ -1824,3 +1824,4 @@ msgstr "清除所有"
 
 #~ msgid "Licenses:"
 #~ msgstr "许可证："
+

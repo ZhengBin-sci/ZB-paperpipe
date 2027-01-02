@@ -18465,7 +18465,7 @@ wpd.serverProjects = (function() {
     let currentProject = null; // file name of the project loaded from (or saved to) the server
     let localProjectName = null; // project loaded from disk, not (yet) saved to the server
     const expandedFolders = new Set();
-    const baseTitle = typeof document !== 'undefined' ? document.title : 'DSHPlot';
+    const baseTitle = typeof document !== 'undefined' ? document.title : 'UninoPlot';
 
     function normalizeProjectName(name) {
         if (typeof name !== 'string') {

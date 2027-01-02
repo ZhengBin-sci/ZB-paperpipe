@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "DSHPlot LTS",
-    "description": "基于 WebPlotDigitizer（WPD）5.4 源代码定制开发的本地图表取数插件。它在运行 DSH 的本机启动 WPD 服务，把指定路径下的 projects/ 配置为服务器项目文件夹；主要用于 AI 调用 WPD 工具提取图表数据，也可人工打开 WPD 界面查看工程和取数结果，便于复核与回溯。"
+    "title": "UninoPlot v1.0.0",
+    "description": "Collaborative Digitizer"
   }
 }

@@ -7,10 +7,10 @@ if (!(Test-Path "$base/$runtime")) {
     Invoke-WebRequest "https://github.com/electron/electron/releases/download/v45.8.3/$runtime" -OutFile "$base/$runtime"
 }
 if ((Get-FileHash "$base/$runtime").Hash -ne 'ecd177071a451c969516cc945187ea1c9dcd5c95804c852081e8d36a994c7600') { throw 'Runtime checksum mismatch' }
-$out = "$base/DSHPlot-win-x64"
-if (Test-Path $out) { throw 'Move previous DSHPlot-win-x64 directory before rebuilding' }
+$out = "$base/UninoPlot-win-x64"
+if (Test-Path $out) { throw 'Move previous UninoPlot-win-x64 directory before rebuilding' }
 [IO.Compression.ZipFile]::ExtractToDirectory("$base/$runtime", $out)
-Rename-Item "$out/electron.exe" DSHPlot.exe
+Rename-Item "$out/electron.exe" UninoPlot.exe
 $app = "$out/resources/app"
 $web = "$app/web"
 New-Item -ItemType Directory $web -Force | Out-Null

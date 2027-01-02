@@ -11,7 +11,7 @@
             const response = await fetch(source);
             if (!response.ok) throw new Error('Image unavailable');
             const blob = await response.blob();
-            const file = new File([blob], 'DSHPlot-LTS-start.' + (blob.type === 'image/jpeg' ? 'jpg' : 'png'), {type: blob.type});
+            const file = new File([blob], 'UninoPlot-start.' + (blob.type === 'image/jpeg' ? 'jpg' : 'png'), {type: blob.type});
             wpd.imageManager.initializeFileManager([file]);
             await wpd.imageManager.loadFromFile(file);
             wpd.busyNote.close();

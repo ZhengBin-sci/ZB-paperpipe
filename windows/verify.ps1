@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
 $base = (Resolve-Path "$PSScriptRoot/../windows-dist").Path
-$out = "$base/DSHPlot-win-x64"
-$exe = "$out/DSHPlot.exe"
+$out = "$base/UninoPlot-win-x64"
+$exe = "$out/UninoPlot.exe"
 $p = Start-Process $exe -ArgumentList '--smoke-test' -WindowStyle Hidden -PassThru
 if (!$p.WaitForExit(30000)) { $p.Kill(); throw 'Timeout' }
 if ($p.ExitCode -ne 0) { throw "Smoke test failed: $($p.ExitCode)" }

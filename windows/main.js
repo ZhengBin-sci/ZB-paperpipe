@@ -6,7 +6,7 @@ const { createServer } = require('./web/server');
 
 const smoke = process.argv.includes('--smoke-test');
 
-if (smoke) app.setPath('userData', fs.mkdtempSync(path.join(app.getPath('temp'), 'DSHPlot-test-')));
+if (smoke) app.setPath('userData', fs.mkdtempSync(path.join(app.getPath('temp'), 'UninoPlot-test-')));
 const config = path.join(app.getPath('userData'), 'projects.txt');
 let win, server;
 const exitScript = fs.readFileSync(path.join(__dirname, 'exit-dialog.js'), 'utf8');
@@ -45,7 +45,7 @@ app.on('browser-window-created', (_, window) => {
 // Keep a native fallback for page navigation and renderer failures.
 function confirmLeave(window) {
     return dialog.showMessageBoxSync(window, {
-        title: 'DSHPlot LTS', message: '离开当前取数页？', detail: '未保存的修改会丢失。',
+        title: 'UninoPlot', message: '离开当前取数页？', detail: '未保存的修改会丢失。',
         buttons: ['离开', '取消'], defaultId: 1, cancelId: 1
     }) === 0;
 }
@@ -72,13 +72,13 @@ async function testExitDialog(contents, step) {
 
 function fail(error) {
     if (smoke) fs.writeFileSync(path.join(path.dirname(process.execPath), 'test.log'), String(error.stack || error));
-    else dialog.showErrorBox('DSHPlot LTS 启动失败', error.message);
+    else dialog.showErrorBox('UninoPlot 启动失败', error.message);
     app.exit(1);
 }
 
 async function start() {
     const projectsDir = fs.existsSync(config) ? fs.readFileSync(config, 'utf8') :
-        path.join(smoke ? app.getPath('userData') : app.getPath('documents'), 'DSHPlot', 'projects');
+        path.join(smoke ? app.getPath('userData') : app.getPath('documents'), 'UninoPlot', 'projects');
     fs.mkdirSync(projectsDir, { recursive: true });
     const host = '127.0.0.1';
     const token = randomUUID();
@@ -99,7 +99,7 @@ async function start() {
         if (new URL(details.url).origin === origin) details.requestHeaders['X-DSHPlot'] = token;
         done({ requestHeaders: details.requestHeaders });
     });
-    win = new BrowserWindow({ width: 1360, height: 900, show: !smoke, title: 'DSHPlot LTS',
+    win = new BrowserWindow({ width: 1360, height: 900, show: !smoke, title: 'UninoPlot',
         webPreferences: { backgroundThrottling: !smoke, sandbox: true, contextIsolation: true, nodeIntegration: false } });
     const page = win.webContents;
     page.on('will-navigate', (event, url) => {

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "DSHPlot LTS",
-    "description": "Local chart-digitization plugin built from WebPlotDigitizer (WPD) 5.4 source. It starts the WPD server on the machine running DSH and uses a projects/ directory at a specified path as the server-side project folder. It is mainly used for AI-driven chart data extraction; the WPD interface can also be opened manually to inspect projects and results for review and traceability."
+    "title": "UninoPlot v1.0.0",
+    "description": "Collaborative Digitizer"
   }
 }

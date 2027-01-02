@@ -1,9 +1,9 @@
-# DSHPlot LTS 迁移与安装须知
+# UninoPlot 迁移与安装须知
 
-更新：2026-12-16（本机实测）。DSHPlot LTS 分两层：
+更新：2026-12-16（本机实测）。UninoPlot 分两层：
 
 - `WebPlotDigitizer/`：取数引擎（5.4.0，含本机改动）——取数 CLI、WPD 界面都在这里。
-- `dshplot/`：DSH 插件壳，只负责在 DSH 里自动起 WPD 服务、加 DSHPlot LTS 按钮。
+- `dshplot/`：DSH 插件壳，只负责在 DSH 里自动起 WPD 服务、加 UninoPlot 按钮。
 
 ## 0. 先按场景选依赖
 
@@ -23,7 +23,7 @@
 DSHPlot/
   dshplot/                 DSH 插件包
   WebPlotDigitizer/        已构建好的 WPD（含本地“复制数据集”改动和 docs/ 用户手册）
-  projects/                WPD 工程，也是 DSHPlot LTS 的默认保存目录
+  projects/                WPD 工程，也是 UninoPlot 的默认保存目录
   tools/                   重建 WPD、Zotero 批注导出脚本
   zotero-figures/          已导出的批注图片（可选）
   digitized/               agent 取数工作目录（可选，git-ignored）
@@ -59,7 +59,7 @@ Test-Path .\node_modules\@playwright\test\package.json   # 应为 True
 
 要点：
 
-- **必须装完整依赖（含 dev）**。`npm install --omit=dev` / `pnpm install --prod` 只够 DSHPlot LTS 按钮打开 WPD，**不够** agent 取数和 Zotero 批注导出：`scripts/digitize/cli.js` 需要 `@playwright/test`。
+- **必须装完整依赖（含 dev）**。`npm install --omit=dev` / `pnpm install --prod` 只够 UninoPlot 按钮打开 WPD，**不够** agent 取数和 Zotero 批注导出：`scripts/digitize/cli.js` 需要 `@playwright/test`。
 - 普通 `pnpm install` 可能误报 “Already up to date” 却不补链接；本机实测要用 `--force`。
 - 这一步会联网（`tarballjs` 是 Git 依赖，机器上要有 Git），也会使用 pnpm 的 content-addressable store（本机在 `D:\.pnpm-store`）。
 - 浏览器：Chrome 或 Playwright Chromium 二选一，本机两者都有。CLI 先试 Chromium，失败会回退到 Chrome。
@@ -112,12 +112,12 @@ uv run python -c "import PIL; print(PIL.__version__)"
 
 1. 打开 `http://127.0.0.1:18080/index.zh_CN.html` 应看到 WPD 中文界面；
 2. `http://127.0.0.1:18080/api/config` 返回 `{"projectWrites":true}`；
-3. 对话输入框下方有 **DSHPlot** 按钮；点开后「文件 → 从服务器加载项目」能看到 `projects\` 里的工程；
+3. 对话输入框下方有 **UninoPlot** 按钮；点开后「文件 → 从服务器加载项目」能看到 `projects\` 里的工程；
 4. 在 WPD 里「保存到服务器」能写回 `projects\`（试的时候起新名字）。
 
 打不开或按钮没反应时：看 DSH 日志里 `[dshplot]` 开头的警告；检查端口、`wpDir`/`projectsDir`、`node_modules` 里的 bootstrap-icons/pdfjs-dist/tarballjs。改过插件文件后在插件页重新启用或重启 DSH。
 
-**取数时注意**：`digitize/cli.js run --project` 默认写到 `WebPlotDigitizer/projects/`。要让 DSHPlot LTS 的 18080 服务能看到，加 `--projects-dir <DSHPlot 路径>\projects`，或者看工程时起 WPD 自己的服务并指向同一目录。
+**取数时注意**：`digitize/cli.js run --project` 默认写到 `WebPlotDigitizer/projects/`。要让 UninoPlot 的 18080 服务能看到，加 `--projects-dir <DSHPlot 路径>\projects`，或者看工程时起 WPD 自己的服务并指向同一目录。
 
 ## 5. 给只用 Codex 的同事
 
@@ -126,7 +126,7 @@ uv run python -c "import PIL; print(PIL.__version__)"
 - 技能在 `WebPlotDigitizer/.agents/skills/digitize/`（`SKILL.md` 是流程，`reference.md` 是 spec 格式）；
 - Codex 会读仓库里的 `.agents/skills/` 和 `AGENTS.md`（见 [OpenAI 的说明](https://developers.openai.com/zh-Hans/blog/skills-agents-sdk)）。**在 `WebPlotDigitizer/` 目录启动 Codex**，它就能发现这个技能，直接说“用 digitize 技能把某个 PDF/PNG 的图取数”。如果从 `DSHPlot/` 根目录启动，根目录的 `AGENTS.md` 会先指到 `WebPlotDigitizer/.agents/skills/digitize/SKILL.md`，按它读技能即可；
 - 其他支持 `.agents/skills/` 的 agent 同样可用；只认 `AGENTS.md` 的 agent，让它读 `SKILL.md` 即可；
-- 没有 DSHPlot LTS 插件就没有自动起的 WPD 服务，评审时自己起：
+- 没有 UninoPlot 插件就没有自动起的 WPD 服务，评审时自己起：
 
 ```powershell
 cd <DSHPlot 路径>\WebPlotDigitizer
@@ -154,7 +154,7 @@ cd <DSHPlot 路径>\WebPlotDigitizer
 wasmUrl: '/node_modules/pdfjs-dist/wasm/'
 ```
 
-否则含 JPEG2000 图片的 PDF（如 `朱军涛 等 - 2016.pdf` 第 5 页）会渲染成空白图区，只剩图题；Zotero 里看却正常。补上后页内图正常。升级 WPD 时要重新检查这一点。这个修的是 digitize 工具，不影响 DSHPlot LTS 按钮本身的 WPD 页面。
+否则含 JPEG2000 图片的 PDF（如 `朱军涛 等 - 2016.pdf` 第 5 页）会渲染成空白图区，只剩图题；Zotero 里看却正常。补上后页内图正常。升级 WPD 时要重新检查这一点。这个修的是 digitize 工具，不影响 UninoPlot 按钮本身的 WPD 页面。
 - **界面精简（2026-12-16）**：`templates/_base.html` 左上角的 `automeris.io` 链接换成小号 `Acknowledge` 链接，点开 About/致谢弹窗；`templates/_tree.html` 去掉侧栏 “Support WPD” 区块；`templates/_popups.html` 的 About 弹窗保留 automeris.io 链接，赞助按钮也移进该弹窗（外部 Ko-fi 图片在本地验收时加载失败，改成自带的文字按钮）。HTML 用 `uv run --project <DSHPlot> python renderHTML.py` 重新渲染（在 `WebPlotDigitizer/` 目录下执行），不需要重建 JS。
 - **主题（2026-12-16）**：顶部栏蓝色 steelblue，淡灰页面/面板底（`#f7f9fb`）+ 基础字号 16px；左侧栏分隔线 3px steelblue；左侧快捷按钮放大、右侧工具按钮保持紧凑并整行内缩 14px；右侧设置面板加宽到 310px（容器 320px），缩放预览居中；主区与右侧栏之间原来的 5px 缝隙去掉（`javascript/widgets/layoutManager.js` + `#allContainer` 去掉左边距；改 JS 后需重建 WPD）；菜单、按钮、输入框、选中态和树列表都按新字号/配色调整；**主图显示区和右侧缩放预览保持白底**；浏览器标题和启动侧栏显示名称为 `DSHPlot v0.2.0`。改动在 `styles/constants.css`、`styles/styles.css`、`styles/widgets.css`、`javascript/widgets/layoutManager.js`、`templates/_base.html` 和 `templates/_sidebars.html`。
 

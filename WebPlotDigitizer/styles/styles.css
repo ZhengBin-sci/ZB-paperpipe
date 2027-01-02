@@ -16,6 +16,7 @@ body {
     font-family: var(--wpd-font-family);
     line-height: 150%;
     background: var(--wpd-page-background);
+    color: var(--wpd-text-color);
     overflow: hidden;
 }
 
@@ -51,9 +52,9 @@ td {
     gap: 8px;
     height: 26px;
     padding: 0 12px;
-    background: #f1f6fa;
-    border-bottom: 1px solid #c9d9e4;
-    color: #4b5f6d;
+    background: var(--wpd-accent-soft);
+    border-bottom: 1px solid var(--wpd-border-color);
+    color: var(--wpd-text-color);
     font-size: 12px;
     line-height: 26px;
     white-space: nowrap;
@@ -61,22 +62,22 @@ td {
 }
 
 .current-project-banner .current-project-caption {
-    color: #667b8a;
+    color: var(--wpd-text-secondary);
 }
 
 .current-project-banner #currentProjectName {
-    color: #2c6489;
+    color: var(--wpd-accent-dark);
     font-weight: 600;
     overflow: hidden;
     text-overflow: ellipsis;
 }
 
 .current-project-banner .current-project-sep {
-    color: #9aabb7;
+    color: var(--wpd-text-secondary);
 }
 
 .current-project-banner .current-project-path {
-    color: #667b8a;
+    color: var(--wpd-text-secondary);
     overflow: hidden;
     text-overflow: ellipsis;
     min-width: 0;
@@ -92,7 +93,7 @@ td {
 }
 
 #topContainer .wpd-menu-dropdown {
-    color: #222;
+    color: var(--wpd-text-color);
 }
 
 #left-side-container {
@@ -138,7 +139,7 @@ td {
     /* temporary */
     width: 600px;
     /* temporary */
-    background: white;
+    background: var(--wpd-surface-color);
     padding: 0;
     margin: 0;
 }
@@ -258,7 +259,7 @@ select>option {
     margin: 0;
     border: thin #444 solid;
     border-radius: 2px;
-    background: white;
+    background: var(--wpd-surface-color);
     z-index: 100;
     position: absolute;
     top: 0;

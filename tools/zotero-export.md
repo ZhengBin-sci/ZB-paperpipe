@@ -27,7 +27,7 @@
   `Zotero 数据目录/storage/<附件Key>/<文件名>`。
 - 该 PDF 上至少有图片类型的批注（`annotationType = image`）。
 - 本机有 Node、WPD 依赖和 Chrome/Playwright（渲染 PDF 用）。
-- Python 环境里有 Pillow（当前 `DSHPlot LTS` 的 uv 环境已包含）。
+- Python 环境里有 Pillow（当前 `UninoPlot` 的 uv 环境已包含）。
 
 运行示例：
 

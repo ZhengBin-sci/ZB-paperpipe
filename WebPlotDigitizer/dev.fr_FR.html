@@ -33,16 +33,18 @@ if (location.pathname === '/') {
 }
 </script>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <meta name="Description" content="DSHPlot LTS v0.3.0 - Outil basé sur le Web pour extraire des données numériques à partir des graphes et des images graphiques." />
+    <meta name="Description" content="UninoPlot v1.0.0 - Outil basé sur le Web pour extraire des données numériques à partir des graphes et des images graphiques." />
     <meta name="Keywords" content="Plot, Digitizer, WebPlotDigitizer, Ankit Rohatgi, Extract Data, Convert Plots, XY, Polar, Ternary, Map, HTML5" />
     <meta name="Author" content="Ankit Rohatgi" />
     <meta http-equiv="cache-control" content="no-cache, no-store, must-revalidate" />
     <meta http-equiv="pragma" content="no-cache" />
     <meta http-equiv="expires" content="-1" />
-    <title>DSHPlot LTS v0.3.0</title>
+    <title>UninoPlot v1.0.0</title>
     <link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="styles/styles.css" type="text/css" media="screen" />
     <link rel="stylesheet" href="styles/widgets.css" type="text/css" media="screen" />
+    <link rel="stylesheet" href="styles/themes.css" type="text/css" media="screen" />
+    <script src="dshplot-start/theme.js"></script>
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
     
 <!-- Individual, uncompressed javascript files -->
@@ -189,6 +191,11 @@ if (location.pathname === '/') {
             
         </ul>
     </div>
+</div>
+
+<div class="wpd-menu" id="uninoplot-theme-menu">
+    <div class="wpd-menu-header"><span title="界面配色" aria-label="界面配色"><i class="bi bi-palette" aria-hidden="true"></i></span></div>
+    <div class="wpd-menu-dropdown"><ul id="uninoplot-theme-menu-list" role="menu" aria-label="界面配色"></ul></div>
 </div>
 
 
@@ -612,7 +619,7 @@ if (location.pathname === '/') {
 
 <!-- startup sidebar -->
 <div id="start-sidebar" class="sidebar">
-    <p class="sidebar-title">DSHPlot LTS v0.3.0</p>
+    <p class="sidebar-title">UninoPlot v1.0.0</p>
     <br />
     <center>
         <p><input type="button" value="Charger l'image" style="width: 180px;" onclick="wpd.popup.show('loadNewImage');" /></p>

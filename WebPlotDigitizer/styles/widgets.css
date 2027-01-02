@@ -76,7 +76,7 @@ button {
     padding: 2px 3px 2px 3px;
     font-size: 15px;
     font-weight: 400;
-    color: black;
+    color: var(--wpd-text-color);
     background-color: var(--wpd-button-background);
     border: 1px solid var(--wpd-border-color);
     height: 28px;
@@ -127,6 +127,7 @@ input[type="checkbox"] {
 input[type="text"] {
     font-family: var(--wpd-font-family);
     font-size: 15px;
+    color: var(--wpd-text-color);
     background: var(--wpd-surface-color);
     border: 1px solid var(--wpd-border-color);
     height: 24px;
@@ -165,6 +166,7 @@ hr {
 }
 
 select {
+    color: var(--wpd-text-color);
     border: thin grey solid;
     border-radius: 2px;
 }
