@@ -99,7 +99,7 @@ uv run python -c "import PIL; print(PIL.__version__)"
         allowProjectWrites: true
 ```
 
-换端口时只需改配置里的 `port`（或在本机 profile 里覆盖）：按钮走 DSH 上的 `/dshplot/start`，由插件自动跳转到实际配置的端口，不用改 `dshplot\client.js`。
+换端口时只需改配置里的 `port`（或在本机 profile 里覆盖）：按钮通过 DSH 上的 `/dshplot/config` 读取插件实际配置的启动页地址，端口自动跟随，不用改 `dshplot\client.js`。
 
 安装方式二选一：
 

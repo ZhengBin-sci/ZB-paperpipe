@@ -88,27 +88,28 @@ export function apply(ctx, config = {}) {
     };
   }, 'dshplot: WebPlotDigitizer server');
 
-  // DSH 的界面与插件服务不在同一端口；这里用 DSH 自己的 HTTP 服务注册一个
-  // 固定跳转入口，让按钮始终打开本插件实际配置的端口，而不必在 client.js 里写死。
+  // DSH 的界面与 WPD 服务不在同一端口，桌面版页面还运行在 dsh-app:// 下，
+  // 相对地址不会被当作 HTTP 路由。这里通过 DSH 自己的 HTTP 服务提供启动页
+  // 的绝对地址，按钮取到后再打开，端口始终跟随本插件实际配置。
   const webServer = ctx.get('webServer');
   if (webServer && typeof webServer.register === 'function') {
     ctx.effect(
       () =>
         webServer.register({
           kind: 'exact',
-          path: '/dshplot/start',
+          path: '/dshplot/config',
           auth: 'anonymous',
           handler(_req, res) {
-            res.writeHead(302, {
-              Location: `http://${HOST}:${port}/dshplot-start/`,
+            res.writeHead(200, {
+              'Content-Type': 'application/json; charset=utf-8',
               'Cache-Control': 'no-store',
             });
-            res.end();
+            res.end(JSON.stringify({ startUrl: `http://${HOST}:${port}/dshplot-start/` }));
           },
         }),
-      'dshplot: start page redirect',
+      'dshplot: start page URL',
     );
   } else {
-    console.warn('[dshplot] webServer 服务不可用，无法注册 /dshplot/start 跳转入口');
+    console.warn('[dshplot] webServer 服务不可用，无法注册 /dshplot/config');
   }
 }

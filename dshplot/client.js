@@ -94,9 +94,23 @@ window.__ModuleLoader__.load({
         const t = ctx.locale.bind(NS);
 
         function DshPlotButton() {
-          // 由宿主插件注册的固定入口跳转到 WebPlotDigitizer/dshplot-start/；
-          // 跳转目标使用插件实际配置的 port，换电脑或换端口都不用改这里。
-          const href = '/dshplot/start';
+          // 相对地址在 DSH 桌面版的 dsh-app:// 页面下不会走 HTTP 路由，
+          // 因此向宿主插件取启动页的绝对地址；端口跟着插件配置走。
+          const [href, setHref] = React.useState(null);
+          React.useEffect(() => {
+            let active = true;
+            fetch('/dshplot/config', { cache: 'no-store' })
+              .then((response) => (response.ok ? response.json() : null))
+              .then((config) => {
+                if (active && config && typeof config.startUrl === 'string') {
+                  setHref(config.startUrl);
+                }
+              })
+              .catch(() => {});
+            return () => {
+              active = false;
+            };
+          }, []);
           return h(
             React.Fragment,
             null,
@@ -105,11 +119,12 @@ window.__ModuleLoader__.load({
               'a',
               {
                 className: 'dshplot-trigger',
-                href,
+                href: href ?? undefined,
                 target: '_blank',
                 rel: 'noopener noreferrer',
                 title: t('open.title'),
                 'aria-label': t('open.title'),
+                onClick: href ? undefined : (event) => event.preventDefault(),
               },
               h('span', { className: 'dshplot-badge' }, h(PlotIcon)),
               h('span', { className: 'dshplot-label' }, t('open.label')),

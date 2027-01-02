@@ -35,7 +35,7 @@
 - Chrome 或 Playwright Chromium；Zotero 本地 API 用于导出批注。
 - `tools/zotero-export.py` 自动找 node：`NODE`（兼容 `DSH_NODE`）→ PATH → DSH 自带运行时；`WPD_ROOT` 默认取脚本上一级的 `WebPlotDigitizer`。
 - 导出 Zotero 图片批注：`uv run python tools/zotero-export.py --item-key <Key> --out zotero-figures/<Key> --scale 4`。在 Zotero 里改了选框后重跑会自动重导变化的批注。
-- 评审：DSH 里用 DSHPlot 按钮（按插件配置的端口跳转，本机为 18081、默认 18080）；没有 DSH 时在 `WebPlotDigitizer/` 里运行 `node server.js --port 8080 --projects-dir <DSHPlot 绝对路径>/projects --allow-project-writes`。
+- 评审：DSH 里用 DSHPlot 按钮（按插件配置的端口打开，本机为 18081、默认 18080）；没有 DSH 时在 `WebPlotDigitizer/` 里运行 `node server.js --port 8080 --projects-dir <DSHPlot 绝对路径>/projects --allow-project-writes`。
 - DSHPlot 按钮（对话输入区那个）的文字、背景配色写死在 `dshplot/client.js` 的 `.dshplot-trigger` 规则里，不读 DSH 主题变量；以后改按钮样式先看 `dshplot/README.md` 的「按钮配色：固定，不跟随 DSH 外观」，别改回 `var(--dsw-...)`。
 
 完整迁移说明见 `NOTEBOOK_SETUP.md`；WPD 本地改动见 `WebPlotDigitizer/LOCAL_CHANGES.md`。本地用户手册源文件是 `WebPlotDigitizer/docs/manual.md`，修改后运行 `uv run python tools/build-manual.py` 重新生成 `docs/index.html`。
