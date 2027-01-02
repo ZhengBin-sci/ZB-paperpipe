@@ -16,3 +16,5 @@ zotero-figures/
 .env
 .env.*
 *.key
+
+/windows-dist/
