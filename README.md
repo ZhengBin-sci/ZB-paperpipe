@@ -28,6 +28,7 @@ cd DSHPlot
 ## 目录
 
 - `dshplot/`：DSH 插件包（按钮 + 启动本地 WPD 服务）。
+- `windows/`：Windows 便携版的 Electron 壳与打包脚本；完整构建与发布流程见 [windows/BUILD.md](windows/BUILD.md)。
 - `WebPlotDigitizer/`：WebPlotDigitizer 5.4 源码和构建产物，含本地修改（见 `LOCAL_CHANGES.md`）。
 - `tools/`：WPD 构建、Zotero 批注导出、简化取数入口（`dshplot-flow.py`）、本地用户手册生成脚本。
 - `projects/`：本机 WPD 工程目录，支持按集合/文献/图名分层（如 `projects/00_Inbox/VADBP69S/图5.tar.gz`）；工程文件不提交到仓库。

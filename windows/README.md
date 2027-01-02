@@ -11,3 +11,5 @@
 使用已按仓库说明准备好 WebPlotDigitizer 前端构建产物和依赖的 Windows x64 工作区。在仓库根目录使用 PowerShell 7 运行 ./windows/build.ps1。脚本下载并核验固定版本 Electron，复制运行所需资源，执行隐藏窗口测试，再生成 ZIP 和校验文件。再次构建前移走 windows-dist 下的旧输出目录与 ZIP。
 
 优先用 Get-FileHash .\UninoPlot-win-x64.zip 对照可信来源的 SHA256。EXE 是 Electron 启动程序，单独校验它不覆盖 resources。SHA1 仅用于旧工具兼容。没有为此版本添加发布者签名。对外发布时请随版本提供匹配的 AGPL 源码、构建说明和许可。
+
+完整的构建、验证、两个 ZIP 与 SHA 校验说明见 [BUILD.md](BUILD.md)。
